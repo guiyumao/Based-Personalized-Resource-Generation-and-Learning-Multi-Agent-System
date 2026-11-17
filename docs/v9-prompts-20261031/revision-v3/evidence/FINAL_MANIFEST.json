@@ -1,0 +1,113 @@
+{
+  "project": "智能教学推荐系统 V9",
+  "version": "V9-PROMPT-3",
+  "date": "2026-11-01",
+  "frozen": true,
+  "meaning": "文档内容冻结，非提交/发布",
+  "primary_files": [
+    {
+      "path": "V9_ACCEPTANCE_GATES.md",
+      "bytes": 23459,
+      "sha256": "9e5b734b6973baf02e3908dc08aec893c2ef2f41be46d2d8287e263318c35984"
+    },
+    {
+      "path": "V9_MASTER_IMPLEMENTATION_PROMPT.md",
+      "bytes": 13029,
+      "sha256": "d59050995ef73b71cdae39a4e6ce4a9c0bc3ae17d1a46787ccc99173873e8ce6"
+    },
+    {
+      "path": "V9_OPEN_SOURCE_INTEGRATION_MATRIX.md",
+      "bytes": 13413,
+      "sha256": "5f989575ec2caf234875174af49a24b7d83b336afb9ba4c8e1eb3110c79d3252"
+    },
+    {
+      "path": "V9_PHASE_PROMPTS.md",
+      "bytes": 52516,
+      "sha256": "06d777a0acb3d9b1a0363e6272a4215fb5e6a9e190be4f7bebbb0345b0cc8ca6"
+    },
+    {
+      "path": "V9_PROMPT_OPTIMIZATION_REPORT.md",
+      "bytes": 9442,
+      "sha256": "b46de5aad51b9b0a45309acb142275df568c6780cf7baa9a6137021e9cf4b246"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "evidence/BK_COMMIT.json",
+      "bytes": 206,
+      "sha256": "b6cdadea9a2466a0e7601361408f234b2b744cf3541753ecb987481ae3bda3cb"
+    },
+    {
+      "path": "evidence/BK_TREE.json",
+      "bytes": 214,
+      "sha256": "efc39dc288be30b40597bc78470b90b0cc7790fc09257a06f4ef738266f3d00d"
+    },
+    {
+      "path": "evidence/COMMIT_RESPONSES.json",
+      "bytes": 34305,
+      "sha256": "c2231ac086e3e1179e3c5f5f0f1e2c84dc14d43da2e01a9e92bbabb147bbc8a9"
+    },
+    {
+      "path": "evidence/FIXED_SOURCE_RESPONSES.json",
+      "bytes": 74765,
+      "sha256": "6fd023dee3d922b8f25b5061b3e6b376c651af59516671acdff5d3667ef71d06"
+    },
+    {
+      "path": "evidence/HISTORICAL_ARTIFACT_INDEX.json",
+      "bytes": 5721,
+      "sha256": "b26bdf857b01d4fc9d9a33c584fc2588a285495fad651a7c0c788089ceb40333"
+    },
+    {
+      "path": "evidence/INPUT_SNAPSHOT.md",
+      "bytes": 18661,
+      "sha256": "34ef95d657e0488a0b9bdc7d6e4b950cc323ed5c29f6e170d020e574ae40d559"
+    },
+    {
+      "path": "evidence/PROTECTION_AFTER.json",
+      "bytes": 2604,
+      "sha256": "1fa33a4a2e402bc6722565fabf9cd890109435e8f85de3d35f3c4f58d6edf8c7"
+    },
+    {
+      "path": "evidence/PROTECTION_BEFORE.json",
+      "bytes": 2142,
+      "sha256": "13173542f39cf8890ca505afcf95c0129c60677cd25e7f1b8e68e64d44a1cb50"
+    },
+    {
+      "path": "evidence/PW_NEW.json",
+      "bytes": 212,
+      "sha256": "f9e2a44b4c7744a01d89a9208b698298e7cfbcc66fa20b50153dbe45dd9680e6"
+    },
+    {
+      "path": "evidence/PW_OLD.json",
+      "bytes": 212,
+      "sha256": "d8c558db773e1be98f6f6cbd0d5423cf1765c73669d4ec07bc86d41ec912b1c2"
+    },
+    {
+      "path": "evidence/REVISION_DECISIONS.md",
+      "bytes": 4409,
+      "sha256": "4624b7878192696ca4ad6574aff5c5785c38fecbf4456d7375553f9616814695"
+    },
+    {
+      "path": "evidence/RUNTIME_PACKAGES.json",
+      "bytes": 1803,
+      "sha256": "d9b59b43cc9d99e17d1f21191f00bcfa7984eb06b055cbc517cd0bdb988e44d6"
+    },
+    {
+      "path": "evidence/SKILL_OPTIMIZATION_TRACE.md",
+      "bytes": 3334,
+      "sha256": "5341c582949a20d7124129f30b17ebefbabaeb5c294feb3ee67a4a091527215b"
+    },
+    {
+      "path": "evidence/SOURCE_VERIFICATION.md",
+      "bytes": 6058,
+      "sha256": "33e0abbe4b83a1416b26206c6ddb23e415f46dfa93c8f28ba98c778882ff4b76"
+    },
+    {
+      "path": "evidence/STATIC_CHECKS.md",
+      "bytes": 6702,
+      "sha256": "a214b92de5dfb6945a5fa3a552ca12a97cc555c17793e2d4afca84b89300d018"
+    }
+  ],
+  "self_hash": "excluded",
+  "business_acceptance": "未执行"
+}

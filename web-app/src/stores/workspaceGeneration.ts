@@ -77,7 +77,9 @@ export async function resumeWorkspaceJob(userId: number, contextId: string) {
     entry.error = describe(reason)
     if (pending > 0) {
       entry.job = { id: pending, status: 'PENDING', current_step: '恢复任务进度' }
-      await poll(userId, contextId)
+      // Keep the recorded error visible while the retry is pending, and let the
+      // normal poll interval resume progress instead of retrying instantly.
+      schedule(userId, contextId)
     }
   }
 }

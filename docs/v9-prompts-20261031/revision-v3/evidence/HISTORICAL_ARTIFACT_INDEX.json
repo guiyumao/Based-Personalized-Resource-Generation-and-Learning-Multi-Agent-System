@@ -1,0 +1,194 @@
+[
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidate-comparison.md",
+    "sha256": "0c7a2777b7836a83a6eca424a1752e60ad3f3ea6004e5c4206d6a32fcf53ff4e"
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\search-mcp.json",
+    "sha256": "df8f88dd5be704de50380607340d075fc1bc1acc534e69ce09bff4747536e6e5",
+    "keys": [
+      "probe",
+      "queries",
+      "upstream"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\ratings.json",
+    "sha256": "c4491bdf730fa864aeb15ca36707142e70f04f665fc917b30b77acca8ae2244a",
+    "keys": "list"
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\scores.json",
+    "sha256": "0bb5b1478af307dfde6e688029b87bc6fcf38e00bf56d77a96cabbbd430c95b1",
+    "keys": "list"
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\module-evidence.json",
+    "sha256": "08fc440d443ae11e3e1eccc80f2952ca5693401301a73b35a97a0e5bf44e678d",
+    "keys": [
+      "GeminiLight/gen-mentor",
+      "getzep/graphiti",
+      "RUCAIBox/RecBole",
+      "Raudaschl/rag-fusion"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\test-report.json",
+    "sha256": "4565f569506cb8dd3939804b6967ddcb859fd1586d84926611f64075489a1669",
+    "keys": [
+      "runs",
+      "passed",
+      "limitation"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\test-runs.json",
+    "sha256": "8e1b07f196201a01ab8c6b44e04d3ed8ac1d854ddc96046292c33d6022e935cc",
+    "keys": "list"
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidates\\gen-mentor.json",
+    "sha256": "5ddd016a21ded98f19ffd6b42b14ac1908253faee15db81cf8826ca4d5f81f7c",
+    "keys": [
+      "repo",
+      "url",
+      "commit",
+      "retrieved_at",
+      "transport",
+      "metadata",
+      "paths",
+      "tree_truncated",
+      "files",
+      "errors",
+      "dependency_audit",
+      "upstream_tests",
+      "issue_sample",
+      "test_paths"
+    ],
+    "repo": "GeminiLight/gen-mentor",
+    "commit": "79fc182c5d8027297f5233f9a6e790081da616f2",
+    "dependency_audit": "not_run",
+    "upstream_tests": "not_run",
+    "manifest_paths": [
+      "LICENSE",
+      "README.md"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidates\\graphiti.json",
+    "sha256": "2c2c6a506ebcbc2983e9a6f7b9d6b3bc92b45d8e1221704e7525423f9d581d71",
+    "keys": [
+      "repo",
+      "url",
+      "commit",
+      "retrieved_at",
+      "transport",
+      "metadata",
+      "paths",
+      "tree_truncated",
+      "files",
+      "errors",
+      "dependency_audit",
+      "upstream_tests",
+      "issue_sample",
+      "test_paths"
+    ],
+    "repo": "getzep/graphiti",
+    "commit": "72b5c59c06607e09ea855be61b6ff5a3446fc951",
+    "dependency_audit": "not_run",
+    "upstream_tests": "not_run",
+    "manifest_paths": [
+      "LICENSE",
+      "README.md",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidates\\playwright.json",
+    "sha256": "9d35347a8148d93e53de38042cab48da1e2695c33082d9670618728fbca68ee6",
+    "keys": [
+      "repo",
+      "url",
+      "commit",
+      "retrieved_at",
+      "transport",
+      "metadata",
+      "paths",
+      "tree_truncated",
+      "files",
+      "errors",
+      "dependency_audit",
+      "upstream_tests",
+      "issue_sample",
+      "test_paths"
+    ],
+    "repo": "microsoft/playwright",
+    "commit": "eac236da288cdc3d0891278a61e1a876348950a0",
+    "dependency_audit": "not_run",
+    "upstream_tests": "not_run",
+    "manifest_paths": [
+      "LICENSE",
+      "README.md",
+      "package.json"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidates\\rag-fusion.json",
+    "sha256": "2601170b34210f3d8e71257a7a492ed78d9646b52151a7096a548f3badbfb879",
+    "keys": [
+      "repo",
+      "url",
+      "commit",
+      "retrieved_at",
+      "transport",
+      "metadata",
+      "paths",
+      "tree_truncated",
+      "files",
+      "errors",
+      "dependency_audit",
+      "upstream_tests",
+      "issue_sample",
+      "test_paths"
+    ],
+    "repo": "Raudaschl/rag-fusion",
+    "commit": "1a2a820d1150fc1b9b95dee91f56fd73353ef730",
+    "dependency_audit": "not_run",
+    "upstream_tests": "not_run",
+    "manifest_paths": [
+      "LICENSE",
+      "README.md",
+      "main.py"
+    ]
+  },
+  {
+    "path": "C:\\Users\\wdx\\.codex\\worktrees\\github-project-scout\\docs\\github-project-scout\\candidates\\recbole.json",
+    "sha256": "bb659f31a54071004217db485f18eb452ffc13c2e5c4db60824df54229c8d9fb",
+    "keys": [
+      "repo",
+      "url",
+      "commit",
+      "retrieved_at",
+      "transport",
+      "metadata",
+      "paths",
+      "tree_truncated",
+      "files",
+      "errors",
+      "dependency_audit",
+      "upstream_tests",
+      "issue_sample",
+      "test_paths"
+    ],
+    "repo": "RUCAIBox/RecBole",
+    "commit": "7b02be5ec80a88310f2d04a27a82adfcbb5dc211",
+    "dependency_audit": "not_run",
+    "upstream_tests": "not_run",
+    "manifest_paths": [
+      "LICENSE",
+      "README.md",
+      "requirements.txt",
+      "setup.py"
+    ]
+  }
+]

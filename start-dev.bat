@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "ROOT_DIR=%~dp0"
-powershell -ExecutionPolicy Bypass -File "%ROOT_DIR%start-dev.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT_DIR%start-dev.ps1"
 if errorlevel 1 (
   echo.
   echo Startup failed. Check the logs in the project root.

@@ -3,6 +3,27 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+# Windows keeps a registry proxy (Internet Settings) that httpx/openai pick up
+# even when no *_PROXY environment variable exists. When that proxy is dead,
+# every model call dies with "SSL: UNEXPECTED_EOF_WHILE_READING" and assistant
+# tasks fail as "任务未完成". Keep loopback and model endpoints on the direct
+# connection; other hosts still honour the system proxy.
+if (-not $env:NO_PROXY) {
+    $env:NO_PROXY = "127.0.0.1,localhost,::1,api.deepseek.com,dashscope.aliyuncs.com"
+    $env:no_proxy = $env:NO_PROXY
+}
+
+# The live local data lives in the restored runtime database. The root
+# learning_system.db is a stale snapshot without the newer tables, so booting
+# against it makes the UI load but every data call look broken.
+$runtimeDb = Join-Path $root "artifacts\local-start-20261019\runtime.sqlite"
+if (-not $env:DATABASE_URL -and (Test-Path $runtimeDb)) {
+    $env:DATABASE_URL = "sqlite+pysqlite:///" + $runtimeDb.Replace('\', '/')
+}
+if (-not $env:ASSISTANT_TASK_EXECUTION_MODE) { $env:ASSISTANT_TASK_EXECUTION_MODE = "worker" }
+if (-not $env:LLM_PREWARM_ENABLED) { $env:LLM_PREWARM_ENABLED = "false" }
+if (-not $env:GRAPH_LLM_ENRICH_ENABLED) { $env:GRAPH_LLM_ENRICH_ENABLED = "false" }
+
 $hostAddress = if ($env:LOCAL_SERVICE_HOST) { $env:LOCAL_SERVICE_HOST } else { "127.0.0.1" }
 $frontendHost = if ($env:FRONTEND_HOST) { $env:FRONTEND_HOST } else { $hostAddress }
 $frontendPort = if ($env:FRONTEND_PORT) { [int]$env:FRONTEND_PORT } else { 5175 }
@@ -22,7 +43,6 @@ $services = @(
         Port = if ($env:AGENT_SERVICE_PORT) { [int]$env:AGENT_SERVICE_PORT } else { 8002 }
         App = "services.agent_service.app.main:app"
         FrontendEnv = "VITE_AGENT_API_BASE_URL"
-        Reload = $true
     },
     @{
         Name = "resource-service"
@@ -189,8 +209,45 @@ else {
 }
 
 Write-Host ""
-Write-Host "Startup requests sent. Verify with:"
-Write-Host "  http://$($frontendHost):$($frontendPort)"
+Write-Host "Startup requests sent. Waiting for health checks..."
+
+$failed = @()
 foreach ($service in $services) {
-    Write-Host "  http://$($hostAddress):$($service.Port)/health"
+    $healthy = $false
+    for ($attempt = 0; $attempt -lt 30; $attempt++) {
+        try {
+            $response = Invoke-WebRequest -Uri "http://$($hostAddress):$($service.Port)/health" -TimeoutSec 3 -UseBasicParsing
+            if ($response.StatusCode -eq 200) { $healthy = $true; break }
+        } catch { Start-Sleep -Milliseconds 800 }
+    }
+    if ($healthy) { Write-Host ("  OK    {0,-24} http://{1}:{2}/health" -f $service.Name, $hostAddress, $service.Port) }
+    else {
+        $failed += $service
+        Write-Host ("  FAIL  {0,-24} http://{1}:{2}/health" -f $service.Name, $hostAddress, $service.Port)
+        $err = Join-Path $serviceLogRoot "$($service.Name).stderr.log"
+        if (Test-Path $err) { Write-Host ("        last error: " + ((Get-Content $err -Tail 3) -join ' ')) }
+    }
 }
+
+$frontendOk = $false
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+    try {
+        $page = Invoke-WebRequest -Uri "http://$($frontendHost):$($frontendPort)/" -TimeoutSec 3 -UseBasicParsing
+        if ($page.StatusCode -eq 200) { $frontendOk = $true; break }
+    } catch { Start-Sleep -Milliseconds 800 }
+}
+if ($frontendOk) { Write-Host ("  OK    {0,-24} http://{1}:{2}/" -f 'web-app', $frontendHost, $frontendPort) }
+else {
+    Write-Host ("  FAIL  {0,-24} http://{1}:{2}/" -f 'web-app', $frontendHost, $frontendPort)
+    $err = Join-Path $frontendLogRoot "web-app.stderr.log"
+    if (Test-Path $err) { Write-Host ("        last error: " + ((Get-Content $err -Tail 3) -join ' ')) }
+}
+
+Write-Host ""
+if ($failed.Count -or -not $frontendOk) {
+    Write-Host "Some components did not start. Logs: $serviceLogRoot and $frontendLogRoot"
+    Write-Host "A port held by a killed process usually needs: .\stop-dev.bat, then start again."
+    exit 1
+}
+Write-Host "All local services are healthy."
+Write-Host "Open http://$($frontendHost):$($frontendPort) and sign in (demo accounts use password Demo@2026)."

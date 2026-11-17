@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import WeeklyActivityChart from '../WeeklyActivityChart.vue'
 
 type Day = { date: string; study_seconds: number | null; answers?: number }
@@ -7,6 +7,16 @@ type Day = { date: string; study_seconds: number | null; answers?: number }
 function week(values: Array<number | null>): Day[] {
   return values.map((study_seconds, index) => ({ date: `2026-10-${17 + index}`, study_seconds, answers: 0 }))
 }
+
+// The fixture week is pinned to 2026-10-17..10-23, so "today" must be frozen
+// too; otherwise this spec starts failing the day after the fixture week.
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2026-10-23T12:00:00'))
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 describe('近七日有效活动柱状图', () => {
   it('七天数据绘制七根柱，零时长日保留基线短柱而不是整条空轨道', () => {

@@ -1,3 +1,39 @@
+## 全站审计、启动加固与参赛打包（2026-10-24）
+
+- 全站只读巡检：admin 13 + teacher 6 + student 20 = 39 个路由，0 个 4xx/5xx、0 个 pageError、0 个页面级报错；两条“告警”分别是巡检自身拦截的 POST 与“学习报告已刷新”成功提示。
+- 测试：后端 `tests/unit` 865 passed。修复 `test_learning_path_draft_only_replaces_active_path_after_owner_confirms`：现行规则只归档“同学科同主题”旧计划，测试里旧的占位 subject=old 永不匹配，改为同主题数据并补注释。前端 71/71：`workspaceGeneration` 的恢复失败改为记录错误后按 2s 退避轮询（瞬时错误可见且不终止），`WeeklyActivityChart` 规格固定系统时间为 2026-10-23，避免跨日后“今天”断言必挂。
+- 启动链路加固：`scripts/start_local_services.ps1` 末尾逐个健康检查，全部 OK 才 exit 0，失败打印对应日志路径；新增 `scripts/stop_local_services.ps1` + `stop-dev.bat`，按进程树清理并处理“已死父进程仍占用端口”；`start-dev.bat` / `start-dev.ps1` / `stop-dev.bat` 统一 `-NoProfile`，避免本机 conda profile 解析错误把启动成功误报为失败；新增 `START-HERE.txt` 交付说明。
+- 打包验证（真实解包运行）：将 zip 解到临时目录后执行 start-dev，8 项健康检查全 OK、exit=0，demo_admin / demo_zhangming / demo_s01 真实密码登录均 200，包内库 125 用户 / 130 资源；随后 stop 并删除临时目录。压缩包 65,342 条目全部带 UTF-8 文件名标记，`testzip` 无坏条目，关键文件哈希与源目录一致。
+- 交付包：`C:\Users\wdx\Desktop\learning-os-submission-20261023.zip`（378.1MB，SHA256 `F1A59409…3037`）。含 `.env`、`artifacts/local-start-20261019/runtime.sqlite`、web-app 与 workspace 的 node_modules、knowledge_base、resource_artifacts；排除 `.git`、`logs`、`__pycache__`、`*.map`、各类缓存与历史证据目录。
+- 边界：Python 依赖不随包分发（目标机需已装 Anaconda 依赖）；`.env` 含 DEEPSEEK_API_KEY，公开外发前应替换；包内测试用例只做了 Node 侧全量，未在目标机复跑后端 865 项。
+
+## 课件视频失败修复：长代码块不再中断排版（2026-10-23）
+
+- 现象：课件页「制作当前课件视频」连续两次失败（`assistant_tasks` #23/#24，`resource_video`，资源 #238），报“视频公式排版失败 … 单个公式或表格行超出视频画面，请缩短内容”。
+- 根因：`scripts/render_courseware_frames.mjs` 把 `<pre>` 代码块与公式、表格行一起当作不可分割的原子块，而资源 #238（链表课件）里有一个 1898px 高的代码块，440px 一页的分页永远放不下，于是直接抛错——失败的是排版器，不是课件内容或服务。
+- 修复：代码块改为按行分页（与普通换行文本共用同一套 client rects）；对高于单页的公式/表格行按比例缩小字号（下限 11px）后再分页；兜底报错改为带实际像素高度。正文、公式、表格内容本身未改。
+- 验证：资源 #238 离线排版 45 页、最大页高 440、切片首尾相接无重叠、40 个公式 0 个非法（截图 `artifacts/video-render-20261023/frames-238/`）；`tests/unit/test_video_math.py` 5 passed；再走真实接口 `POST /resources/238/video` → 任务 #25 SUCCEEDED（14s）→ `GET /resources/238/video` 返回 4.38MB `video/webm`，cv2 解码 960×600 / 540 帧正常。
+- 同轮确认：上一轮修好的模型链路已生效——用户重试后的课件资源 #246（UDP，11025 字，22:13）已正常落库。
+- 边界：视频是无声字幕视频；失败的 #23/#24 历史任务保留；未改前端播放逻辑，刷新课件页即可读到新视频。
+
+## 课件生成失败根因：系统代理导致模型调用中断（2026-10-23）
+
+- 现象：`/student/courseware` 报“课件生成失败：任务 #22 任务未完成”；assistant_tasks#22（courseware，worker 77256，attempt 1）FAILED，ledger 记录 `APIConnectionError`，17s 内失败。端口本身 8001–8007 与 5175 全部 200，不是服务没起。
+- 根因：本机 Windows 注册表代理 `127.0.0.1:7900`（ProxyEnable=1）已失效，但 `httpx/openai` 即使没有任何 `*_PROXY` 环境变量也会经 `urllib.getproxies()` 读取注册表代理；DeepSeek 的 TLS 握手被该代理中断 → `SSL: UNEXPECTED_EOF_WHILE_READING`。实测 `trust_env=True` 连续 6 次全失败（每次约 5.1s），加 `NO_PROXY` 或 `trust_env=False` 后 0.3s 返回 200。
+- 修复：`scripts/start_local_services.ps1` 统一注入 `NO_PROXY=127.0.0.1,localhost,::1,api.deepseek.com,dashscope.aliyuncs.com`，并把 runtime.sqlite、worker 模式、关闭 prewarm 作为默认值；agent-service 去掉 `--reload`（少一层 reloader，已死父进程的子进程更不易残留占端口）。系统代理本身未改动。
+- 顺带修好的真实故障：8002 曾出现 LISTEN 但宿主 PID 已死（multiprocessing spawn 子进程继承了监听套接字），新进程 bind 报 10048；用 `taskkill /PID <owner> /T /F` 清树后恢复。停止服务请按进程树杀，不要只杀端口持有者。
+- 当前状态：`start-restored-runtime.ps1` 重启后 8001–8007 全 200，env 为 runtime.sqlite + worker + NO_PROXY；assistant-worker(PID 33476) 心跳 ONLINE，path-worker 运行；4 个 admin 接口 200。真实模型调用验证 1 次：`POST /assistant/chat` 200，144 输入 / 1 输出 token（model_calls 288→289）。
+- 边界：任务 #22 仍是 FAILED，未替用户重发课件生成（避免未经同意产生完整课件与付费调用）；`/student/courseware` 上的两张“状态待确认”卡片是前端本地回执，刷新后按后端任务状态重算；系统代理 `127.0.0.1:7900` 仍是坏的，Chrome 之外的程序（含 pytest、脚本）都可能再次踩坑，建议在“设置 → 网络 → 代理”关掉或修复它。
+
+## 看板四条“读取失败”消除：缺失服务全部拉起（2026-10-23）
+
+- 现象/根因：截图里用量统计、Worker 心跳、预算配置、最近任务四条同时失败，全部走 agentApi（8002）；实测 8002、8005、8007 端口无监听，assistant-worker 与 path-worker 也已退出（上一会话终端关闭后残留），8001/8003/8004/8006 与前端 5175 正常。
+- 处理：按在跑服务完全一致的 env 启动缺失进程——DATABASE_URL=artifacts/local-start-20261019/runtime.sqlite、ASSISTANT_TASK_EXECUTION_MODE=worker、LLM_PREWARM_ENABLED=false、GRAPH_LLM_ENRICH_ENABLED=false、`--lifespan off`；未迁移、未改业务数据。启动前在线备份 `artifacts/runtime-start-20261023/before-start.sqlite`（users 125 / model_calls 282，quick_check ok）。
+- 结果：8001–8007 `/health` 全 200；`/admin/dashboard`、`/admin/workers`、`/admin/model-budget`、`/admin/operations/tasks` 全 200（7 天真实数据、18 注册 Worker / 在线 1、最近任务 6 条）。assistant-worker 心跳持续写入（combined，batches 增长），path-worker 无 RabbitMQ 时按 sweep 轮询。
+- 验证：`tests/e2e/run-admin-dashboard.mjs` 对真实运行库 live 跑两次通过（10 项断言、pageErrors 空，截图 dashboard-1920/1440/1366/820/390.png）；自写只读页面巡检 39 页（admin 13 / teacher 6 / student 20）0 个 5xx、0 个 pageError，唯一失败项是巡检脚本自身阻断的 POST `/assistant/chat`。model_calls 282→283（一条 unattributed 的 APIConnectionError，0 token 计费）。证据 `artifacts/runtime-start-20261023/`（verify-result.json、page-smoke.json、dashboard-final/）。
+- 启动陷阱修复：`start-dev.ps1` 在未显式设置 DATABASE_URL 时改指 runtime.sqlite，并补 worker 模式、关闭 prewarm；否则一键启动会落到缺表的根 `learning_system.db`（users 92、无 model_calls/worker_instances），表现为“页面能开、数据全空”。`start-restored-runtime.ps1` 原有显式 env 优先生效。已用该脚本实际拉起过 agent-service（随后手动以无 reload 方式重启统一为 `--lifespan off`），只做语法与逻辑校验，未再整体重跑。
+- 边界：未做真实付费生成验收，仅验证 DeepSeek 网络可达（无 key 请求返回 401）与前端只读链路；Worker 列表 16 条 STALE 为历史心跳（接口已标 STALE，不计在线）；`/learning/issues` 404 属脚本猜测的旧路径，非接口缺失；5173 是另一项目（实验室设备与耗材管理系统），与本平台无关，本平台前端为 5175。
+
 ## 产品首页重设计与内外主题联动（2026-10-23）
 
 - LandingView 使用独立“知识探索地图”插画 knowledge-landscape.webp（约169KB），不复用登录页书本图；重排首屏、功能/角色/协同区，保留导航与登录入口。ThemePicker 为首页与登录页共享外观入口；LoginView 清除固定调色，继承原全站主题变量。
@@ -365,3 +401,15 @@ INC-01 后需核对 DeepSeek 账单并决定是否轮换测试密钥；后续真
 已新增并激活 /student/analytics 与 /student/profile，侧栏及顶栏入口已接通。分析读取实际活动、作答、笔记、闪卡与对话，含7/30/90天热图/趋势/复习助手；画像支持四轴偏好、六项描述编辑保存、雷达和原行为指标证据。原报告/深度分析保留，未知不填虚假分数。复用UserProfile JSON，无迁移；笔记统计按id计数兼容当前运行库。
 
 相关24 passed/90 warnings，最终前端build通过；独立Chromium保存刷新/取消/统计/越权/移动端通过。当前5175真实页面、8001/8004接口、菜单、编辑取消及刷新读回通过，pageErrors为空；共享数据仅只读验收。证据 artifacts/learner-insights-20261021/SUMMARY.md 及 activation/live-browser-result.json。当前库备份 activation/before-activation.sqlite，无付费调用。用户/评价服务已加载新路由，同期其他任务刷新进程后以实际端口及 verification-processes.json 为准；勿重用历史PID。全局融合仍PARTIAL，下一步沿既有P1范围继续，勿把两页验收扩称全站完成。
+
+## 可视化 Playwright Test 隔离入口（2026-10-31）
+- 新增 tests/e2e/run-playwright.ps1、playwright_runtime.py、playwright.config.mjs、specs/core.spec.mjs 与 PLAYWRIGHT-TEST.md；依赖锁定 @playwright/test 1.61.1。
+- Chrome headed、录像关闭；独立 SQLite/知识目录，不加载生产 dotenv，不修改共享运行库。最终 artifacts/playwright-test-20261031-final：4 passed，exit 0，17.781s。覆盖用户/RBAC、课堂加入与任务、通知已读/打卡/教师计划、知识审核发布与学生检索。
+- 未覆盖全部管理表单、学生自主编辑计划、真实跨设备和分布式部署；细节见 tests/e2e/PLAYWRIGHT-TEST.md。未改业务代码，未自动提交。
+
+
+## Zhixue QA MCP 核心版本（2026-10-31）
+- tools/zhixue-qa-mcp：10个官方SDK工具，已登记Codex全局MCP；docs/qa 保存Prompt、43项矩阵、Schema和协议实测。
+- 独立批次2管理员/3教师/10学生、3班/3课/10成员；API创建与合成历史明确区分。受控失败1项→关闭注入后48 passed(含43导航巡检)，提交评分新增断言后P0 5 passed；外键/关系/清理/进程重启查询通过。
+- 全功能AI业务、并发/过期/网络/性能、Codex桌面重启与UI Mode人工验收未完成。详见docs/qa/acceptance-report.md。未改产品源码，不宣称全站业务通过。
+

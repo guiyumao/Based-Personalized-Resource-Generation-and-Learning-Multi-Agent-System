@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-01",
+  "method": "package.json read only; no executable/browser test",
+  "packages": [
+    {
+      "requested_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\workspace\\node_modules\\playwright\\package.json",
+      "resolved_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\workspace\\node_modules\\playwright\\package.json",
+      "name": "playwright",
+      "runtime_version": "1.61.1",
+      "license": "Apache-2.0",
+      "sha256": "6b840268612656f0639fb7d68782e8353bdf11518589d30ddf66f283c2670ed5"
+    },
+    {
+      "requested_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\tests\\e2e\\node_modules\\@playwright\\test\\package.json",
+      "resolved_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\tests\\e2e\\node_modules\\@playwright\\test\\package.json",
+      "name": "@playwright/test",
+      "runtime_version": "1.61.1",
+      "license": "Apache-2.0",
+      "sha256": "9d8556509e073169efec663b7f71c13f17d7002b307d00d48bf88ee91c387f3e"
+    },
+    {
+      "requested_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\tests\\e2e\\node_modules\\playwright\\package.json",
+      "resolved_path": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\workspace\\node_modules\\playwright\\package.json",
+      "name": "playwright",
+      "runtime_version": "1.61.1",
+      "license": "Apache-2.0",
+      "sha256": "6b840268612656f0639fb7d68782e8353bdf11518589d30ddf66f283c2670ed5"
+    }
+  ],
+  "git_commit_to_package_mapping": "not_verified"
+}

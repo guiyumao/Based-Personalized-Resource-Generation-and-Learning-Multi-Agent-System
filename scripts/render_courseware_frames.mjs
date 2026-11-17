@@ -35,26 +35,40 @@ try {
   await page.evaluate(() => document.fonts.ready)
   const layout = await page.evaluate(() => {
     const host = document.querySelector('#source')
+    const MAX_SLICE = 440
     // Keep formulas and table rows atomic, and find actual wrapped text lines.
     for (const el of host.querySelectorAll('.katex')) {
       if (el.offsetWidth > 870) el.style.fontSize = `${25 * 1.12 * 870 / el.offsetWidth}px`
     }
+    // A display formula or a table row taller than one page can never be
+    // paginated, so shrink it until it fits instead of failing the whole video.
+    for (const el of host.querySelectorAll('.katex, tr')) {
+      const box = el.getBoundingClientRect()
+      if (box.height > MAX_SLICE) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 25
+        el.style.fontSize = `${Math.max(11, size * MAX_SLICE / box.height)}px`
+      }
+    }
+    // Code blocks are paginated line by line like wrapped text: a long snippet
+    // used to be treated as one atomic block and aborted the render.
     const bands = []
-    for (const el of host.querySelectorAll('.katex, tr, pre')) {
+    for (const el of host.querySelectorAll('.katex, tr')) {
       const r = el.getBoundingClientRect(); bands.push([r.top, r.bottom])
     }
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {
       const node = walker.currentNode
-      if (!node.textContent.trim() || node.parentElement.closest('.katex,tr,pre')) continue
+      if (!node.textContent.trim() || node.parentElement.closest('.katex,tr')) continue
       const range = document.createRange(); range.selectNodeContents(node)
-      for (const r of range.getClientRects()) bands.push([r.top, r.bottom])
+      for (const r of range.getClientRects()) {
+        if (r.height > 0.5) bands.push([r.top, r.bottom])
+      }
     }
     const height = Math.ceil(host.getBoundingClientRect().height)
     const slices = []
     let start = 0
     while (start < height) {
-      let end = Math.min(start + 440, height)
+      let end = Math.min(start + MAX_SLICE, height)
       let adjusted = true
       while (adjusted) {
         adjusted = false
@@ -62,7 +76,11 @@ try {
           if (top < end && bottom > end && top > start) { end = top; adjusted = true }
         }
       }
-      if (bands.some(([top, bottom]) => top < end && bottom > end)) throw new Error('单个公式或表格行超出视频画面，请缩短内容')
+      const blocking = bands.filter(([top, bottom]) => top < end && bottom > end)
+      if (blocking.length) {
+        const [top, bottom] = blocking[0]
+        throw new Error(`单个公式或表格行超出视频画面（${Math.round(bottom - top)}px），请缩短内容`)
+      }
       if (end <= start) throw new Error('视频分页失败')
       slices.push([start, end]); start = end
     }

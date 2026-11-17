@@ -1,0 +1,269 @@
+{
+  "features": [
+    {
+      "feature": "学习概览",
+      "route": "/student/dashboard",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习路径",
+      "route": "/student/learning-path",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习工作区",
+      "route": "/student/workspace",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "课件中心",
+      "route": "/student/courseware",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "我的课堂",
+      "route": "/student/classroom",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "课堂广场",
+      "route": "/student/classroom-plaza",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "我的课程表",
+      "route": "/student/timetable",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习打卡",
+      "route": "/student/checkin",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "练习测评",
+      "route": "/student/exercise",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "错题本",
+      "route": "/student/mistakes",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "收藏本",
+      "route": "/student/favorites",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "笔记与闪卡",
+      "route": "/student/study-tools",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "知识图谱",
+      "route": "/student/knowledge-graph",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习报告",
+      "route": "/student/report",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习分析",
+      "route": "/student/analytics",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习画像",
+      "route": "/student/profile",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "成绩单分析",
+      "route": "/student/transcripts",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "智能问答",
+      "route": "/student/qa",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习资源",
+      "route": "/student/resources",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "教师总览",
+      "route": "/teacher/overview",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "班级管理",
+      "route": "/teacher/classes",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "课程知识库",
+      "route": "/teacher/knowledge-base",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习范围",
+      "route": "/teacher/scopes",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学生洞察",
+      "route": "/teacher/students",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "教学分析",
+      "route": "/teacher/analytics",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "成绩单分析",
+      "route": "/teacher/transcripts",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "作业管理",
+      "route": "/teacher/homework",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "打卡与签到",
+      "route": "/teacher/checkin",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "课程安排",
+      "route": "/teacher/schedule",
+      "source": "web-app/src/config/navigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "消息发布",
+      "route": "/admin/notifications",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "数据看板",
+      "route": "/admin",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "用户管理",
+      "route": "/admin/users",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学科管理",
+      "route": "/admin/subjects",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学科规划与知识点",
+      "route": "/admin/knowledge/construction",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "知识库管理",
+      "route": "/admin/knowledge",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "审核与发布",
+      "route": "/admin/knowledge/review",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "自动维护配置",
+      "route": "/admin/knowledge/maintenance",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "学习资源管理",
+      "route": "/admin/resources",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "AI 用量与任务监控",
+      "route": "/admin/tasks",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "提示词与图文配置",
+      "route": "/admin/prompts",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "打卡与签到审计",
+      "route": "/admin/checkin",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "操作日志",
+      "route": "/admin/logs",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    },
+    {
+      "feature": "系统配置",
+      "route": "/admin/settings",
+      "source": "web-app/src/config/adminNavigation.ts",
+      "status": "UNVERIFIED"
+    }
+  ],
+  "sources": [
+    "docs/functionality.md",
+    "docs/openapi.yaml",
+    "docs/testing/current-issues-summary-20261019.md"
+  ],
+  "framework": "Vue3 + Pinia / FastAPI + SQLAlchemy",
+  "note": "Static discovery is not behavioral verification"
+}

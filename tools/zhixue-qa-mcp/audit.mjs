@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {inventory,ROOT} from './server.mjs';
+const d=inventory();
+const evidenceFile=path.join(ROOT,'docs/qa/protocol-full-acceptance.json');
+const evidence=fs.existsSync(evidenceFile)?JSON.parse(fs.readFileSync(evidenceFile,'utf8')):null;
+const inspected=evidence?.results.find(r=>r.tool==='inspect_system')?.data.data.features;
+const accepted=JSON.stringify(inspected)===JSON.stringify(d.features)&&evidence.results.some(r=>r.data?.data?.attempts?.some(a=>a.passed===48&&a.failed===0));
+const coverage={'/teacher/classes':'core: create/join/reload; PARTIAL','/student/classroom':'core: join/task/plan; PARTIAL','/admin/knowledge':'core: review/publish/search API; PARTIAL'};
+let md='# 智学功能覆盖矩阵\n\n来源：当前导航、功能文档、实际 API 测试。QA 编号是本次测试编号，不是正式需求编号。\n\n|编号|角色|功能|页面|源码|业务验证|\n|---|---|---|---|---|---|\n';
+d.features.forEach((f,i)=>md+='|QA-'+String(i+1).padStart(3,'0')+'|'+f.route.split('/')[1]+'|'+f.feature+'|'+f.route+'|'+f.source+'|'+(accepted?(coverage[f.route]||'导航巡检 PASS；业务 UNVERIFIED'):'UNVERIFIED')+'|\n');
+md+='\n非功能矩阵：越权/重复用户/非法角色已覆盖；过期身份、并发、网络失败、分页统计与性能阈值 UNVERIFIED。AI 语义关联评估 UNVERIFIED；默认无真实 AI 调用。\n';
+fs.writeFileSync(path.join(ROOT,'docs/qa/coverage-matrix.md'),md);
+fs.writeFileSync(path.join(ROOT,'docs/qa/discovered-features.json'),JSON.stringify(d,null,2));
+console.log('Discovered',d.features.length,'navigation features');

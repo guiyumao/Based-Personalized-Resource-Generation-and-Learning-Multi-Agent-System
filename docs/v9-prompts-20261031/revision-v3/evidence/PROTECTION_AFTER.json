@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-01",
+  "original_v2_hashes": {
+    "docs/v9-prompts-20261031/V9_ACCEPTANCE_GATES.md": "be3d39ab7b323a5be572b7bc0c503d2d0a89a70531a58f8fed15c28332613d97",
+    "docs/v9-prompts-20261031/V9_MASTER_IMPLEMENTATION_PROMPT.md": "5669bb7c10f9b82bd1ac5e4abe5646ad2e3cc9e7f54316a5dc14527da796fb34",
+    "docs/v9-prompts-20261031/V9_OPEN_SOURCE_INTEGRATION_MATRIX.md": "1fa495d1d241334d76dfcd5342d9b705b4f5cb36a2398c2b9fa0c98228b661db",
+    "docs/v9-prompts-20261031/V9_PHASE_PROMPTS.md": "463e8610687d2e0d7d4525d948701638dce39d0789ab689a859508b635bcdc20",
+    "docs/v9-prompts-20261031/V9_PROMPT_OPTIMIZATION_REPORT.md": "0025efd1e9da83e197621fe7f746a668b72779730eca8389fb59d5f2323c06a2",
+    "docs/v9-prompts-20261031/evidence/INPUT_AND_OPTIMIZATION_TRACE.md": "26271bd0eb97eda9e295b66ae23a24ae8fa31f92d611490f0d93840c8c343c60",
+    "docs/v9-prompts-20261031/evidence/VALIDATION.md": "0448f2d9f5beb9171d1549a97f0fdc4f0c6f8d6a4d57be831509a62587b47610"
+  },
+  "tracked_diff_sha256": "c2bb93bb23c5ea341afde917d73fb26800dc8de6f274c3a03803a25a32539150",
+  "status": " M .gitignore\n M DEV_STATE.md\n D output/func-doc-20261021/pipeline-state.yaml\n D output/func-doc-20261021/stage1/final_draft.md\n D output/func-doc-20261021/stage2/design_tokens.json\n D output/func-doc-20261021/stage2/formatted-系统功能文档.html\n D output/func-doc-20261021/stage3/系统功能文档.docx\n M scripts/render_courseware_frames.mjs\n M scripts/start_local_services.ps1\n M start-dev.bat\n M start-dev.ps1\n M tests/e2e/package.json\n M tests/unit/test_assistant_tasks.py\n M web-app/src/components/__tests__/WeeklyActivityChart.spec.ts\n M web-app/src/stores/workspaceGeneration.ts\n?? .slidep/\n?? START-HERE.txt\n?? docs/qa/\n?? docs/v9-prompts-20261031/\n?? scripts/stop_local_services.ps1\n?? stop-dev.bat\n?? tests/e2e/PLAYWRIGHT-TEST.md\n?? tests/e2e/package-lock.json\n?? tests/e2e/playwright.config.mjs\n?? tests/e2e/playwright_runtime.py\n?? tests/e2e/run-playwright.ps1\n?? tests/e2e/specs/\n?? tests/fixtures/\n?? tools/\n",
+  "skill_hashes": {
+    "SKILL.md": "b5ba1525d7964004d8664fea9d5028972cca599f346ff4662152479b94e25cb3",
+    "references/core-patterns.md": "508199c575439e3d021848df67cb8a8be7675f0e1f2e8c77438e0e4734ca415c",
+    "references/model-family-notes.md": "57a5292ec6e68c846136599c8a424e95330aecc3d2443831fa0a4283fa0f2f04",
+    "references/meta-optimization-loop.md": "9489e6ee08a184319a3ac3e88de54ea9f91bc2da74e4ee2dd8ada662291a9e71"
+  },
+  "scope": "V2/历史证据/改动保护；未读取所有私密或未跟踪内容，不宣称其全量字节审计"
+}

@@ -238,7 +238,9 @@ def test_learning_path_draft_only_replaces_active_path_after_owner_confirms(assi
     other_headers = {"Authorization": f"Bearer {create_access_token(str(other_id))}"}
     with assistant_tasks.SessionLocal() as db:
         previous = LearningPath(user_id=user_id, status="active", path_data_json={
-            "subject": "old", "stages": [{"title": "原计划", "tasks": []}],
+            # Saving a confirmed plan replaces the open plan of the same subject
+            # and topic; plans for other topics stay active on purpose.
+            "subject": "TCP", "knowledge_point": "TCP", "stages": [{"title": "原计划", "tasks": []}],
         })
         db.add(previous)
         db.commit()
@@ -254,7 +256,7 @@ def test_learning_path_draft_only_replaces_active_path_after_owner_confirms(assi
                 "status": "success", "agent_calls": [], "citations": [],
                 "selected_agents": ["path_planning_agent"],
                 "outputs": {"path_planning_agent": {"status": "completed", "learning_path": {
-                    "subject": "TCP", "stages": [{"title": "运输层复习", "tasks": [{"title": "复习 TCP"}]}],
+                    "subject": "TCP", "knowledge_point": "TCP", "stages": [{"title": "运输层复习", "tasks": [{"title": "复习 TCP"}]}],
                 }}},
             }
 

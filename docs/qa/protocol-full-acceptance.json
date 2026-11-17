@@ -1,0 +1,3617 @@
+{
+  "batch_id": "qa-acceptance-1793377008109",
+  "results": [
+    {
+      "tool": "inspect_system",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": null,
+        "data": {
+          "features": [
+            {
+              "feature": "学习概览",
+              "route": "/student/dashboard",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习路径",
+              "route": "/student/learning-path",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习工作区",
+              "route": "/student/workspace",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课件中心",
+              "route": "/student/courseware",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "我的课堂",
+              "route": "/student/classroom",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课堂广场",
+              "route": "/student/classroom-plaza",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "我的课程表",
+              "route": "/student/timetable",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习打卡",
+              "route": "/student/checkin",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "练习测评",
+              "route": "/student/exercise",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "错题本",
+              "route": "/student/mistakes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "收藏本",
+              "route": "/student/favorites",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "笔记与闪卡",
+              "route": "/student/study-tools",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "知识图谱",
+              "route": "/student/knowledge-graph",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习报告",
+              "route": "/student/report",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习分析",
+              "route": "/student/analytics",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习画像",
+              "route": "/student/profile",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "成绩单分析",
+              "route": "/student/transcripts",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "智能问答",
+              "route": "/student/qa",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习资源",
+              "route": "/student/resources",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "教师总览",
+              "route": "/teacher/overview",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "班级管理",
+              "route": "/teacher/classes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课程知识库",
+              "route": "/teacher/knowledge-base",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习范围",
+              "route": "/teacher/scopes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学生洞察",
+              "route": "/teacher/students",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "教学分析",
+              "route": "/teacher/analytics",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "成绩单分析",
+              "route": "/teacher/transcripts",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "作业管理",
+              "route": "/teacher/homework",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "打卡与签到",
+              "route": "/teacher/checkin",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课程安排",
+              "route": "/teacher/schedule",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "消息发布",
+              "route": "/admin/notifications",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "数据看板",
+              "route": "/admin",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "用户管理",
+              "route": "/admin/users",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学科管理",
+              "route": "/admin/subjects",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学科规划与知识点",
+              "route": "/admin/knowledge/construction",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "知识库管理",
+              "route": "/admin/knowledge",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "审核与发布",
+              "route": "/admin/knowledge/review",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "自动维护配置",
+              "route": "/admin/knowledge/maintenance",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习资源管理",
+              "route": "/admin/resources",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "AI 用量与任务监控",
+              "route": "/admin/tasks",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "提示词与图文配置",
+              "route": "/admin/prompts",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "打卡与签到审计",
+              "route": "/admin/checkin",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "操作日志",
+              "route": "/admin/logs",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "系统配置",
+              "route": "/admin/settings",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            }
+          ],
+          "sources": [
+            "docs/functionality.md",
+            "docs/openapi.yaml",
+            "docs/testing/current-issues-summary-20261019.md"
+          ],
+          "framework": "Vue3 + Pinia / FastAPI + SQLAlchemy",
+          "note": "Static discovery is not behavioral verification"
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "check_test_environment",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": null,
+        "data": {
+          "chrome": true,
+          "playwright": true,
+          "productionWrites": false,
+          "paidAI": false
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "create_test_users",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "counts": {
+            "admin": 2,
+            "teacher": 3,
+            "student": 10
+          },
+          "bootstrap_admin": 1,
+          "created_via_api": [
+            {
+              "username": "qa-admin-2",
+              "role": "admin",
+              "creation": "real API"
+            },
+            {
+              "username": "navigation-teacher",
+              "role": "teacher",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-teacher-2",
+              "role": "teacher",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-teacher-3",
+              "role": "teacher",
+              "creation": "real API"
+            },
+            {
+              "username": "navigation-student",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-2",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-3",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-4",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-5",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-6",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-7",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-8",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-9",
+              "role": "student",
+              "creation": "real API"
+            },
+            {
+              "username": "qa-student-10",
+              "role": "student",
+              "creation": "real API"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "seed_test_data",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "classes": [
+            {
+              "id": 1,
+              "course_id": 1,
+              "students": [
+                "navigation-student",
+                "qa-student-4",
+                "qa-student-7",
+                "qa-student-10"
+              ],
+              "task_id": 1
+            },
+            {
+              "id": 2,
+              "course_id": 2,
+              "students": [
+                "qa-student-2",
+                "qa-student-5",
+                "qa-student-8"
+              ],
+              "task_id": 2
+            },
+            {
+              "id": 3,
+              "course_id": 3,
+              "students": [
+                "qa-student-3",
+                "qa-student-6",
+                "qa-student-9"
+              ],
+              "task_id": 3
+            }
+          ],
+          "creation": "class/course/task/plan/enrollment/checkin via real API",
+          "synthetic_history": [
+            "exercise",
+            "answer score",
+            "study activity"
+          ],
+          "ai": "not called"
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "verify_business_data",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "role_counts": {
+            "admin": 2,
+            "teacher": 3,
+            "student": 10
+          },
+          "foreign_key_violations": 0,
+          "table_counts": {
+            "courses": 3,
+            "class_enrollments": 10,
+            "assignments": 3,
+            "learning_paths": 10,
+            "answer_records": 10,
+            "study_activities": 10
+          },
+          "valid": true
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "generate_test_cases",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "features": [
+            {
+              "feature": "学习概览",
+              "route": "/student/dashboard",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习路径",
+              "route": "/student/learning-path",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习工作区",
+              "route": "/student/workspace",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课件中心",
+              "route": "/student/courseware",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "我的课堂",
+              "route": "/student/classroom",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课堂广场",
+              "route": "/student/classroom-plaza",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "我的课程表",
+              "route": "/student/timetable",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习打卡",
+              "route": "/student/checkin",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "练习测评",
+              "route": "/student/exercise",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "错题本",
+              "route": "/student/mistakes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "收藏本",
+              "route": "/student/favorites",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "笔记与闪卡",
+              "route": "/student/study-tools",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "知识图谱",
+              "route": "/student/knowledge-graph",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习报告",
+              "route": "/student/report",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习分析",
+              "route": "/student/analytics",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习画像",
+              "route": "/student/profile",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "成绩单分析",
+              "route": "/student/transcripts",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "智能问答",
+              "route": "/student/qa",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习资源",
+              "route": "/student/resources",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "教师总览",
+              "route": "/teacher/overview",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "班级管理",
+              "route": "/teacher/classes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课程知识库",
+              "route": "/teacher/knowledge-base",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习范围",
+              "route": "/teacher/scopes",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学生洞察",
+              "route": "/teacher/students",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "教学分析",
+              "route": "/teacher/analytics",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "成绩单分析",
+              "route": "/teacher/transcripts",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "作业管理",
+              "route": "/teacher/homework",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "打卡与签到",
+              "route": "/teacher/checkin",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "课程安排",
+              "route": "/teacher/schedule",
+              "source": "web-app/src/config/navigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "消息发布",
+              "route": "/admin/notifications",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "数据看板",
+              "route": "/admin",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "用户管理",
+              "route": "/admin/users",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学科管理",
+              "route": "/admin/subjects",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学科规划与知识点",
+              "route": "/admin/knowledge/construction",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "知识库管理",
+              "route": "/admin/knowledge",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "审核与发布",
+              "route": "/admin/knowledge/review",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "自动维护配置",
+              "route": "/admin/knowledge/maintenance",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "学习资源管理",
+              "route": "/admin/resources",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "AI 用量与任务监控",
+              "route": "/admin/tasks",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "提示词与图文配置",
+              "route": "/admin/prompts",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "打卡与签到审计",
+              "route": "/admin/checkin",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "操作日志",
+              "route": "/admin/logs",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            },
+            {
+              "feature": "系统配置",
+              "route": "/admin/settings",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "status": "UNVERIFIED"
+            }
+          ],
+          "sources": [
+            "docs/functionality.md",
+            "docs/openapi.yaml",
+            "docs/testing/current-issues-summary-20261019.md"
+          ],
+          "framework": "Vue3 + Pinia / FastAPI + SQLAlchemy",
+          "note": "Static discovery is not behavioral verification",
+          "cases": [
+            {
+              "id": "NAV-1",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/dashboard, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-2",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/learning-path, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-3",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/workspace, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-4",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/courseware, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-5",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/classroom, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-6",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/classroom-plaza, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-7",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/timetable, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-8",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/checkin, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-9",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/exercise, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-10",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/mistakes, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-11",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/favorites, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-12",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/study-tools, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-13",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/knowledge-graph, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-14",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/report, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-15",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/analytics, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-16",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/profile, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-17",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/transcripts, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-18",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/qa, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-19",
+              "module": "student",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /student/resources, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-20",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/overview, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-21",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/classes, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-22",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/knowledge-base, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-23",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/scopes, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-24",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/students, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-25",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/analytics, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-26",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/transcripts, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-27",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/homework, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-28",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/checkin, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-29",
+              "module": "teacher",
+              "priority": "P1",
+              "source": "web-app/src/config/navigation.ts",
+              "scenario": "Login as role, visit /teacher/schedule, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-30",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/notifications, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-31",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-32",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/users, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-33",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/subjects, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-34",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/knowledge/construction, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-35",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/knowledge, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-36",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/knowledge/review, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-37",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/knowledge/maintenance, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-38",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/resources, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-39",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/tasks, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-40",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/prompts, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-41",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/checkin, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-42",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/logs, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            },
+            {
+              "id": "NAV-43",
+              "module": "admin",
+              "priority": "P1",
+              "source": "web-app/src/config/adminNavigation.ts",
+              "scenario": "Login as role, visit /admin/settings, assert persisted business data and authorization",
+              "status": "UNVERIFIED"
+            }
+          ],
+          "executable": [
+            "core.spec.mjs",
+            "qa-control.spec.mjs"
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "run_test_suite",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempt": "attempt-1",
+          "poll_tool": "get_test_results"
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "FAILED",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "collect_failure_evidence",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "files": [
+            "attempt-1\\html-report\\data\\852a02719562714d8239c07c6cdba26c6be37fac.png",
+            "attempt-1\\html-report\\data\\bab527464b4d2a8562d596df123a18779060f280.zip",
+            "attempt-1\\html-report\\index.html",
+            "attempt-1\\html-report\\trace\\index.html",
+            "attempt-1\\html-report\\trace\\snapshot.html",
+            "attempt-1\\html-report\\trace\\uiMode.html",
+            "attempt-1\\launcher.log",
+            "attempt-1\\results.json",
+            "attempt-1\\summary.json",
+            "attempt-1\\test-results\\.last-run.json",
+            "attempt-1\\test-results\\qa-control--P0-control-stu-8d089-d-failure-evidence-pipeline\\test-failed-1.png",
+            "attempt-1\\test-results\\qa-control--P0-control-stu-8d089-d-failure-evidence-pipeline\\trace.zip",
+            "attempt-1\\vite.log",
+            "batch.json",
+            "operations.log",
+            "verify.json"
+          ],
+          "warning": "Local traces may contain test credentials; do not publish raw artifacts"
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "run_test_suite",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempt": "attempt-2",
+          "poll_tool": "get_test_results"
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "RUNNING",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "state": "RUNNING_OR_INTERRUPTED"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "PASSED",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "exit_code": 0,
+              "passed": 48,
+              "failed": 0,
+              "skipped": 0,
+              "duration_ms": 79344.176,
+              "controlled_failure": false
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "get_test_results",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "state": "PASSED",
+          "attempts": [
+            {
+              "attempt": "attempt-1",
+              "exit_code": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "duration_ms": 2018.333,
+              "controlled_failure": true
+            },
+            {
+              "attempt": "attempt-2",
+              "exit_code": 0,
+              "passed": 48,
+              "failed": 0,
+              "skipped": 0,
+              "duration_ms": 79344.176,
+              "controlled_failure": false
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "tool": "cleanup_test_data",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "batch_id": "qa-acceptance-1793377008109",
+        "data": {
+          "deleted": true,
+          "batch_id": "qa-acceptance-1793377008109"
+        },
+        "error": null
+      }
+    }
+  ]
+}

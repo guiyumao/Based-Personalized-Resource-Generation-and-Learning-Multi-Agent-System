@@ -1,0 +1,2368 @@
+{
+  "api_operations": [
+    {
+      "source": "services/agent_service/app/api/routes/agents.py",
+      "method": "post",
+      "path": "'/coordinate'",
+      "function": "coordinate",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/agents.py",
+      "method": "post",
+      "path": "'/coordinate/async'",
+      "function": "coordinate_async",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/agents.py",
+      "method": "get",
+      "path": "'/coordinate/tasks/{task_id}'",
+      "function": "coordination_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/agents.py",
+      "method": "get",
+      "path": "'/coordinate/tasks'",
+      "function": "coordination_task_list",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/attachments'",
+      "function": "upload_attachment",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "get",
+      "path": "'/attachments'",
+      "function": "list_attachments",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "delete",
+      "path": "'/attachments/{attachment_id}'",
+      "function": "delete_attachment",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/chat'",
+      "function": "assistant_chat",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/chat/stream'",
+      "function": "stream_assistant_chat",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "get",
+      "path": "'/tasks'",
+      "function": "list_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "get",
+      "path": "'/tasks/{task_id}'",
+      "function": "get_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/tasks/{task_id}/cancel'",
+      "function": "cancel_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/tasks/{task_id}/request-cancel'",
+      "function": "request_running_task_cancel",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/tasks/{task_id}/retry'",
+      "function": "retry_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/tasks/{task_id}/confirm-path'",
+      "function": "confirm_learning_path",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "get",
+      "path": "'/capabilities'",
+      "function": "capabilities",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "get",
+      "path": "'/memory'",
+      "function": "list_memory",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "post",
+      "path": "'/memory'",
+      "function": "create_memory",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "put",
+      "path": "'/memory/{memory_id}'",
+      "function": "update_memory",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/assistant.py",
+      "method": "delete",
+      "path": "'/memory/{memory_id}'",
+      "function": "delete_memory",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/chat.py",
+      "method": "post",
+      "path": "'/sessions/new'",
+      "function": "create_chat_session",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/chat.py",
+      "method": "get",
+      "path": "'/sessions'",
+      "function": "list_chat_sessions",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/chat.py",
+      "method": "get",
+      "path": "'/sessions/{session_id}'",
+      "function": "get_chat_session",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/chat.py",
+      "method": "post",
+      "path": "'/chat'",
+      "function": "send_chat_message",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/chat.py",
+      "method": "delete",
+      "path": "'/sessions/{session_id}'",
+      "function": "delete_chat_session",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/generation.py",
+      "method": "get",
+      "path": "'/tasks'",
+      "function": "generation_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/graph.py",
+      "method": "get",
+      "path": "'/cache-stats'",
+      "function": "get_cache_stats",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/graph.py",
+      "method": "post",
+      "path": "'/dependencies'",
+      "function": "get_dependency_path",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/graph.py",
+      "method": "get",
+      "path": "'/related-resources/{knowledge_point}'",
+      "function": "get_related_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/graph.py",
+      "method": "post",
+      "path": "'/visualization'",
+      "function": "get_visualization_graph",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/graph.py",
+      "method": "post",
+      "path": "'/enrichment'",
+      "function": "propose_graph_enrichment",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_acquisition.py",
+      "method": "post",
+      "path": "'/context'",
+      "function": "context",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/publish-task'",
+      "function": "publish_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/withdraw'",
+      "function": "withdraw",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "get",
+      "path": "''",
+      "function": "list_candidates",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "get",
+      "path": "'/{candidate_id}/diff'",
+      "function": "candidate_diff",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "''",
+      "function": "create_candidate",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "patch",
+      "path": "'/{candidate_id}'",
+      "function": "update_candidate",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/submit'",
+      "function": "submit",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/revision'",
+      "function": "revision",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/review'",
+      "function": "review",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_candidates.py",
+      "method": "post",
+      "path": "'/{candidate_id}/publish'",
+      "function": "publish",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "post",
+      "path": "'/subjects'",
+      "function": "manual_subject",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "post",
+      "path": "'/subjects/{subject_id}/points'",
+      "function": "manual_point",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "post",
+      "path": "'/subject-plans'",
+      "function": "plan_subject",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "post",
+      "path": "'/subject-plans/{task_id}/confirm'",
+      "function": "confirm_subject",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "get",
+      "path": "'/subjects'",
+      "function": "subjects",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "get",
+      "path": "'/subjects/{subject_id}/points'",
+      "function": "points",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_construction.py",
+      "method": "post",
+      "path": "'/points/build'",
+      "function": "build_points",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/documents'",
+      "function": "documents",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/auto-backfill/stats'",
+      "function": "auto_backfill_stats",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/inspection/orphans'",
+      "function": "orphan_inspection",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "post",
+      "path": "'/documents/upload'",
+      "function": "upload_document",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "post",
+      "path": "'/documents/classify'",
+      "function": "classify",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/subjects/preflight'",
+      "function": "preflight",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "post",
+      "path": "'/reconcile'",
+      "function": "reconcile_publications",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/subjects/overview'",
+      "function": "subject_overview",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/subjects/{subject_id}/coverage'",
+      "function": "coverage",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/documents/{document_id}'",
+      "function": "detail",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/documents/{document_id}/original'",
+      "function": "original",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/documents/{document_id}/history'",
+      "function": "history",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "get",
+      "path": "'/documents/{document_id}/chunks'",
+      "function": "chunks",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "post",
+      "path": "'/documents/{document_id}/candidate'",
+      "function": "stage",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_documents.py",
+      "method": "post",
+      "path": "'/documents/{document_id}/archive'",
+      "function": "archive",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_maintenance.py",
+      "method": "post",
+      "path": "''",
+      "function": "create_maintenance_plan",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_maintenance.py",
+      "method": "get",
+      "path": "''",
+      "function": "list_maintenance_plans",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_maintenance.py",
+      "method": "patch",
+      "path": "'/{plan_id}'",
+      "function": "update_maintenance_plan",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_maintenance.py",
+      "method": "get",
+      "path": "'/{plan_id}/reports'",
+      "function": "maintenance_reports",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "post",
+      "path": "''",
+      "function": "create_knowledge_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "get",
+      "path": "''",
+      "function": "list_knowledge_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "get",
+      "path": "'/{task_id}'",
+      "function": "get_knowledge_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "get",
+      "path": "'/{task_id}/usage'",
+      "function": "knowledge_task_usage",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "post",
+      "path": "'/{task_id}/cancel'",
+      "function": "cancel_knowledge_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "post",
+      "path": "'/{task_id}/request-cancel'",
+      "function": "request_knowledge_cancel",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_tasks.py",
+      "method": "post",
+      "path": "'/{task_id}/retry'",
+      "function": "retry_knowledge_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_versions.py",
+      "method": "get",
+      "path": "''",
+      "function": "versions",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_versions.py",
+      "method": "get",
+      "path": "'/{version_id}/compare/{other_id}'",
+      "function": "compare",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_versions.py",
+      "method": "get",
+      "path": "'/{version_id}/impact'",
+      "function": "impact",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/knowledge_versions.py",
+      "method": "post",
+      "path": "'/{version_id}/rollback'",
+      "function": "rollback",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/preflight'",
+      "function": "check_plan_knowledge",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/adaptation/preview'",
+      "function": "preview_plan_adaptation",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/adaptation/{proposal_id}/confirm'",
+      "function": "confirm_plan_adaptation",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/feedback/preview'",
+      "function": "preview_plan_feedback",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/feedback/{proposal_id}/confirm'",
+      "function": "confirm_plan_feedback",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/task-feedback/preview'",
+      "function": "preview_task_feedback",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/generate'",
+      "function": "generate_learning_path",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/paths/history/{user_id}'",
+      "function": "list_path_history",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/paths/history/item/{path_id}'",
+      "function": "get_path_history_item",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/paths/{user_id}'",
+      "function": "get_latest_learning_path",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/paths/adjust'",
+      "function": "adjust_learning_path",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base'",
+      "function": "list_knowledge_base",
+      "authorization": false
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/subjects'",
+      "function": "list_knowledge_base_subjects",
+      "authorization": false
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/catalog/subjects'",
+      "function": "list_catalog_subjects",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/search'",
+      "function": "search_knowledge_base",
+      "authorization": false
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/status'",
+      "function": "get_knowledge_base_status",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/sources'",
+      "function": "get_knowledge_base_sources",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/knowledge-base/reindex'",
+      "function": "reindex_knowledge_base_route",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/knowledge-base/sources/crawl'",
+      "function": "crawl_knowledge_base_sources_route",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "get",
+      "path": "'/knowledge-base/{article_id}'",
+      "function": "get_knowledge_article",
+      "authorization": false
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning.py",
+      "method": "post",
+      "path": "'/exercises/generate'",
+      "function": "generate_exercises",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning_contexts.py",
+      "method": "post",
+      "path": "''",
+      "function": "open_context",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning_contexts.py",
+      "method": "get",
+      "path": "'/catalog'",
+      "function": "workspace_catalog",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning_contexts.py",
+      "method": "get",
+      "path": "'/{context_id}'",
+      "function": "read_context",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning_gaps.py",
+      "method": "get",
+      "path": "''",
+      "function": "learning_gaps",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/learning_gaps.py",
+      "method": "post",
+      "path": "'/{gap_id}/construction'",
+      "function": "construct_learning_gap",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "get",
+      "path": "'/model-budget'",
+      "function": "read_budget_policy",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "put",
+      "path": "'/model-budget'",
+      "function": "save_budget_policy",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "get",
+      "path": "'/usage'",
+      "function": "list_model_usage",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "get",
+      "path": "'/usage/export'",
+      "function": "export_model_usage",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "get",
+      "path": "'/dashboard'",
+      "function": "dashboard_statistics",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/model_usage.py",
+      "method": "get",
+      "path": "'/workers'",
+      "function": "worker_instances",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/operations.py",
+      "method": "get",
+      "path": "''",
+      "function": "operations_overview",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/operations.py",
+      "method": "get",
+      "path": "'/tasks'",
+      "function": "operation_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/operations.py",
+      "method": "get",
+      "path": "'/tasks/{kind}/{task_id}'",
+      "function": "operation_task",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "get",
+      "path": "''",
+      "function": "get_prompt_templates",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "get",
+      "path": "'/{name}'",
+      "function": "get_prompt_template",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "put",
+      "path": "'/{name}'",
+      "function": "put_prompt_template",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "get",
+      "path": "'/{name}/versions'",
+      "function": "get_prompt_versions",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "get",
+      "path": "'/{name}/versions/{version}'",
+      "function": "get_prompt_version",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/prompt_admin.py",
+      "method": "post",
+      "path": "'/{name}/versions/{version}/restore'",
+      "function": "post_restore_prompt_version",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/qa.py",
+      "method": "post",
+      "path": "'/analyze'",
+      "function": "analyze_question",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/{resource_id}/video'",
+      "function": "read_resource_video",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/{resource_id}/video'",
+      "function": "create_resource_video",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/{resource_id}/chapters/{chapter_key}/regenerate'",
+      "function": "regenerate_chapter",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/generate'",
+      "function": "generate_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_artifacts.py",
+      "method": "post",
+      "path": "'/contexts/{context_id}/artifacts'",
+      "function": "generate_artifact",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_artifacts.py",
+      "method": "get",
+      "path": "'/contexts/{context_id}/artifacts'",
+      "function": "list_artifacts",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_artifacts.py",
+      "method": "get",
+      "path": "'/artifacts/{artifact_id}/file'",
+      "function": "artifact_file",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "get",
+      "path": "'/image-provider'",
+      "function": "get_image_provider",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "put",
+      "path": "'/image-provider'",
+      "function": "put_image_provider",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "post",
+      "path": "'/resources/{resource_id}/rewrite'",
+      "function": "rewrite",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "put",
+      "path": "'/resources/{resource_id}/content'",
+      "function": "apply_content",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "get",
+      "path": "'/resources/{resource_id}/sections'",
+      "function": "list_sections",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "post",
+      "path": "'/resources/{resource_id}/illustrations'",
+      "function": "illustrate",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "get",
+      "path": "'/resources/{resource_id}/illustrations'",
+      "function": "get_illustrations",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "post",
+      "path": "'/resources/{resource_id}/illustrations/{illustration_id}/approve'",
+      "function": "approve_illustration",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "post",
+      "path": "'/resources/{resource_id}/illustrations/{illustration_id}/reject'",
+      "function": "reject_illustration",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_editor.py",
+      "method": "post",
+      "path": "'/resources/{resource_id}/illustrations/{illustration_id}/insert'",
+      "function": "insert_illustration_route",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_revisions.py",
+      "method": "put",
+      "path": "'/{context_id}/mindmap'",
+      "function": "save_mindmap",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_revisions.py",
+      "method": "get",
+      "path": "'/{resource_id}/mindmap'",
+      "function": "read_owned_mindmap",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_revisions.py",
+      "method": "put",
+      "path": "'/{resource_id}/mindmap'",
+      "function": "edit_owned_mindmap",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_revisions.py",
+      "method": "get",
+      "path": "'/{resource_id}/resource-history'",
+      "function": "owned_resource_history",
+      "authorization": true
+    },
+    {
+      "source": "services/agent_service/app/api/routes/resource_revisions.py",
+      "method": "get",
+      "path": "'/{context_id}/resource-history'",
+      "function": "resource_history",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/learning_insights.py",
+      "method": "get",
+      "path": "'/evaluation/analytics/{user_id}/insights'",
+      "function": "insights",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/activity/heartbeat'",
+      "function": "study_heartbeat",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/overview/me'",
+      "function": "learning_overview",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/analytics/{user_id}'",
+      "function": "get_learning_analytics",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/submit'",
+      "function": "submit_answer",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/batch_submit'",
+      "function": "batch_submit",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/stage-report/{user_id}/{chapter_id}'",
+      "function": "get_stage_report",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/monthly-report/{user_id}'",
+      "function": "get_monthly_report",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/answers'",
+      "function": "submit_answer_record",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/practice/submit'",
+      "function": "submit_practice_answer",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/practice/favorites'",
+      "function": "get_exercise_favorites",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/practice/favorites/{exercise_id}'",
+      "function": "add_exercise_favorite",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "delete",
+      "path": "'/practice/favorites/{exercise_id}'",
+      "function": "remove_exercise_favorite",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "post",
+      "path": "'/mistakes/qa'",
+      "function": "submit_qa_mistake",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/stage/{user_id}'",
+      "function": "get_stage_report_legacy",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/stage/{user_id}/detail'",
+      "function": "get_stage_report_detail",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/comprehensive/{user_id}'",
+      "function": "get_comprehensive_report",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/comprehensive/{user_id}/detail'",
+      "function": "get_comprehensive_report_detail",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/dashboard/{user_id}'",
+      "function": "get_report_dashboard",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/mistakes/{user_id}'",
+      "function": "get_mistake_statistics",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/mistakes/{user_id}/detail'",
+      "function": "get_mistake_notebook",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/mistakes/{user_id}/teacher-detail'",
+      "function": "get_teacher_mistake_notebook",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "delete",
+      "path": "'/mistakes/{user_id}'",
+      "function": "clear_mistake_notebook",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/mistakes/{user_id}/remedial'",
+      "function": "get_remedial_exercises",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/profiles/{user_id}/snapshot'",
+      "function": "get_profile_snapshot",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/reports.py",
+      "method": "get",
+      "path": "'/reports/suggestions/{user_id}'",
+      "function": "get_learning_suggestions",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "post",
+      "path": "'/parse'",
+      "function": "parse_transcript_file",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "post",
+      "path": "'/analyze'",
+      "function": "analyze_transcript",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "get",
+      "path": "'/history'",
+      "function": "transcript_history",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "get",
+      "path": "'/analysis/{analysis_id}'",
+      "function": "get_transcript_analysis",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "post",
+      "path": "'/chat'",
+      "function": "transcript_chat",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "post",
+      "path": "'/analysis/{analysis_id}/share'",
+      "function": "create_share_link",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "get",
+      "path": "'/shared/{share_token}'",
+      "function": "get_shared_report",
+      "authorization": true
+    },
+    {
+      "source": "services/evaluation_service/app/api/routes/transcripts.py",
+      "method": "get",
+      "path": "'/analysis/{analysis_id}/export'",
+      "function": "export_transcript_report",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "''",
+      "function": "list_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/managed'",
+      "function": "list_managed_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/import-external'",
+      "function": "import_external_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/recommendations'",
+      "function": "recommend_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/{resource_id}/interactions'",
+      "function": "record_resource_interaction",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/{resource_id}'",
+      "function": "get_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "post",
+      "path": "'/{resource_id}/export'",
+      "function": "export_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/{resource_id}/export.docx'",
+      "function": "download_generated_document",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "get",
+      "path": "'/{resource_id}/download'",
+      "function": "download_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "patch",
+      "path": "'/{resource_id}/status'",
+      "function": "update_resource_status",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "delete",
+      "path": "'/{resource_id}'",
+      "function": "delete_resource",
+      "authorization": true
+    },
+    {
+      "source": "services/resource_service/app/api/routes/resources.py",
+      "method": "delete",
+      "path": "''",
+      "function": "delete_all_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "get",
+      "path": "'/dashboard'",
+      "function": "get_dashboard",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "get",
+      "path": "'/users'",
+      "function": "list_users",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "patch",
+      "path": "'/users/{user_id}/status'",
+      "function": "update_user_status",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "post",
+      "path": "'/roles/assign'",
+      "function": "assign_role",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "get",
+      "path": "'/subjects'",
+      "function": "list_subjects",
+      "authorization": false
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "post",
+      "path": "'/subjects'",
+      "function": "create_subject",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "get",
+      "path": "'/configs'",
+      "function": "list_configs",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "put",
+      "path": "'/configs/{key}'",
+      "function": "update_config",
+      "authorization": true
+    },
+    {
+      "source": "services/system_service/app/api/routes/admin.py",
+      "method": "get",
+      "path": "'/logs'",
+      "function": "list_logs",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/home'",
+      "function": "student_home",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/tasks'",
+      "function": "student_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/tasks/{task_id}'",
+      "function": "student_task_detail",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/tasks/{task_id}/submit'",
+      "function": "student_submit_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/submissions/me'",
+      "function": "student_submissions",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/daily'",
+      "function": "daily_status",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/daily'",
+      "function": "daily_checkin",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/daily/history'",
+      "function": "daily_history",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/daily/calendar'",
+      "function": "daily_calendar",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/attendance'",
+      "function": "student_attendance",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/attendance/checkin'",
+      "function": "checkin_attendance",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/overview'",
+      "function": "teacher_overview",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/manage/tasks'",
+      "function": "teacher_tasks",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/tasks'",
+      "function": "create_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "put",
+      "path": "'/manage/tasks/{task_id}'",
+      "function": "update_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/tasks/{task_id}/publish'",
+      "function": "publish_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/tasks/{task_id}/close'",
+      "function": "close_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/tasks/{task_id}/cancel'",
+      "function": "cancel_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/manage/tasks/{task_id}/completion'",
+      "function": "task_completion",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/manage/tasks/{task_id}/submissions'",
+      "function": "task_submissions",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/submissions/{submission_id}/review'",
+      "function": "review_submission",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/submissions/review-batch'",
+      "function": "batch_review",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/tasks/{task_id}/remind'",
+      "function": "remind_task",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/attendance'",
+      "function": "create_attendance",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/manage/attendance'",
+      "function": "list_attendance",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/manage/attendance/{session_id}/live'",
+      "function": "attendance_live",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/attendance/{session_id}/close'",
+      "function": "close_attendance",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "post",
+      "path": "'/manage/attendance/{session_id}/students/{student_id}'",
+      "function": "update_attendance_record",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/admin/overview'",
+      "function": "admin_overview",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/checkin.py",
+      "method": "get",
+      "path": "'/admin/audits'",
+      "function": "admin_audits",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes'",
+      "function": "list_classes",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/classes'",
+      "function": "create_class",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/enrollments'",
+      "function": "enroll_student",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/progress'",
+      "function": "get_class_progress",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/insights'",
+      "function": "get_class_insights",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/students/{user_id}'",
+      "function": "get_student_learning_detail",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/teaching-scopes'",
+      "function": "list_teaching_scopes",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/teaching-scopes'",
+      "function": "create_teaching_scope",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/students/me/teaching-scopes'",
+      "function": "list_my_teaching_scopes",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/students/{user_id}/teaching-scopes'",
+      "function": "list_student_teaching_scopes",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/teaching-analytics'",
+      "function": "get_teaching_analytics",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/homework/assign'",
+      "function": "assign_homework",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/homework'",
+      "function": "list_homework",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/students/me/homework'",
+      "function": "list_my_homework",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/students/me/homework/{assignment_id}/submit'",
+      "function": "submit_homework",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/homework/{assignment_id}/submissions'",
+      "function": "list_homework_submissions",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/homework/{submission_id}/review'",
+      "function": "review_homework",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/students/me/classes'",
+      "function": "my_classes",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/students/me/classes/lookup'",
+      "function": "lookup_class",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/students/me/classes/join'",
+      "function": "join_class",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/members'",
+      "function": "class_members",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "patch",
+      "path": "'/classes/{class_id}'",
+      "function": "update_class",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/invite'",
+      "function": "rotate_invite",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/classes.py",
+      "method": "delete",
+      "path": "'/classes/{class_id}/members/{student_id}'",
+      "function": "remove_member",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/community.py",
+      "method": "get",
+      "path": "'/discussions'",
+      "function": "list_discussions",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/community.py",
+      "method": "post",
+      "path": "'/discussions'",
+      "function": "create_discussion",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/community.py",
+      "method": "post",
+      "path": "'/discussions/{thread_id}/replies'",
+      "function": "reply_discussion",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/community.py",
+      "method": "get",
+      "path": "'/notifications'",
+      "function": "list_notifications",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/community.py",
+      "method": "patch",
+      "path": "'/notifications/{notification_id}/read'",
+      "function": "mark_notification_read",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/resource-catalog'",
+      "function": "catalog",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/course-resources'",
+      "function": "deliveries",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/course-resources'",
+      "function": "deliver",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/students/me/course-resources'",
+      "function": "student_resources",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/students/{student_id}/reinforcement-evidence'",
+      "function": "evidence",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/reinforcements'",
+      "function": "drafts",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/reinforcements'",
+      "function": "generate",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "put",
+      "path": "'/reinforcements/{draft_id}'",
+      "function": "edit",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "post",
+      "path": "'/reinforcements/{draft_id}/publish'",
+      "function": "publish",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/reinforcement-attempts'",
+      "function": "attempts",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/course_support.py",
+      "method": "post",
+      "path": "'/reinforcement-attempts/{attempt_id}/analyze'",
+      "function": "retry_analysis",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/homework_files.py",
+      "method": "post",
+      "path": "'/students/me/homework/{assignment_id}/attachments'",
+      "function": "upload",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/homework_files.py",
+      "method": "get",
+      "path": "'/homework/attachments/{file_id}'",
+      "function": "download",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/homework_files.py",
+      "method": "get",
+      "path": "'/homework/attachments/{file_id}/preview'",
+      "function": "text_preview",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/homework_files.py",
+      "method": "delete",
+      "path": "'/students/me/homework/attachments/{file_id}'",
+      "function": "remove_pending",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/notifications.py",
+      "method": "get",
+      "path": "'/inbox'",
+      "function": "inbox",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/notifications.py",
+      "method": "get",
+      "path": "'/unread-count'",
+      "function": "unread_count",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/notifications.py",
+      "method": "post",
+      "path": "'/read-all'",
+      "function": "read_all",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/notifications.py",
+      "method": "post",
+      "path": "'/publish'",
+      "function": "publication",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/notifications.py",
+      "method": "get",
+      "path": "'/{notification_id}/detail'",
+      "function": "detail",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/plaza.py",
+      "method": "get",
+      "path": "'/classrooms/plaza'",
+      "function": "list_plaza",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/plaza.py",
+      "method": "get",
+      "path": "'/classrooms/mine'",
+      "function": "my_classrooms",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/plaza.py",
+      "method": "get",
+      "path": "'/classrooms/{class_id}'",
+      "function": "classroom_detail",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/plaza.py",
+      "method": "post",
+      "path": "'/classrooms/{class_id}/join'",
+      "function": "join_from_plaza",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/plaza.py",
+      "method": "post",
+      "path": "'/classrooms/{class_id}/leave'",
+      "function": "leave_classroom",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "get",
+      "path": "'/classes/{class_id}/schedule'",
+      "function": "teacher_schedule",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/schedule'",
+      "function": "create_session",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "put",
+      "path": "'/classes/{class_id}/schedule/{session_id}'",
+      "function": "update_session",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "delete",
+      "path": "'/classes/{class_id}/schedule/{session_id}'",
+      "function": "delete_session",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "post",
+      "path": "'/classes/{class_id}/schedule/{session_id}/exceptions'",
+      "function": "add_exception",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "delete",
+      "path": "'/classes/{class_id}/schedule/exceptions/{exception_id}'",
+      "function": "delete_exception",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "get",
+      "path": "'/schedule/me'",
+      "function": "my_schedule",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "post",
+      "path": "'/schedule/me/personal'",
+      "function": "create_personal",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "put",
+      "path": "'/schedule/me/personal/{entry_id}'",
+      "function": "update_personal",
+      "authorization": true
+    },
+    {
+      "source": "services/teacher_service/app/api/routes/schedule.py",
+      "method": "delete",
+      "path": "'/schedule/me/personal/{entry_id}'",
+      "function": "remove_personal",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/learning_portrait.py",
+      "method": "get",
+      "path": "'/users/{user_id}/learning-portrait'",
+      "function": "read_portrait",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/learning_portrait.py",
+      "method": "post",
+      "path": "'/users/{user_id}/learning-portrait/infer'",
+      "function": "infer_portrait",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/learning_portrait.py",
+      "method": "put",
+      "path": "'/users/{user_id}/learning-portrait'",
+      "function": "edit_portrait",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "get",
+      "path": "'/notes'",
+      "function": "list_notes",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "post",
+      "path": "'/notes'",
+      "function": "create_note",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "put",
+      "path": "'/notes/{note_id}'",
+      "function": "update_note",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "get",
+      "path": "'/notes/{note_id}/history'",
+      "function": "note_history",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "delete",
+      "path": "'/notes/{note_id}'",
+      "function": "delete_note",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "post",
+      "path": "'/notes/{note_id}/organize'",
+      "function": "organize_note",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "get",
+      "path": "'/cards'",
+      "function": "list_cards",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "post",
+      "path": "'/cards'",
+      "function": "create_card",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "post",
+      "path": "'/cards/{card_id}/review'",
+      "function": "review_card",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "get",
+      "path": "'/cards/{card_id}/reviews'",
+      "function": "list_card_reviews",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/study_tools.py",
+      "method": "delete",
+      "path": "'/cards/{card_id}'",
+      "function": "delete_card",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "''",
+      "function": "create_user",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "'/register'",
+      "function": "register",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "'/login'",
+      "function": "login",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/me'",
+      "function": "get_me",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}'",
+      "function": "get_user",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile'",
+      "function": "get_profile",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile/zhishu'",
+      "function": "get_zhishu_profile",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "put",
+      "path": "'/{user_id}/profile'",
+      "function": "update_profile",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "delete",
+      "path": "'/{user_id}/profile/dimensions/{dimension_key}'",
+      "function": "delete_profile_dimension",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile/status'",
+      "function": "get_profile_status",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "'/{user_id}/profile/skip'",
+      "function": "skip_profile_setup",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "'/{user_id}/profile/chat'",
+      "function": "chat_profile",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile/dashboard'",
+      "function": "get_profile_dashboard",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile/analysis'",
+      "function": "get_profile_analysis",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "get",
+      "path": "'/{user_id}/profile/analysis/status'",
+      "function": "get_profile_analysis_status",
+      "authorization": true
+    },
+    {
+      "source": "services/user_service/app/api/routes/users.py",
+      "method": "post",
+      "path": "'/{user_id}/profile/analysis/refresh'",
+      "function": "refresh_profile_analysis",
+      "authorization": true
+    }
+  ],
+  "migrations": [
+    "20260528_0001_initial_schema.py",
+    "20260602_0002_evaluation_answer_metadata.py",
+    "20260916_0003_resource_lifecycle_statuses.py",
+    "20261010_0004_resource_interactions.py",
+    "20261010_0005_learning_community.py",
+    "20261014_0006_transcript_analysis.py",
+    "20261014_0007_transcript_share_tokens.py",
+    "20261016_0008_resource_structured_payload.py",
+    "20261016_0009_reconcile_orm_drift.py",
+    "20261016_0010_exercise_favorites.py",
+    "20261017_0011_assistant_tasks.py",
+    "20261017_0012_study_notes_cards.py",
+    "20261017_0013_assistant_memories.py",
+    "20261017_0014_card_review_events.py",
+    "20261017_0015_assistant_attachments.py",
+    "20261018_0016_knowledge_build_tasks.py",
+    "20261018_0017_assistant_side_effect_keys.py",
+    "20261018_0018_knowledge_maintenance_plans.py",
+    "20261019_0019_knowledge_candidates.py",
+    "20261019_0020_knowledge_worker_leases.py",
+    "20261019_0021_subject_knowledge_structure.py",
+    "20261019_0022_knowledge_maintenance_budgets.py",
+    "20261019_0023_knowledge_active_versions.py",
+    "20261019_0024_knowledge_source_permissions.py",
+    "20261019_0025_knowledge_parent_budgets.py",
+    "20261020_0026_study_activity.py",
+    "20261020_0027_knowledge_documents.py",
+    "20261020_0028_learning_context.py",
+    "20261020_0029_learning_gaps.py",
+    "20261020_0030_operational_ledger.py",
+    "20261020_0031_resource_artifacts.py",
+    "20261020_0032_exercise_evidence.py",
+    "20261021_0033_note_card_evidence.py",
+    "20261021_0034_unified_notifications.py",
+    "20261022_0035_classroom_loop.py",
+    "20261022_0036_homework_files.py",
+    "20261022_0037_checkin.py",
+    "20261022_0038_classroom_plaza.py",
+    "20261022_0039_platform_checkin_schedule.py",
+    "20261022_0040_personal_schedules.py",
+    "20261022_0041_teacher_support.py",
+    "20261022_0042_coordination_tasks.py"
+  ],
+  "stores": [
+    "web-app\\src\\stores\\auth.ts",
+    "web-app\\src\\stores\\generationMonitor.ts",
+    "web-app\\src\\stores\\generationRequests.ts",
+    "web-app\\src\\stores\\notifications.ts",
+    "web-app\\src\\stores\\pathGeneration.ts",
+    "web-app\\src\\stores\\workspaceGeneration.ts"
+  ],
+  "models": [
+    "TimestampMixin",
+    "User",
+    "UserProfile",
+    "KnowledgePoint",
+    "KnowledgeRelation",
+    "Resource",
+    "ResourceInteraction",
+    "StudySession",
+    "StudyActivity",
+    "LearningPath",
+    "CoordinationTask",
+    "LearningTask",
+    "LearningKnowledgeGap",
+    "LearningContext",
+    "ContextExercise",
+    "Exercise",
+    "ExerciseKnowledgePoint",
+    "ExerciseFavorite",
+    "StudyNote",
+    "ReviewCard",
+    "CardReviewEvent",
+    "AnswerRecord",
+    "LearningReport",
+    "TranscriptImport",
+    "TranscriptScore",
+    "TranscriptAnalysis",
+    "Course",
+    "Classroom",
+    "ClassEnrollment",
+    "Assignment",
+    "AssignmentSubmission",
+    "SubmissionRevision",
+    "HomeworkAttachment",
+    "DiscussionThread",
+    "DiscussionReply",
+    "Notification",
+    "NotificationDispatch",
+    "SystemSubject",
+    "KnowledgeDocument",
+    "KnowledgeDocumentPoint",
+    "SystemConfig",
+    "AuditLog",
+    "TeachingScope",
+    "ProfileConversation",
+    "ChatSession",
+    "ChatMessage",
+    "AssistantTask",
+    "KnowledgeBuildTask",
+    "KnowledgeMaintenancePlan",
+    "KnowledgeBudgetCounter",
+    "KnowledgeCandidate",
+    "KnowledgeVersion",
+    "AssistantAgentExecution",
+    "AssistantMemory",
+    "AssistantAttachment"
+  ],
+  "limitations": "Static inventory; dependency defaults and mounted prefixes require runtime OpenAPI; no permission correctness claims."
+}
