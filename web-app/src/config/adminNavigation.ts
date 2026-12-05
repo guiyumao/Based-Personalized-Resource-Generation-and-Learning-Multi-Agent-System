@@ -14,6 +14,7 @@ export const adminNavigation = [
   { key: 'tasks', label: 'AI 用量与任务监控', description: 'Token 调用台账、预算、Worker 心跳、执行尝试及知识建设任务', group: 'AI 与任务管理', icon: Cpu, route: '/admin/tasks', routeName: 'admin-tasks', roles: ['admin'] as const },
   { key: 'prompts', label: '提示词与图文配置', description: 'Prompt 模板维护与图片 Provider 配置状态（BLOCKED 入口）', group: 'AI 内容编排', icon: EditPen, route: '/admin/prompts', routeName: 'admin-prompts', roles: ['admin'] as const },
   { key: 'checkin', label: '打卡与签到审计', description: '全校打卡任务汇总、出勤统计与教师人工调整审计', group: '教学与资源', icon: DocumentChecked, route: '/admin/checkin', routeName: 'admin-checkin', roles: ['admin'] as const },
+  { key: 'jw-catalog', label: '教务门户目录', description: '全国学校目录与本校教务系统地址检索、探测收录', group: '教学与资源', icon: School, route: '/admin/jw-catalog', routeName: 'admin-jw-catalog', roles: ['admin'] as const },
   { key: 'logs', label: '操作日志', description: '系统审计记录与级别筛选', group: '系统运维', icon: Tickets, route: '/admin/logs', routeName: 'admin-logs', roles: ['admin'] as const },
   { key: 'settings', label: '系统配置', description: '现有非敏感配置参数维护', group: '系统运维', icon: Setting, route: '/admin/settings', routeName: 'admin-settings', roles: ['admin'] as const },
 ]

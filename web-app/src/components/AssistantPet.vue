@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Close, CopyDocument, Expand, Fold, Promotion, Refresh, Setting, Tickets } from '@element-plus/icons-vue'
+import { Close, CopyDocument, Expand, Fold, Promotion, Refresh, Setting, Tickets, Hide } from '@element-plus/icons-vue'
 import { getChatSession, listChatSessions, type ChatSessionSummary } from '../api/chat'
 import { cancelAssistantTask, requestAssistantTaskCancel, confirmAssistantPath, deleteAssistantAttachment, deleteAssistantMemory, getAssistantTask, listAssistantAttachments, listAssistantMemory, listAssistantTasks, retryAssistantTask, saveAssistantMemory, sendAssistantMessage, streamAssistantMessage, uploadAssistantAttachment, type AssistantAction, type AssistantAttachment, type AssistantCard, type AssistantMemory } from '../api/assistant'
 import { useAuthStore } from '../stores/auth'
@@ -38,11 +38,13 @@ const PANEL_MAX_HEIGHT = 640
 const VIEWPORT_GAP = 14
 const POSITION_STORAGE_KEY = 'learning-assistant-pet-position'
 const MOTION_STORAGE_KEY = 'learning-assistant-motion'
+const HIDDEN_STORAGE_KEY = 'learning-assistant-hidden'
+const MINI_SIZE = 34
 
 const authStore = useAuthStore()
 const router = useRouter()
-const dashboardDocked = computed(() => router.currentRoute.value.name === 'admin')
 const isOpen = ref(false)
+const isHidden = ref(localStorage.getItem(HIDDEN_STORAGE_KEY) === '1')
 const mode = ref<'chat' | 'workspace'>('chat')
 const historyOpen = ref(false)
 const settingsOpen = ref(false)
@@ -85,7 +87,6 @@ let suppressPetClickUntil = 0
 let taskPollTimer: ReturnType<typeof setInterval> | null = null
 let pendingRequest: { content: string; action: AssistantAction | null; requestId: string; conversationId: number | null; attachmentIds: string; partialId?: string } | null = null
 let streamController: AbortController | null = null
-let removeRouteHook: (() => void) | null = null
 const retryRequestIds = new Map<number, string>()
 
 const suggestions: Array<{ label: string; action: AssistantAction; prompt: string }> = [
@@ -128,9 +129,14 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), Math.max(min, max))
 }
 
+function petSize() {
+  return isHidden.value ? { width: MINI_SIZE, height: MINI_SIZE } : { width: PET_WIDTH, height: PET_HEIGHT }
+}
+
 function clampPetPosition() {
-  petPosition.x = clamp(petPosition.x, VIEWPORT_GAP, viewport.width - PET_WIDTH - VIEWPORT_GAP)
-  petPosition.y = clamp(petPosition.y, VIEWPORT_GAP, viewport.height - PET_HEIGHT - VIEWPORT_GAP)
+  const size = petSize()
+  petPosition.x = clamp(petPosition.x, VIEWPORT_GAP, viewport.width - size.width - VIEWPORT_GAP)
+  petPosition.y = clamp(petPosition.y, VIEWPORT_GAP, viewport.height - size.height - VIEWPORT_GAP)
 }
 
 function clampPanelPosition() {
@@ -148,31 +154,6 @@ function clampPanelPosition() {
 
 function savePetPosition() {
   localStorage.setItem(POSITION_STORAGE_KEY, JSON.stringify(petPosition))
-}
-
-function avoidInteractiveControls() {
-  if (isOpen.value || viewport.width < 620) return
-  const controls = Array.from(document.querySelectorAll<HTMLElement>('button, input, textarea, select, a, [role="button"]'))
-    .filter((el) => !el.closest('.assistant-layer'))
-    .map((el) => el.getBoundingClientRect())
-    .filter((box) => box.width > 0 && box.height > 0 && box.width < viewport.width * .8)
-  const overlaps = (x: number, y: number) => controls.some((box) =>
-    x < box.right + 8 && x + PET_WIDTH > box.left - 8 && y < box.bottom + 8 && y + PET_HEIGHT > box.top - 8,
-  )
-  if (!overlaps(petPosition.x, petPosition.y)) return
-  const edgeX = [VIEWPORT_GAP, viewport.width - PET_WIDTH - VIEWPORT_GAP]
-  const candidates: Array<{ x: number; y: number; distance: number }> = []
-  for (const x of edgeX) {
-    for (let y = VIEWPORT_GAP; y <= viewport.height - PET_HEIGHT - VIEWPORT_GAP; y += 22) {
-      if (!overlaps(x, y)) candidates.push({ x, y, distance: Math.abs(x - petPosition.x) + Math.abs(y - petPosition.y) })
-    }
-  }
-  candidates.sort((a, b) => a.distance - b.distance)
-  if (candidates[0]) {
-    petPosition.x = candidates[0].x
-    petPosition.y = candidates[0].y
-    savePetPosition()
-  }
 }
 
 function restorePetPosition() {
@@ -197,7 +178,6 @@ function handleViewportResize() {
   viewport.height = window.innerHeight
   clampPetPosition()
   clampPanelPosition()
-  avoidInteractiveControls()
 }
 
 function openPanel() {
@@ -223,6 +203,25 @@ function closePanel() {
   avatarMood.value = 'idle'
 }
 
+function hidePet() {
+  if (isOpen.value) closePanel()
+  // 先把大按钮位置夹到迷你尺寸可见范围内，再切换到隐藏态，避免唤回按钮越界。
+  petPosition.x = clamp(petPosition.x, VIEWPORT_GAP, viewport.width - MINI_SIZE - VIEWPORT_GAP)
+  petPosition.y = clamp(petPosition.y, VIEWPORT_GAP, viewport.height - MINI_SIZE - VIEWPORT_GAP)
+  isHidden.value = true
+  localStorage.setItem(HIDDEN_STORAGE_KEY, '1')
+  savePetPosition()
+  avatarMood.value = 'idle'
+}
+
+function restorePet() {
+  isHidden.value = false
+  localStorage.setItem(HIDDEN_STORAGE_KEY, '0')
+  clampPetPosition()
+  savePetPosition()
+  avatarMood.value = 'greeting'
+}
+
 function toggleWorkspace() {
   mode.value = mode.value === 'chat' ? 'workspace' : 'chat'
   const dimensions = panelDimensions.value
@@ -235,6 +234,14 @@ function handlePetClick() {
   if (Date.now() < suppressPetClickUntil) {
     return
   }
+  openPanel()
+}
+
+function handleMiniClick() {
+  if (Date.now() < suppressPetClickUntil) {
+    return
+  }
+  restorePet()
   openPanel()
 }
 
@@ -291,12 +298,9 @@ function finishDrag() {
   }
   if (finishedState.target === 'pet') {
     if (finishedState.moved) {
-      petPosition.x = petPosition.x + PET_WIDTH / 2 < viewport.width / 2
-        ? VIEWPORT_GAP : viewport.width - PET_WIDTH - VIEWPORT_GAP
       clampPetPosition()
     }
     savePetPosition()
-    avoidInteractiveControls()
     suppressPetClickUntil = finishedState.moved ? Date.now() + 250 : 0
   }
 }
@@ -771,6 +775,7 @@ onMounted(() => {
   viewport.width = window.innerWidth
   viewport.height = window.innerHeight
   restorePetPosition()
+  clampPetPosition()
   motionEnabled.value = localStorage.getItem(MOTION_STORAGE_KEY) !== 'off'
   if (authStore.user) {
     try {
@@ -784,8 +789,6 @@ onMounted(() => {
   }
   positionReady.value = true
   window.addEventListener('resize', handleViewportResize)
-  removeRouteHook = router.afterEach(() => window.setTimeout(avoidInteractiveControls, 250))
-  window.setTimeout(avoidInteractiveControls, 250)
 })
 
 watch(() => router.currentRoute.value.query.assistant_task, async value => {
@@ -809,12 +812,11 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleViewportResize)
   window.removeEventListener('pointermove', handleDrag)
   window.removeEventListener('pointerup', finishDrag)
-  removeRouteHook?.()
 })
 </script>
 
 <template>
-  <div class="assistant-layer" :class="{'dashboard-docked-layer':dashboardDocked}">
+  <div class="assistant-layer">
     <Teleport to="body">
     <transition name="pet-panel">
       <section
@@ -842,6 +844,9 @@ onBeforeUnmount(() => {
             <button type="button" :title="mode === 'workspace' ? '返回聊天窗口' : '打开学习工作台'" :aria-label="mode === 'workspace' ? '返回聊天窗口' : '打开学习工作台'" @click="toggleWorkspace"><el-icon><Fold v-if="mode === 'workspace'" /><Expand v-else /></el-icon></button>
             <button type="button" title="关闭助手" aria-label="关闭助手" @click="closePanel">
               <el-icon><Close /></el-icon>
+            </button>
+            <button type="button" title="隐藏小智（屏幕边缘可唤回）" aria-label="隐藏小智" @click="hidePet">
+              <el-icon><Hide /></el-icon>
             </button>
           </div>
         </header>
@@ -915,16 +920,16 @@ onBeforeUnmount(() => {
     </transition>
     </Teleport>
 
-    <Teleport to="body" :disabled="dashboardDocked">
+    <Teleport to="body">
     <button
-      v-if="positionReady && !isOpen"
+      v-if="positionReady && !isOpen && !isHidden"
       class="assistant-pet-button"
-      :class="{ dragging, 'dashboard-docked': dashboardDocked }"
-      :style="dashboardDocked ? {} : petStyle"
+      :class="{ dragging }"
+      :style="petStyle"
       type="button"
       aria-label="打开可拖动的 AI 学习助手"
       title="点击打开，按住可拖动"
-      @pointerdown="!dashboardDocked && startDrag($event, 'pet')"
+      @pointerdown="startDrag($event, 'pet')"
       @click="handlePetClick"
     >
       <XiaoZhiAvatar class="pet-character" :state="assistantState" :motion="motionEnabled" />
@@ -932,20 +937,32 @@ onBeforeUnmount(() => {
       <span class="pet-name">小智</span>
       <span class="pet-drag-copy">拖动我</span>
     </button>
+    <button
+      v-if="positionReady && isHidden"
+      class="assistant-pet-mini"
+      :style="petStyle"
+      type="button"
+      aria-label="唤回小智助手"
+      title="点击唤回小智"
+      @pointerdown="startDrag($event, 'pet')"
+      @click="handleMiniClick"
+    >
+      <XiaoZhiAvatar :state="unreadCount ? 'greeting' : 'idle'" :motion="motionEnabled" size="small" />
+      <span v-if="unreadCount" class="pet-unread" :aria-label="`${unreadCount} 条任务提醒`">{{ unreadCount }}</span>
+    </button>
     </Teleport>
   </div>
 </template>
 
 <style scoped>
 .assistant-layer { position:fixed; inset:0; z-index:80; pointer-events:none; font-family:inherit; }
-.assistant-layer.dashboard-docked-layer{position:static;inset:auto;z-index:auto;pointer-events:auto}
-.assistant-pet-button,.assistant-pet-panel { position:fixed; pointer-events:auto; }
-.assistant-pet-button:not(.dashboard-docked),.assistant-pet-panel{z-index:80}
+.assistant-pet-button,.assistant-pet-panel,.assistant-pet-mini { position:fixed; z-index:80; pointer-events:auto; }
 .assistant-pet-button { width:92px; height:104px; padding:0; border:0; color:var(--text); background:transparent; cursor:grab; touch-action:none; user-select:none; filter:drop-shadow(0 12px 14px rgba(30,41,99,.2)); }
-.assistant-pet-button.dragging { cursor:grabbing; }
-.assistant-pet-button.dashboard-docked{position:relative;display:flex;align-items:center;width:112px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel);filter:none;cursor:pointer;color:var(--accent-deep)}
-.dashboard-docked .pet-character{position:static;width:30px;height:32px;margin-left:7px}.dashboard-docked .pet-name{position:static;transform:none;border:0;background:none;margin-left:5px;font-size:11px}.dashboard-docked .pet-drag-copy{display:none}
-@media(max-width:750px){.assistant-pet-button.dashboard-docked{width:36px}.dashboard-docked .pet-name{display:none}.dashboard-docked .pet-character{margin-left:2px}}
+.assistant-pet-button.dragging,.assistant-pet-mini.dragging { cursor:grabbing; }
+.assistant-pet-mini { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line)); border-radius:50%; color:var(--accent-deep); background:color-mix(in srgb,var(--panel-strong) 94%,transparent); box-shadow:0 6px 16px rgba(15,23,42,.22); backdrop-filter:blur(8px); cursor:grab; touch-action:none; user-select:none; transition:transform .16s ease; }
+.assistant-pet-mini:hover { transform:scale(1.08); }
+.assistant-pet-mini :deep(.xiaozhi-avatar) { width:26px; height:29px; }
+.assistant-pet-mini .pet-unread { top:-4px; right:-4px; }
 .pet-character { position:absolute; top:-2px; left:3px; width:86px; height:94px; }
 .pet-unread { position:absolute; top:0; right:1px; display:grid; place-items:center; min-width:19px; height:19px; padding:0 4px; border:2px solid var(--panel); border-radius:99px; color:#fff; background:var(--red); font-size:10px; font-weight:800; }
 .assistant-pet-button.dragging .pet-character { animation:none; }

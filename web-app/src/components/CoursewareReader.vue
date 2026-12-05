@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { renderLearningMarkdown } from '../utils/renderLearningMarkdown'
+import { vResourceIllustrations } from '../utils/resourceIllustrations'
 import LearningContent from './LearningContent.vue'
 import GenerationProgress from './GenerationProgress.vue'
 import { normalizeMermaidSource } from '../utils/normalizeMermaidSource'
@@ -184,7 +185,7 @@ onMounted(restore)
       <details v-for="(section, index) in sections" :key="section.key" :data-section="section.key" open>
         <summary>{{ section.title }}</summary>
         <p v-if="isUntrustedProfile(section.title)" class="legacy-notice">此段来自旧版生成时的学情快照，未经当前证据规则核验，已停止展示。当前掌握度请以学习面板中的有效作答统计为准；通用教学内容仍可继续阅读。</p>
-        <div v-else class="learning-markdown" v-html="renderBody(section.body)" />
+        <div v-else v-resource-illustrations class="learning-markdown" v-html="renderBody(section.body)" />
         <button @click="mark(section.key)">{{ completed.includes(section.key) ? '标为未读' : '本章已读' }}</button>
         <button v-if="resourceId && version && metadata.schema === 'teaching-v2' && metadata.chapters?.some((c: any) => c.heading === section.title)" :disabled="busy" @click="revise(index)">重新生成本章</button>
       </details>

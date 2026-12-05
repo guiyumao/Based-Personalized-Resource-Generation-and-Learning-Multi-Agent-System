@@ -45,4 +45,24 @@ describe('资源生成进度反馈', () => {
     expect(wrapper.find('[role=progressbar]').exists()).toBe(false)
     wrapper.unmount()
   })
+
+  it('孤儿/中断任务不把资源创建时间当运行时长展示', () => {
+    const wrapper = mount(GenerationProgress, { props: { job: job({
+      status: 'UNKNOWN', created_at: '2026-10-23T02:00:00Z', started_at: null,
+      current_step: '已保存 0 章，生成任务已中断',
+    }) } })
+    expect(wrapper.text()).not.toContain('已进行')
+    expect(wrapper.text()).not.toContain('已运行')
+    expect(wrapper.text()).not.toContain('分')
+    expect(wrapper.text()).not.toContain('暂无可用的百分比进度')
+    wrapper.unmount()
+  })
+
+  it('真实运行中的任务仍显示运行时长', () => {
+    const wrapper = mount(GenerationProgress, { props: { job: job({
+      status: 'RUNNING', started_at: new Date(Date.now() - 125000).toISOString(),
+    }) } })
+    expect(wrapper.text()).toContain('已进行')
+    wrapper.unmount()
+  })
 })

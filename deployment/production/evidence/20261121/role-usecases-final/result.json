@@ -1,0 +1,2739 @@
+{
+  "steps": [
+    {
+      "case": "A 身份",
+      "actor": "演示管理员(admin)",
+      "step": "demo_admin 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=admin",
+      "actual": "status=200 role=admin token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "张明(teacher)",
+      "step": "demo_zhangming 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=teacher",
+      "actual": "status=200 role=teacher token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "李华(teacher)",
+      "step": "demo_lihua 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=teacher",
+      "actual": "status=200 role=teacher token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "王敏(teacher)",
+      "step": "demo_wangmin 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=teacher",
+      "actual": "status=200 role=teacher token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "陈杰(teacher)",
+      "step": "demo_chenjie 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=teacher",
+      "actual": "status=200 role=teacher token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S01(student)",
+      "step": "demo_s01 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S02(student)",
+      "step": "demo_s02 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S03(student)",
+      "step": "demo_s03 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S04(student)",
+      "step": "demo_s04 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S05(student)",
+      "step": "demo_s05 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S06(student)",
+      "step": "demo_s06 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S07(student)",
+      "step": "demo_s07 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S08(student)",
+      "step": "demo_s08 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S09(student)",
+      "step": "demo_s09 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S10(student)",
+      "step": "demo_s10 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S11(student)",
+      "step": "demo_s11 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S12(student)",
+      "step": "demo_s12 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S13(student)",
+      "step": "demo_s13 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S14(student)",
+      "step": "demo_s14 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S15(student)",
+      "step": "demo_s15 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S16(student)",
+      "step": "demo_s16 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S17(student)",
+      "step": "demo_s17 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S18(student)",
+      "step": "demo_s18 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S19(student)",
+      "step": "demo_s19 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S20(student)",
+      "step": "demo_s20 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S21(student)",
+      "step": "demo_s21 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S22(student)",
+      "step": "demo_s22 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S23(student)",
+      "step": "demo_s23 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 身份",
+      "actor": "学生S24(student)",
+      "step": "demo_s24 登录",
+      "status": "PASS",
+      "expected": "200 + token + role=student",
+      "actual": "status=200 role=student token=yes",
+      "evidence": "POST /users/login"
+    },
+    {
+      "case": "A 越权",
+      "actor": "学生S01(student)",
+      "step": "学生无法访问管理端总览",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403",
+      "evidence": "GET /system/dashboard (student token)"
+    },
+    {
+      "case": "A 越权",
+      "actor": "张明(teacher)",
+      "step": "教师无法访问管理端用户目录",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403",
+      "evidence": "GET /system/users (teacher token)"
+    },
+    {
+      "case": "A 身份",
+      "actor": "张明(teacher)",
+      "step": "错误密码被拒绝",
+      "status": "PASS",
+      "expected": "401",
+      "actual": "status=401",
+      "evidence": "POST /users/login (wrong password)"
+    },
+    {
+      "case": "B 管理员",
+      "actor": "演示管理员(admin)",
+      "step": "管理端总览可读",
+      "status": "PASS",
+      "expected": "200 且非空",
+      "actual": "status=200 keys=['active_users', 'answers_last_7_days', 'token_usage_available', 'total_learning_paths', 'total_resources', 'total_users']",
+      "evidence": "GET /system/dashboard"
+    },
+    {
+      "case": "B 管理员",
+      "actor": "演示管理员(admin)",
+      "step": "用户目录可检索演示教师",
+      "status": "PASS",
+      "expected": "命中 demo_zhangming",
+      "actual": "status=200 items=1 hit=True",
+      "evidence": "GET /system/users?keyword=demo_zhangming"
+    },
+    {
+      "case": "B 管理员",
+      "actor": "演示管理员(admin)",
+      "step": "学科目录可读",
+      "status": "PASS",
+      "expected": "非空学科列表",
+      "actual": "status=200 subjects=['C++', '操作系统', '数据结构', '离散数学', '线性代数', '计算机组成原理', '计算机网络', '高等数学']",
+      "evidence": "GET /system/subjects"
+    },
+    {
+      "case": "B 管理员",
+      "actor": "演示管理员(admin)",
+      "step": "管理员停用演示学生账号",
+      "status": "PASS",
+      "expected": "200 + is_active=false",
+      "actual": "status=200 is_active=False",
+      "evidence": "PATCH /system/users/127/status"
+    },
+    {
+      "case": "B 联动",
+      "actor": "学生S24(student)",
+      "step": "被停用账号登录立即失败",
+      "status": "PASS",
+      "expected": "401",
+      "actual": "status=401",
+      "evidence": "POST /users/login (disabled account)"
+    },
+    {
+      "case": "B 联动",
+      "actor": "学生S24(student)",
+      "step": "恢复启用后登录恢复",
+      "status": "PASS",
+      "expected": "启用后 200 + token",
+      "actual": "patch=200 login=200 token=yes",
+      "evidence": "PATCH status + POST /users/login"
+    },
+    {
+      "case": "B 管理员",
+      "actor": "演示管理员(admin)",
+      "step": "审计日志记录了本次治理动作",
+      "status": "PASS",
+      "expected": "非空审计日志",
+      "actual": "status=200 logs=206 latest={'level': 'WARN', 'event': 'user_status_changed', 'message': 'Set user 127 active=True.'}",
+      "evidence": "GET /system/logs"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 成员列表可读",
+      "status": "PASS",
+      "expected": "200 且成员非空",
+      "actual": "status=200 members=10",
+      "evidence": "GET /teacher/classes/{id}/members"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师发布教学范围",
+      "status": "PASS",
+      "expected": "200 + scope id",
+      "actual": "status=200 id=13 points=['顺序表', '栈', '二叉搜索树', '最短路径', '冒泡排序']",
+      "evidence": "POST /teacher/teaching-scopes"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 排一次课",
+      "status": "PASS",
+      "expected": "200 + session id",
+      "actual": "status=200 id=13 weekday=1 12:00",
+      "evidence": "POST /learning/classes/{id}/schedule"
+    },
+    {
+      "case": "C 边界",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 同一教师时间冲突被拒绝",
+      "status": "PASS",
+      "expected": "409",
+      "actual": "status=409",
+      "evidence": "POST /learning/classes/{id}/schedule (overlapping)"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 投送讲义",
+      "status": "PASS",
+      "expected": "200 + delivery id",
+      "actual": "status=200 id=5",
+      "evidence": "POST /teacher/classes/{id}/course-resources"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 布置作业",
+      "status": "PASS",
+      "expected": "200 + assignment id",
+      "actual": "status=200 id=20",
+      "evidence": "POST /teacher/homework/assign"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 创建并发布打卡任务",
+      "status": "PASS",
+      "expected": "200 + published",
+      "actual": "create=200 publish_status=published id=11",
+      "evidence": "POST manage/tasks + manage/tasks/{id}/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 发起课堂签到",
+      "status": "PASS",
+      "expected": "200 + id + code",
+      "actual": "status=200 id=11 code=yes",
+      "evidence": "POST /learning/checkin/manage/attendance"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 发布班级通知",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/notifications/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 成员列表可读",
+      "status": "PASS",
+      "expected": "200 且成员非空",
+      "actual": "status=200 members=8",
+      "evidence": "GET /teacher/classes/{id}/members"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师发布教学范围",
+      "status": "PASS",
+      "expected": "200 + scope id",
+      "actual": "status=200 id=14 points=['链表', '二叉树遍历', '图的遍历', '快速排序', '冒泡排序']",
+      "evidence": "POST /teacher/teaching-scopes"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 排一次课",
+      "status": "PASS",
+      "expected": "200 + session id",
+      "actual": "status=200 id=14 weekday=1 14:00",
+      "evidence": "POST /learning/classes/{id}/schedule"
+    },
+    {
+      "case": "C 边界",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 同一教师时间冲突被拒绝",
+      "status": "PASS",
+      "expected": "409",
+      "actual": "status=409",
+      "evidence": "POST /learning/classes/{id}/schedule (overlapping)"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 投送讲义",
+      "status": "PASS",
+      "expected": "200 + delivery id",
+      "actual": "status=200 id=6",
+      "evidence": "POST /teacher/classes/{id}/course-resources"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 布置作业",
+      "status": "PASS",
+      "expected": "200 + assignment id",
+      "actual": "status=200 id=21",
+      "evidence": "POST /teacher/homework/assign"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 创建并发布打卡任务",
+      "status": "PASS",
+      "expected": "200 + published",
+      "actual": "create=200 publish_status=published id=12",
+      "evidence": "POST manage/tasks + manage/tasks/{id}/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 发起课堂签到",
+      "status": "PASS",
+      "expected": "200 + id + code",
+      "actual": "status=200 id=12 code=yes",
+      "evidence": "POST /learning/checkin/manage/attendance"
+    },
+    {
+      "case": "C 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 发布班级通知",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/notifications/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 成员列表可读",
+      "status": "PASS",
+      "expected": "200 且成员非空",
+      "actual": "status=200 members=8",
+      "evidence": "GET /teacher/classes/{id}/members"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师发布教学范围",
+      "status": "PASS",
+      "expected": "200 + scope id",
+      "actual": "status=200 id=15 points=['TCP/IP 四层模型', '子网划分', 'TCP 拥塞控制', 'DNS', 'UDP']",
+      "evidence": "POST /teacher/teaching-scopes"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 排一次课",
+      "status": "PASS",
+      "expected": "200 + session id",
+      "actual": "status=200 id=15 weekday=1 09:00",
+      "evidence": "POST /learning/classes/{id}/schedule"
+    },
+    {
+      "case": "C 边界",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 同一教师时间冲突被拒绝",
+      "status": "PASS",
+      "expected": "409",
+      "actual": "status=409",
+      "evidence": "POST /learning/classes/{id}/schedule (overlapping)"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 投送讲义",
+      "status": "PASS",
+      "expected": "200 + delivery id",
+      "actual": "status=200 id=7",
+      "evidence": "POST /teacher/classes/{id}/course-resources"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 布置作业",
+      "status": "PASS",
+      "expected": "200 + assignment id",
+      "actual": "status=200 id=22",
+      "evidence": "POST /teacher/homework/assign"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 创建并发布打卡任务",
+      "status": "PASS",
+      "expected": "200 + published",
+      "actual": "create=200 publish_status=published id=13",
+      "evidence": "POST manage/tasks + manage/tasks/{id}/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 发起课堂签到",
+      "status": "PASS",
+      "expected": "200 + id + code",
+      "actual": "status=200 id=13 code=yes",
+      "evidence": "POST /learning/checkin/manage/attendance"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 发布班级通知",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/notifications/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 成员列表可读",
+      "status": "PASS",
+      "expected": "200 且成员非空",
+      "actual": "status=200 members=8",
+      "evidence": "GET /teacher/classes/{id}/members"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师发布教学范围",
+      "status": "PASS",
+      "expected": "200 + scope id",
+      "actual": "status=200 id=16 points=['OSI 七层模型', 'IP 地址', 'TCP 三次握手', 'HTTP', 'UDP']",
+      "evidence": "POST /teacher/teaching-scopes"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 排一次课",
+      "status": "PASS",
+      "expected": "200 + session id",
+      "actual": "status=200 id=16 weekday=1 11:00",
+      "evidence": "POST /learning/classes/{id}/schedule"
+    },
+    {
+      "case": "C 边界",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 同一教师时间冲突被拒绝",
+      "status": "PASS",
+      "expected": "409",
+      "actual": "status=409",
+      "evidence": "POST /learning/classes/{id}/schedule (overlapping)"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 投送讲义",
+      "status": "PASS",
+      "expected": "200 + delivery id",
+      "actual": "status=200 id=8",
+      "evidence": "POST /teacher/classes/{id}/course-resources"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 布置作业",
+      "status": "PASS",
+      "expected": "200 + assignment id",
+      "actual": "status=200 id=23",
+      "evidence": "POST /teacher/homework/assign"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 创建并发布打卡任务",
+      "status": "PASS",
+      "expected": "200 + published",
+      "actual": "create=200 publish_status=published id=14",
+      "evidence": "POST manage/tasks + manage/tasks/{id}/publish"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 发起课堂签到",
+      "status": "PASS",
+      "expected": "200 + id + code",
+      "actual": "status=200 id=14 code=yes",
+      "evidence": "POST /learning/checkin/manage/attendance"
+    },
+    {
+      "case": "C 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 发布班级通知",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/notifications/publish"
+    },
+    {
+      "case": "C 覆盖",
+      "actor": "用例编排",
+      "step": "有题库的演示教学班全部纳入联动",
+      "status": "PASS",
+      "expected": "参与班级数 >= 4",
+      "actual": "contexts=4 bank_classes=4 classes=['[DEMO] 数据结构 · 计算机科学1班', '[DEMO] 数据结构 · 软件工程1班', '[DEMO] 计算机网络 · 计算机科学2班', '[DEMO] 计算机网络 · 计算机科学1班']",
+      "evidence": "GET /teacher/classes ×4 + load_class_questions"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生课表出现教师新排的课",
+      "status": "PASS",
+      "expected": "课表包含 [USECASE] 顺序表专题",
+      "actual": "status=200 contains=True",
+      "evidence": "GET /learning/schedule/me"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生端收到教师发布的教学范围",
+      "status": "PASS",
+      "expected": "教学范围包含本次讲义",
+      "actual": "status=200 scopes=6 hit=4",
+      "evidence": "GET /teacher/students/me/teaching-scopes"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生端收到教师投送的讲义",
+      "status": "PASS",
+      "expected": "我的资料包含本次讲义",
+      "actual": "status=200 resources=4 hit=4",
+      "evidence": "GET /teacher/students/me/course-resources"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生作业列表出现教师布置的作业",
+      "status": "PASS",
+      "expected": "包含本次作业",
+      "actual": "status=200 visible=True",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "学生提交作业",
+      "status": "PASS",
+      "expected": "200 + submission id",
+      "actual": "status=200 id=69",
+      "evidence": "POST /teacher/students/me/homework/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师端看到该提交",
+      "status": "PASS",
+      "expected": "提交列表包含该学生",
+      "actual": "status=200 count=1",
+      "evidence": "GET /teacher/homework/{id}/submissions"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "学生完成打卡任务",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/tasks/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师端看到打卡提交",
+      "status": "PASS",
+      "expected": "至少 1 条打卡记录",
+      "actual": "status=200 rows=1",
+      "evidence": "GET /learning/checkin/manage/tasks/{id}/submissions"
+    },
+    {
+      "case": "D 越权",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 非本班学生签到被拒绝",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403 user_id=104",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "本班学生签到成功",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师实时统计显示已签到",
+      "status": "PASS",
+      "expected": "present >= 1",
+      "actual": "status=200 present=1",
+      "evidence": "GET /learning/checkin/manage/attendance/{id}/live"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生收件箱出现教师通知",
+      "status": "PASS",
+      "expected": "包含本次班级通知",
+      "actual": "status=200 unread=12 hit=True",
+      "evidence": "GET /learning/notifications/inbox"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "一键已读后未读归零",
+      "status": "PASS",
+      "expected": "unread_count == 0",
+      "actual": "status=200 unread=0",
+      "evidence": "POST read-all + GET unread-count"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生课表出现教师新排的课",
+      "status": "PASS",
+      "expected": "课表包含 [USECASE] 链表专题",
+      "actual": "status=200 contains=True",
+      "evidence": "GET /learning/schedule/me"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生端收到教师发布的教学范围",
+      "status": "PASS",
+      "expected": "教学范围包含本次讲义",
+      "actual": "status=200 scopes=3 hit=2",
+      "evidence": "GET /teacher/students/me/teaching-scopes"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生端收到教师投送的讲义",
+      "status": "PASS",
+      "expected": "我的资料包含本次讲义",
+      "actual": "status=200 resources=2 hit=2",
+      "evidence": "GET /teacher/students/me/course-resources"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生作业列表出现教师布置的作业",
+      "status": "PASS",
+      "expected": "包含本次作业",
+      "actual": "status=200 visible=True",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S01(student)",
+      "step": "学生提交作业",
+      "status": "PASS",
+      "expected": "200 + submission id",
+      "actual": "status=200 id=70",
+      "evidence": "POST /teacher/students/me/homework/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师端看到该提交",
+      "status": "PASS",
+      "expected": "提交列表包含该学生",
+      "actual": "status=200 count=1",
+      "evidence": "GET /teacher/homework/{id}/submissions"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S01(student)",
+      "step": "学生完成打卡任务",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/tasks/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师端看到打卡提交",
+      "status": "PASS",
+      "expected": "至少 1 条打卡记录",
+      "actual": "status=200 rows=1",
+      "evidence": "GET /learning/checkin/manage/tasks/{id}/submissions"
+    },
+    {
+      "case": "D 越权",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 非本班学生签到被拒绝",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403 user_id=112",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S01(student)",
+      "step": "本班学生签到成功",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师实时统计显示已签到",
+      "status": "PASS",
+      "expected": "present >= 1",
+      "actual": "status=200 present=1",
+      "evidence": "GET /learning/checkin/manage/attendance/{id}/live"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生收件箱出现教师通知",
+      "status": "PASS",
+      "expected": "包含本次班级通知",
+      "actual": "status=200 unread=6 hit=True",
+      "evidence": "GET /learning/notifications/inbox"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S01(student)",
+      "step": "一键已读后未读归零",
+      "status": "PASS",
+      "expected": "unread_count == 0",
+      "actual": "status=200 unread=0",
+      "evidence": "POST read-all + GET unread-count"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生课表出现教师新排的课",
+      "status": "PASS",
+      "expected": "课表包含 [USECASE] TCP/IP 四层模型专题",
+      "actual": "status=200 contains=True",
+      "evidence": "GET /learning/schedule/me"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生端收到教师发布的教学范围",
+      "status": "PASS",
+      "expected": "教学范围包含本次讲义",
+      "actual": "status=200 scopes=3 hit=2",
+      "evidence": "GET /teacher/students/me/teaching-scopes"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生端收到教师投送的讲义",
+      "status": "PASS",
+      "expected": "我的资料包含本次讲义",
+      "actual": "status=200 resources=2 hit=2",
+      "evidence": "GET /teacher/students/me/course-resources"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生作业列表出现教师布置的作业",
+      "status": "PASS",
+      "expected": "包含本次作业",
+      "actual": "status=200 visible=True",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S17(student)",
+      "step": "学生提交作业",
+      "status": "PASS",
+      "expected": "200 + submission id",
+      "actual": "status=200 id=71",
+      "evidence": "POST /teacher/students/me/homework/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师端看到该提交",
+      "status": "PASS",
+      "expected": "提交列表包含该学生",
+      "actual": "status=200 count=1",
+      "evidence": "GET /teacher/homework/{id}/submissions"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S17(student)",
+      "step": "学生完成打卡任务",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/tasks/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师端看到打卡提交",
+      "status": "PASS",
+      "expected": "至少 1 条打卡记录",
+      "actual": "status=200 rows=1",
+      "evidence": "GET /learning/checkin/manage/tasks/{id}/submissions"
+    },
+    {
+      "case": "D 越权",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 非本班学生签到被拒绝",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403 user_id=104",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S17(student)",
+      "step": "本班学生签到成功",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师实时统计显示已签到",
+      "status": "PASS",
+      "expected": "present >= 1",
+      "actual": "status=200 present=1",
+      "evidence": "GET /learning/checkin/manage/attendance/{id}/live"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生收件箱出现教师通知",
+      "status": "PASS",
+      "expected": "包含本次班级通知",
+      "actual": "status=200 unread=6 hit=True",
+      "evidence": "GET /learning/notifications/inbox"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S17(student)",
+      "step": "一键已读后未读归零",
+      "status": "PASS",
+      "expected": "unread_count == 0",
+      "actual": "status=200 unread=0",
+      "evidence": "POST read-all + GET unread-count"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生课表出现教师新排的课",
+      "status": "PASS",
+      "expected": "课表包含 [USECASE] OSI 七层模型专题",
+      "actual": "status=200 contains=True",
+      "evidence": "GET /learning/schedule/me"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生端收到教师发布的教学范围",
+      "status": "PASS",
+      "expected": "教学范围包含本次讲义",
+      "actual": "status=200 scopes=6 hit=4",
+      "evidence": "GET /teacher/students/me/teaching-scopes"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生端收到教师投送的讲义",
+      "status": "PASS",
+      "expected": "我的资料包含本次讲义",
+      "actual": "status=200 resources=4 hit=4",
+      "evidence": "GET /teacher/students/me/course-resources"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生作业列表出现教师布置的作业",
+      "status": "PASS",
+      "expected": "包含本次作业",
+      "actual": "status=200 visible=True",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "学生提交作业",
+      "status": "PASS",
+      "expected": "200 + submission id",
+      "actual": "status=200 id=72",
+      "evidence": "POST /teacher/students/me/homework/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师端看到该提交",
+      "status": "PASS",
+      "expected": "提交列表包含该学生",
+      "actual": "status=200 count=1",
+      "evidence": "GET /teacher/homework/{id}/submissions"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "学生完成打卡任务",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/tasks/{id}/submit"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师端看到打卡提交",
+      "status": "PASS",
+      "expected": "至少 1 条打卡记录",
+      "actual": "status=200 rows=1",
+      "evidence": "GET /learning/checkin/manage/tasks/{id}/submissions"
+    },
+    {
+      "case": "D 越权",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 非本班学生签到被拒绝",
+      "status": "PASS",
+      "expected": "403",
+      "actual": "status=403 user_id=104",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "本班学生签到成功",
+      "status": "PASS",
+      "expected": "200",
+      "actual": "status=200",
+      "evidence": "POST /learning/checkin/attendance/checkin"
+    },
+    {
+      "case": "D 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师实时统计显示已签到",
+      "status": "PASS",
+      "expected": "present >= 1",
+      "actual": "status=200 present=1",
+      "evidence": "GET /learning/checkin/manage/attendance/{id}/live"
+    },
+    {
+      "case": "D 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生收件箱出现教师通知",
+      "status": "PASS",
+      "expected": "包含本次班级通知",
+      "actual": "status=200 unread=11 hit=True",
+      "evidence": "GET /learning/notifications/inbox"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "一键已读后未读归零",
+      "status": "PASS",
+      "expected": "unread_count == 0",
+      "actual": "status=200 unread=0",
+      "evidence": "POST read-all + GET unread-count"
+    },
+    {
+      "case": "D 学生",
+      "actor": "张明 班内成员",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 成员可答本班公共演示题",
+      "status": "PASS",
+      "expected": ">=8 道题且成员非空",
+      "actual": "questions=10 members=10",
+      "evidence": "load_class_questions(read-only)"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s05 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=6 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s09 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=9 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S10(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s10 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=6 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S11(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s11 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=9 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S12(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s12 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S13(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s13 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S14(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s14 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=6 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S15(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s15 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=4 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S16(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s16 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S18(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 · demo_s18 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=8 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "张明 班内成员",
+      "step": "[DEMO] 数据结构 · 软件工程1班 成员可答本班公共演示题",
+      "status": "PASS",
+      "expected": ">=8 道题且成员非空",
+      "actual": "questions=10 members=8",
+      "evidence": "load_class_questions(read-only)"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s01 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=9 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S02(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s02 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S03(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s03 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=9 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S04(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s04 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=8 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s05 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=6 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S06(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s06 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=3 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S07(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s07 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=4 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S08(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 · demo_s08 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=3 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "李华 班内成员",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 成员可答本班公共演示题",
+      "status": "PASS",
+      "expected": ">=8 道题且成员非空",
+      "actual": "questions=10 members=8",
+      "evidence": "load_class_questions(read-only)"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s17 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=10 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S18(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s18 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=8 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S19(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s19 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S20(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s20 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S21(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s21 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=3 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S22(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s22 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=3 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S23(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s23 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=3 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S24(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 · demo_s24 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=5 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "李华 班内成员",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 成员可答本班公共演示题",
+      "status": "PASS",
+      "expected": ">=8 道题且成员非空",
+      "actual": "questions=10 members=8",
+      "evidence": "load_class_questions(read-only)"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s09 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=10 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S10(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s10 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=8 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S11(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s11 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=9 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S12(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s12 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=8 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S13(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s13 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=7 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S14(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s14 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=4 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S15(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s15 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=5 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "D 学生",
+      "actor": "学生S16(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 · demo_s16 真实作答 10 题并由服务端判分",
+      "status": "PASS",
+      "expected": "200 且服务端判定与作答内容一致",
+      "actual": "status=200 graded=10 correct=6 agree=True",
+      "evidence": "POST /evaluation/batch_submit"
+    },
+    {
+      "case": "E 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师批改作业写入成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "POST /teacher/homework/{sid}/review"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S05(student)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生端看到批改成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 学生洞察由真实作答产出掌握度",
+      "status": "PASS",
+      "expected": "mastery ∈ [1,100] 且非空",
+      "actual": "status=200 mastery=[60, 90, 60, 90, 70, 70, 60, 40, 70, 80]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 不同学生掌握度出现差异",
+      "status": "PASS",
+      "expected": "至少两种掌握度",
+      "actual": "distinct=[40, 60, 70, 80, 90]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 错题数由作答记录推导",
+      "status": "PASS",
+      "expected": "至少一名学生错题 > 0",
+      "actual": "mistake_count=[4, 1, 4, 1, 3, 3, 4, 6, 3, 2]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 作答前后洞察发生变化",
+      "status": "PASS",
+      "expected": "after > before",
+      "actual": "before=0 after=10",
+      "evidence": "GET insights before/after batch_submit"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教学分析统计到本次作答",
+      "status": "PASS",
+      "expected": "作答数增加",
+      "actual": "before=0 after=100 correct_rate=69",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教学分析给出薄弱知识点",
+      "status": "PASS",
+      "expected": "weak_knowledge_points 非空",
+      "actual": "weak=['冒泡排序']",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S05(student)",
+      "step": "学生错题本可读",
+      "status": "PASS",
+      "expected": "200 + 错题本对象",
+      "actual": "status=200 keys=['exercise_ids', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S05(student)",
+      "step": "学生学习分析反映本次作答",
+      "status": "PASS",
+      "expected": "200 + 分析对象",
+      "actual": "status=200 keys=['daily', 'days', 'evidence', 'from_date', 'knowledge_accuracy', 'path_progress']",
+      "evidence": "GET /evaluation/analytics/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S05(student)",
+      "step": "学生画像看板显示掌握度",
+      "status": "PASS",
+      "expected": "mastery_overview > 0",
+      "actual": "status=200 mastery_overview=61",
+      "evidence": "GET /users/{id}/profile/dashboard"
+    },
+    {
+      "case": "E 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 计算机科学1班 教师可查看该学生错题详情",
+      "status": "PASS",
+      "expected": "200 + 错题详情",
+      "actual": "status=200 keys=['items', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}/teacher-detail"
+    },
+    {
+      "case": "E 越权",
+      "actor": "学生S01(student)",
+      "step": "学生无法读取他人画像看板",
+      "status": "PASS",
+      "expected": "403/404",
+      "actual": "status=403",
+      "evidence": "GET /users/{id}/profile/dashboard (other student)"
+    },
+    {
+      "case": "E 教师",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师批改作业写入成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "POST /teacher/homework/{sid}/review"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S01(student)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生端看到批改成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 学生洞察由真实作答产出掌握度",
+      "status": "PASS",
+      "expected": "mastery ∈ [1,100] 且非空",
+      "actual": "status=200 mastery=[90, 70, 90, 80, 60, 30, 40, 30]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 不同学生掌握度出现差异",
+      "status": "PASS",
+      "expected": "至少两种掌握度",
+      "actual": "distinct=[30, 40, 60, 70, 80, 90]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 错题数由作答记录推导",
+      "status": "PASS",
+      "expected": "至少一名学生错题 > 0",
+      "actual": "mistake_count=[1, 3, 1, 2, 4, 7, 6, 7]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 作答前后洞察发生变化",
+      "status": "PASS",
+      "expected": "after > before",
+      "actual": "before=0 after=8",
+      "evidence": "GET insights before/after batch_submit"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教学分析统计到本次作答",
+      "status": "PASS",
+      "expected": "作答数增加",
+      "actual": "before=0 after=80 correct_rate=61",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 学情",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教学分析给出薄弱知识点",
+      "status": "PASS",
+      "expected": "weak_knowledge_points 非空",
+      "actual": "weak=['冒泡排序']",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S01(student)",
+      "step": "学生错题本可读",
+      "status": "PASS",
+      "expected": "200 + 错题本对象",
+      "actual": "status=200 keys=['exercise_ids', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S01(student)",
+      "step": "学生学习分析反映本次作答",
+      "status": "PASS",
+      "expected": "200 + 分析对象",
+      "actual": "status=200 keys=['daily', 'days', 'evidence', 'from_date', 'knowledge_accuracy', 'path_progress']",
+      "evidence": "GET /evaluation/analytics/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S01(student)",
+      "step": "学生画像看板显示掌握度",
+      "status": "PASS",
+      "expected": "mastery_overview > 0",
+      "actual": "status=200 mastery_overview=90",
+      "evidence": "GET /users/{id}/profile/dashboard"
+    },
+    {
+      "case": "E 联动",
+      "actor": "张明(teacher)",
+      "step": "[DEMO] 数据结构 · 软件工程1班 教师可查看该学生错题详情",
+      "status": "PASS",
+      "expected": "200 + 错题详情",
+      "actual": "status=200 keys=['items', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}/teacher-detail"
+    },
+    {
+      "case": "E 越权",
+      "actor": "学生S02(student)",
+      "step": "学生无法读取他人画像看板",
+      "status": "PASS",
+      "expected": "403/404",
+      "actual": "status=403",
+      "evidence": "GET /users/{id}/profile/dashboard (other student)"
+    },
+    {
+      "case": "E 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师批改作业写入成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "POST /teacher/homework/{sid}/review"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S17(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生端看到批改成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 学生洞察由真实作答产出掌握度",
+      "status": "PASS",
+      "expected": "mastery ∈ [1,100] 且非空",
+      "actual": "status=200 mastery=[100, 80, 70, 70, 30, 30, 30, 50]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 不同学生掌握度出现差异",
+      "status": "PASS",
+      "expected": "至少两种掌握度",
+      "actual": "distinct=[30, 50, 70, 80, 100]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 错题数由作答记录推导",
+      "status": "PASS",
+      "expected": "至少一名学生错题 > 0",
+      "actual": "mistake_count=[0, 2, 3, 3, 7, 7, 7, 5]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 作答前后洞察发生变化",
+      "status": "PASS",
+      "expected": "after > before",
+      "actual": "before=0 after=8",
+      "evidence": "GET insights before/after batch_submit"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教学分析统计到本次作答",
+      "status": "PASS",
+      "expected": "作答数增加",
+      "actual": "before=0 after=80 correct_rate=57",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教学分析给出薄弱知识点",
+      "status": "PASS",
+      "expected": "weak_knowledge_points 非空",
+      "actual": "weak=['UDP']",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S17(student)",
+      "step": "学生错题本可读",
+      "status": "PASS",
+      "expected": "200 + 错题本对象",
+      "actual": "status=200 keys=['exercise_ids', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S17(student)",
+      "step": "学生学习分析反映本次作答",
+      "status": "PASS",
+      "expected": "200 + 分析对象",
+      "actual": "status=200 keys=['daily', 'days', 'evidence', 'from_date', 'knowledge_accuracy', 'path_progress']",
+      "evidence": "GET /evaluation/analytics/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S17(student)",
+      "step": "学生画像看板显示掌握度",
+      "status": "PASS",
+      "expected": "mastery_overview > 0",
+      "actual": "status=200 mastery_overview=100",
+      "evidence": "GET /users/{id}/profile/dashboard"
+    },
+    {
+      "case": "E 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学2班 教师可查看该学生错题详情",
+      "status": "PASS",
+      "expected": "200 + 错题详情",
+      "actual": "status=200 keys=['items', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}/teacher-detail"
+    },
+    {
+      "case": "E 越权",
+      "actor": "学生S01(student)",
+      "step": "学生无法读取他人画像看板",
+      "status": "PASS",
+      "expected": "403/404",
+      "actual": "status=403",
+      "evidence": "GET /users/{id}/profile/dashboard (other student)"
+    },
+    {
+      "case": "E 教师",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师批改作业写入成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "POST /teacher/homework/{sid}/review"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S09(student)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生端看到批改成绩",
+      "status": "PASS",
+      "expected": "score == 91",
+      "actual": "status=200 score=91.0",
+      "evidence": "GET /teacher/students/me/homework"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 学生洞察由真实作答产出掌握度",
+      "status": "PASS",
+      "expected": "mastery ∈ [1,100] 且非空",
+      "actual": "status=200 mastery=[100, 80, 90, 80, 70, 40, 50, 60]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 不同学生掌握度出现差异",
+      "status": "PASS",
+      "expected": "至少两种掌握度",
+      "actual": "distinct=[40, 50, 60, 70, 80, 90, 100]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 错题数由作答记录推导",
+      "status": "PASS",
+      "expected": "至少一名学生错题 > 0",
+      "actual": "mistake_count=[0, 2, 1, 2, 3, 6, 5, 4]",
+      "evidence": "GET /teacher/classes/{id}/insights"
+    },
+    {
+      "case": "E 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 作答前后洞察发生变化",
+      "status": "PASS",
+      "expected": "after > before",
+      "actual": "before=0 after=8",
+      "evidence": "GET insights before/after batch_submit"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教学分析统计到本次作答",
+      "status": "PASS",
+      "expected": "作答数增加",
+      "actual": "before=0 after=80 correct_rate=71",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 学情",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教学分析给出薄弱知识点",
+      "status": "PASS",
+      "expected": "weak_knowledge_points 非空",
+      "actual": "weak=['UDP']",
+      "evidence": "GET /teacher/classes/{id}/teaching-analytics"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S09(student)",
+      "step": "学生错题本可读",
+      "status": "PASS",
+      "expected": "200 + 错题本对象",
+      "actual": "status=200 keys=['exercise_ids', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S09(student)",
+      "step": "学生学习分析反映本次作答",
+      "status": "PASS",
+      "expected": "200 + 分析对象",
+      "actual": "status=200 keys=['daily', 'days', 'evidence', 'from_date', 'knowledge_accuracy', 'path_progress']",
+      "evidence": "GET /evaluation/analytics/{id}"
+    },
+    {
+      "case": "E 联动",
+      "actor": "学生S09(student)",
+      "step": "学生画像看板显示掌握度",
+      "status": "PASS",
+      "expected": "mastery_overview > 0",
+      "actual": "status=200 mastery_overview=95",
+      "evidence": "GET /users/{id}/profile/dashboard"
+    },
+    {
+      "case": "E 联动",
+      "actor": "李华(teacher)",
+      "step": "[DEMO] 计算机网络 · 计算机科学1班 教师可查看该学生错题详情",
+      "status": "PASS",
+      "expected": "200 + 错题详情",
+      "actual": "status=200 keys=['items', 'mistake_count', 'user_id']",
+      "evidence": "GET /evaluation/mistakes/{id}/teacher-detail"
+    },
+    {
+      "case": "E 越权",
+      "actor": "学生S01(student)",
+      "step": "学生无法读取他人画像看板",
+      "status": "PASS",
+      "expected": "403/404",
+      "actual": "status=403",
+      "evidence": "GET /users/{id}/profile/dashboard (other student)"
+    }
+  ],
+  "links": [
+    {
+      "producer": "管理员",
+      "action": "停用 demo_s24",
+      "consumer": "学生",
+      "observation": "该账号登录被拒绝（401），治理动作即时生效",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "排一次课（/learning/classes/{id}/schedule）",
+      "consumer": "学生",
+      "observation": "我的课表立即出现该节次",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布教学范围（POST /teacher/teaching-scopes）",
+      "consumer": "学生",
+      "observation": "学生端教学范围列表立即命中",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "投送讲义（POST /teacher/classes/{id}/course-resources）",
+      "consumer": "学生",
+      "observation": "我的资料列表出现该讲义",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交作业",
+      "consumer": "教师",
+      "observation": "教师批改列表立即出现该提交",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交打卡成果",
+      "consumer": "教师",
+      "observation": "教师端打卡明细立即出现",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "用签到码签到",
+      "consumer": "教师",
+      "observation": "实时统计 present 计数增加",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布班级通知",
+      "consumer": "学生",
+      "observation": "未读数上升且收件箱出现该通知",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "排一次课（/learning/classes/{id}/schedule）",
+      "consumer": "学生",
+      "observation": "我的课表立即出现该节次",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布教学范围（POST /teacher/teaching-scopes）",
+      "consumer": "学生",
+      "observation": "学生端教学范围列表立即命中",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "投送讲义（POST /teacher/classes/{id}/course-resources）",
+      "consumer": "学生",
+      "observation": "我的资料列表出现该讲义",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交作业",
+      "consumer": "教师",
+      "observation": "教师批改列表立即出现该提交",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交打卡成果",
+      "consumer": "教师",
+      "observation": "教师端打卡明细立即出现",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "用签到码签到",
+      "consumer": "教师",
+      "observation": "实时统计 present 计数增加",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布班级通知",
+      "consumer": "学生",
+      "observation": "未读数上升且收件箱出现该通知",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "排一次课（/learning/classes/{id}/schedule）",
+      "consumer": "学生",
+      "observation": "我的课表立即出现该节次",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布教学范围（POST /teacher/teaching-scopes）",
+      "consumer": "学生",
+      "observation": "学生端教学范围列表立即命中",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "投送讲义（POST /teacher/classes/{id}/course-resources）",
+      "consumer": "学生",
+      "observation": "我的资料列表出现该讲义",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交作业",
+      "consumer": "教师",
+      "observation": "教师批改列表立即出现该提交",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交打卡成果",
+      "consumer": "教师",
+      "observation": "教师端打卡明细立即出现",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "用签到码签到",
+      "consumer": "教师",
+      "observation": "实时统计 present 计数增加",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布班级通知",
+      "consumer": "学生",
+      "observation": "未读数上升且收件箱出现该通知",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "排一次课（/learning/classes/{id}/schedule）",
+      "consumer": "学生",
+      "observation": "我的课表立即出现该节次",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布教学范围（POST /teacher/teaching-scopes）",
+      "consumer": "学生",
+      "observation": "学生端教学范围列表立即命中",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "投送讲义（POST /teacher/classes/{id}/course-resources）",
+      "consumer": "学生",
+      "observation": "我的资料列表出现该讲义",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交作业",
+      "consumer": "教师",
+      "observation": "教师批改列表立即出现该提交",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "提交打卡成果",
+      "consumer": "教师",
+      "observation": "教师端打卡明细立即出现",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "用签到码签到",
+      "consumer": "教师",
+      "observation": "实时统计 present 计数增加",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "发布班级通知",
+      "consumer": "学生",
+      "observation": "未读数上升且收件箱出现该通知",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "通过 POST /evaluation/batch_submit 作答（服务端比对标准答案判分）",
+      "consumer": "教师",
+      "observation": "[DEMO] 数据结构 · 计算机科学1班 学生洞察 / 教学分析随之出现真实掌握度与错题",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "通过 POST /evaluation/batch_submit 作答（服务端比对标准答案判分）",
+      "consumer": "教师",
+      "observation": "[DEMO] 数据结构 · 软件工程1班 学生洞察 / 教学分析随之出现真实掌握度与错题",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "通过 POST /evaluation/batch_submit 作答（服务端比对标准答案判分）",
+      "consumer": "教师",
+      "observation": "[DEMO] 计算机网络 · 计算机科学2班 学生洞察 / 教学分析随之出现真实掌握度与错题",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "通过 POST /evaluation/batch_submit 作答（服务端比对标准答案判分）",
+      "consumer": "教师",
+      "observation": "[DEMO] 计算机网络 · 计算机科学1班 学生洞察 / 教学分析随之出现真实掌握度与错题",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "批改作业打 91 分",
+      "consumer": "学生",
+      "observation": "学生作业详情立即显示该分数",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "真实作答并被服务端判分",
+      "consumer": "教师",
+      "observation": "[DEMO] 数据结构 · 计算机科学1班 洞察有值人数从 0 变为 10",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "作答被判分后写入画像",
+      "consumer": "学生",
+      "observation": "个人画像看板 mastery_overview=61",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "批改作业打 91 分",
+      "consumer": "学生",
+      "observation": "学生作业详情立即显示该分数",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "真实作答并被服务端判分",
+      "consumer": "教师",
+      "observation": "[DEMO] 数据结构 · 软件工程1班 洞察有值人数从 0 变为 8",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "作答被判分后写入画像",
+      "consumer": "学生",
+      "observation": "个人画像看板 mastery_overview=90",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "批改作业打 91 分",
+      "consumer": "学生",
+      "observation": "学生作业详情立即显示该分数",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "真实作答并被服务端判分",
+      "consumer": "教师",
+      "observation": "[DEMO] 计算机网络 · 计算机科学2班 洞察有值人数从 0 变为 8",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "作答被判分后写入画像",
+      "consumer": "学生",
+      "observation": "个人画像看板 mastery_overview=100",
+      "status": "PASS"
+    },
+    {
+      "producer": "教师",
+      "action": "批改作业打 91 分",
+      "consumer": "学生",
+      "observation": "学生作业详情立即显示该分数",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "真实作答并被服务端判分",
+      "consumer": "教师",
+      "observation": "[DEMO] 计算机网络 · 计算机科学1班 洞察有值人数从 0 变为 8",
+      "status": "PASS"
+    },
+    {
+      "producer": "学生",
+      "action": "作答被判分后写入画像",
+      "consumer": "学生",
+      "observation": "个人画像看板 mastery_overview=95",
+      "status": "PASS"
+    }
+  ],
+  "learning": {
+    "classes": [
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "questions": 10,
+        "answered_students": 10
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "questions": 10,
+        "answered_students": 8
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "questions": 10,
+        "answered_students": 8
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "questions": 10,
+        "answered_students": 8
+      }
+    ],
+    "students": [
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s05",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 6,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s09",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 9,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s10",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 6,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s11",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 9,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s12",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s13",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s14",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 6,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s15",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 4,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s16",
+        "persona": "pending",
+        "intended_accuracy": 0.55,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 计算机科学1班",
+        "username": "demo_s18",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 8,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s01",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 9,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s02",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s03",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 9,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s04",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 8,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s05",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 6,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s06",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 3,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s07",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 4,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 数据结构 · 软件工程1班",
+        "username": "demo_s08",
+        "persona": "pending",
+        "intended_accuracy": 0.55,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 3,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s17",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 10,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s18",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 8,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s19",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s20",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s21",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 3,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s22",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 3,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s23",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 3,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学2班",
+        "username": "demo_s24",
+        "persona": "pending",
+        "intended_accuracy": 0.55,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 5,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s09",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 10,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s10",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 8,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s11",
+        "persona": "excellent",
+        "intended_accuracy": 0.9,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 9,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s12",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 8,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s13",
+        "persona": "normal",
+        "intended_accuracy": 0.7,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 7,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s14",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 4,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s15",
+        "persona": "struggling",
+        "intended_accuracy": 0.35,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 5,
+        "server_agrees_with_intent": true,
+        "status": 200
+      },
+      {
+        "class": "[DEMO] 计算机网络 · 计算机科学1班",
+        "username": "demo_s16",
+        "persona": "pending",
+        "intended_accuracy": 0.55,
+        "submitted": 10,
+        "graded": 10,
+        "correct": 6,
+        "server_agrees_with_intent": true,
+        "status": 200
+      }
+    ]
+  },
+  "analytics_before": [
+    {
+      "class": "[DEMO] 数据结构 · 计算机科学1班",
+      "masteries": [],
+      "insights_count": 10,
+      "total_answers": 0,
+      "correct_rate": null
+    },
+    {
+      "class": "[DEMO] 数据结构 · 软件工程1班",
+      "masteries": [],
+      "insights_count": 8,
+      "total_answers": 0,
+      "correct_rate": null
+    },
+    {
+      "class": "[DEMO] 计算机网络 · 计算机科学2班",
+      "masteries": [],
+      "insights_count": 8,
+      "total_answers": 0,
+      "correct_rate": null
+    },
+    {
+      "class": "[DEMO] 计算机网络 · 计算机科学1班",
+      "masteries": [],
+      "insights_count": 8,
+      "total_answers": 0,
+      "correct_rate": null
+    }
+  ],
+  "classes": [
+    "[DEMO] 数据结构 · 计算机科学1班",
+    "[DEMO] 数据结构 · 软件工程1班",
+    "[DEMO] 计算机网络 · 计算机科学2班",
+    "[DEMO] 计算机网络 · 计算机科学1班"
+  ],
+  "cleanup": {
+    "SubmissionRevision": 4,
+    "AssignmentSubmission": 8,
+    "Assignment": 8,
+    "TeachingScope": 8,
+    "CourseResourceDelivery": 8,
+    "Notification": 76,
+    "ClassSession": 6,
+    "CheckinTaskSubmission": 8,
+    "CheckinTask": 8,
+    "AttendanceRecord": 8,
+    "AttendanceSession": 8
+  },
+  "summary": {
+    "total": 218,
+    "passed": 218,
+    "failed": 0
+  },
+  "generated_at": "2026-11-21T21:29:20.150461+08:00",
+  "database": "C:\\Users\\wdx\\Desktop\\基于大模型的个性化资源生成与学习多智能体系统\\artifacts\\verify-clean-final-20261121-212307.sqlite"
+}

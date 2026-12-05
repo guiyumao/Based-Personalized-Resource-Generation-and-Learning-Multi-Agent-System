@@ -3,6 +3,16 @@ import hljs from 'highlight.js/lib/common'
 import katex from 'katex'
 
 const markdown = new MarkdownIt({ html: false, linkify: true, breaks: true, highlight: (code, language) => language !== "mermaid" && hljs.getLanguage(language) ? hljs.highlight(code, { language, ignoreIllegals: true }).value : "" })
+const defaultImage = markdown.renderer.rules.image
+markdown.renderer.rules.image = (tokens, index, options, env, self) => {
+  const token = tokens[index]
+  const illustration = /^\/storage\/illustrations\/([a-f0-9-]{36})\.png$/.exec(token.attrGet('src') ?? '')
+  if (illustration) {
+    token.attrs = token.attrs.filter(([name]) => name !== 'src')
+    token.attrSet('data-resource-illustration', illustration[1])
+  }
+  return defaultImage(tokens, index, options, env, self)
+}
 const defaultLinkOpen = markdown.renderer.rules.link_open
 markdown.renderer.rules.link_open = (tokens, index, options, env, self) => {
   tokens[index].attrSet('target', '_blank')

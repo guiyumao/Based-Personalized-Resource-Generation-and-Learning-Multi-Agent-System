@@ -61,6 +61,9 @@ function createHttpClient(baseURL: string) {
       const status = error?.response?.status
       const requestUrl = String(error?.config?.url ?? '')
       const isAuthRequest = requestUrl.includes('/login') || requestUrl.includes('/register')
+      // Third-party academic-system credentials are unrelated to the platform
+      // session: a rejection there must never sign the learner out.
+      const isCredentialRequest = requestUrl.includes('/jw/')
       const config = error?.config
       const retryConfig = config as (typeof config & { __retried?: boolean }) | undefined
       const method = String(config?.method ?? '').toLowerCase()
@@ -81,7 +84,7 @@ function createHttpClient(baseURL: string) {
         await new Promise((resolve) => setTimeout(resolve, 400))
         return client.request(retryConfig)
       }
-      if (status === 401 && !isAuthRequest && typeof window !== 'undefined') {
+      if (status === 401 && !isAuthRequest && !isCredentialRequest && typeof window !== 'undefined') {
         const auth = useAuthStore()
         // A request from the previous login can finish after account switching.
         // Its failure must not log out the new account.

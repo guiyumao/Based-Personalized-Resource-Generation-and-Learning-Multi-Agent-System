@@ -873,7 +873,7 @@ class ResourceGenerationService:
             resource_type="mind_map",
             knowledge_point=knowledge_point,
             title=mind_map.title,
-            content=self._render_mind_map_markdown(mind_map),
+            content=self.render_mind_map_markdown(mind_map),
             structured=mind_map,
             raw_payload=payload,
             retrieved_context=retrieved_context,
@@ -1123,7 +1123,7 @@ class ResourceGenerationService:
         return response
 
     @staticmethod
-    def _render_mind_map_markdown(mind_map: MindMapResource) -> str:
+    def render_mind_map_markdown(mind_map: MindMapResource) -> str:
         """Render the structured map into readable Markdown.
 
         The nodes/edges stay authoritative; this rendering is for reading and

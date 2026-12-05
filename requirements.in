@@ -1,0 +1,6 @@
+# Pinned packaging tools used by the production image build.
+pip==26.3
+setuptools==84.2.1
+hf-xet==1.8.0
+# Thin client for the pinned Chroma 0.6.x HTTP server.
+chromadb-client==0.6.3

@@ -1,0 +1,73 @@
+{
+  "_comment": "实测返回教务系统登录页的入口；学校官网/教务处站点不计入。",
+  "_generated_at": "2026-11-22",
+  "schools": [
+    {
+      "school": "内蒙古大学",
+      "domain": "imu.edu.cn",
+      "system_code": "generic",
+      "base_url": "https://jwxt.imu.edu.cn",
+      "login_path": "/login",
+      "title": "登录",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    },
+    {
+      "school": "北京中医药大学",
+      "domain": "bucm.edu.cn",
+      "system_code": "qiangzhi",
+      "base_url": "https://jw.bucm.edu.cn",
+      "login_path": "/jsxsd/",
+      "title": "登录",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    },
+    {
+      "school": "北京交通大学",
+      "domain": "bjtu.edu.cn",
+      "system_code": "generic",
+      "base_url": "https://cas.bjtu.edu.cn",
+      "login_path": "/o/authorize/",
+      "title": "统一身份认证",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    },
+    {
+      "school": "广西科技大学",
+      "domain": "gxust.edu.cn",
+      "system_code": "zhengfang_xtgl",
+      "base_url": "https://jwxt.gxust.edu.cn",
+      "login_path": "/xtgl/login_slogin.html",
+      "short_name": "广西科大",
+      "aliases": [
+        "广西科大",
+        "广科大",
+        "gxust",
+        "广西科技大学(柳州)"
+      ],
+      "title": "教学管理信息服务平台",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    },
+    {
+      "school": "清华大学",
+      "domain": "tsinghua.edu.cn",
+      "system_code": "sso",
+      "base_url": "https://id.tsinghua.edu.cn",
+      "login_path": "/do/off/ui/auth/login/form/20843963f89b3072788f7fe75a5d9322/0",
+      "title": "清华大学用户电子身份服务系统",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    },
+    {
+      "school": "燕山大学",
+      "domain": "ysu.edu.cn",
+      "system_code": "sso",
+      "base_url": "https://cer.ysu.edu.cn",
+      "login_path": "/authserver/login",
+      "title": "统一身份认证平台",
+      "http_status": 200,
+      "verified_at": "2026-11-22"
+    }
+  ]
+}

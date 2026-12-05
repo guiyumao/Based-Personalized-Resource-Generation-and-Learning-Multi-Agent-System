@@ -17,6 +17,7 @@ from services.user_service.app.services.learning_style_inference import (
     infer_learning_style,
     inference_state,
     merged_axes,
+    profile_timestamp_matches,
     style_source_text,
 )
 from services.user_service.app.services.zhishu_profile import build_user_zhishu_profile
@@ -136,7 +137,7 @@ def edit_portrait(
     else:
         result = db.execute(
             update(UserProfile)
-            .where(UserProfile.user_id == user_id, UserProfile.updated_at == profile.updated_at)
+            .where(UserProfile.user_id == user_id, profile_timestamp_matches(db, profile.updated_at))
             .values(habits=habits, updated_at=stamped, profile_analysis=None)
         )
         if result.rowcount != 1:

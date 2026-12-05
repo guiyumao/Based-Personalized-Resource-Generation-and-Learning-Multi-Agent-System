@@ -319,6 +319,9 @@ export type QARequestPayload = {
   learning_route: Record<string, unknown>
   error_book: Record<string, unknown>
   learning_history: Record<string, unknown>
+  analysis_depth?: 'standard' | 'deep'
+  use_knowledge_base?: boolean
+  allow_web_knowledge?: boolean
 }
 
 export type MistakeBookUpdate = {
@@ -653,6 +656,7 @@ export type ContentValidationCheck = {
 
 /** Mirrors `content_validation.ValidationReport.as_dict()`. */
 export type ContentValidationReport = {
+  source?: string
   resource_type?: string
   verdict?: 'valid' | 'needs_revision' | 'insufficient_evidence' | 'unsupported'
   structure_passed?: boolean
@@ -903,6 +907,111 @@ export type StudentSchedule = {
   entries: StudentScheduleEntry[]
   classrooms: { class_id: number; class_name: string; teacher_name: string; scheduled: boolean }[]
   personal: PersonalSchedule[]
+}
+
+export type AcademicProfile = {
+  user_id: number
+  school: string
+  department: string
+  enrollment_year: number | null
+  edit_count: number
+  remaining_edits: number
+  updated_at?: string | null
+}
+
+export type ScheduleImportIssue = {
+  row: number
+  reason: string
+  raw: Record<string, string>
+}
+
+export type ScheduleImportRow = PersonalSchedule & {
+  source_row?: number | null
+}
+
+export type ScheduleImportPreview = {
+  required_periods?: number[]
+  file_name: string
+  file_type: string
+  headers: string[]
+  field_mapping: Record<string, string | null>
+  rows: ScheduleImportRow[]
+  issues: ScheduleImportIssue[]
+  warnings: string[]
+  semester_start: string | null
+}
+
+export type ScheduleImportResult = {
+  created: number
+  updated: number
+  skipped: number
+  entries: PersonalSchedule[]
+}
+
+export type JwProvider = {
+  code: string
+  name: string
+  school_hint: string
+  needs_captcha: boolean
+  enabled: boolean
+  note: string
+}
+
+export type JwAccount = {
+  provider: string
+  provider_name: string
+  school_code: string
+  school: string
+  system_name: string
+  portal_url: string
+  account_masked: string
+  status: string
+  last_error: string
+  last_sync_at: string | null
+  sync_count: number
+}
+
+export type JwCaptcha = {
+  token: string
+  image_data_url: string
+  provider: string
+}
+
+export type JwSchoolItem = {
+  code: string
+  name: string
+  short_name: string
+  province: string
+  level: string
+  system_code: string
+  system_name: string
+  status: 'active' | 'pending' | 'disabled'
+  status_label: string
+  sync_supported: boolean
+  portal_url: string
+}
+
+export type JwPortal = {
+  school: string
+  school_code: string
+  system_name: string
+  system_code: string
+  url: string
+  note: string
+  status: string
+  sync_supported: boolean
+  matched_by: 'catalog' | 'alias' | 'admin'
+}
+
+export type JwSchoolPortalResult = {
+  school: string
+  school_code: string
+  matched: boolean
+  status: string
+  portal: JwPortal | null
+  candidates: JwSchoolItem[]
+  hint: string
+  can_request: boolean
 }
 
 export type HomeworkAssignPayload = {

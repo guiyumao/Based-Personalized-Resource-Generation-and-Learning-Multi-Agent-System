@@ -44,6 +44,14 @@ describe('renderLearningMarkdown 全局格式规范', () => {
     expect(html).toContain('<li>第一条</li>')
   })
 
+  it('preserves saved illustration references for authenticated loading', () => {
+    const id = '00000000-0000-4000-8000-000000000001'
+    const html = renderLearningMarkdown(`![配图](/storage/illustrations/${id}.png) ![外部](/assets/example.png)`)
+    expect(html).toContain(`data-resource-illustration="${id}"`)
+    expect(html).not.toContain('/storage/illustrations/')
+    expect(html).toContain('src="/assets/example.png"')
+  })
+
   it('returns an empty string for empty input', () => {
     expect(renderLearningMarkdown('')).toBe('')
     expect(renderLearningMarkdown(undefined as unknown as string)).toBe('')

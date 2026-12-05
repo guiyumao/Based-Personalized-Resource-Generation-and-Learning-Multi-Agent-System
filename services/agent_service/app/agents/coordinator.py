@@ -316,7 +316,21 @@ class CoordinatorWorkflow:
         if not selected:
             return result
         knowledge_point = self._resolve_knowledge_point(payload)
-        knowledge_required_agents = selected - {"qa_agent", "evaluation_feedback_agent", "knowledge_base_agent"}
+        # Only agents that genuinely need a resolved knowledge point may block
+        # synchronous execution. The QA agent performs its own retrieval, and
+        # learner_profiling_agent builds a snapshot from the user id alone
+        # (build_snapshot accepts an empty knowledge point). Counting the
+        # profiling agent here made learning-mode QA (which forces
+        # [learner_profiling_agent, qa_agent]) abort before the QA agent ever
+        # ran whenever the question had no resolvable point, which surfaced to
+        # students as "QA agent did not return an answer" (503).
+        knowledge_independent_agents = {
+            "qa_agent",
+            "learner_profiling_agent",
+            "evaluation_feedback_agent",
+            "knowledge_base_agent",
+        }
+        knowledge_required_agents = selected - knowledge_independent_agents
         if knowledge_required_agents and not knowledge_point:
             return {
                 **result,

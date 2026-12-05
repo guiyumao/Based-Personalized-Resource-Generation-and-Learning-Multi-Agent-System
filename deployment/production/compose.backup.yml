@@ -1,0 +1,25 @@
+# Use with compose.yml. This helper targets the base manifest's storage volumes.
+services:
+  snapshot:
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE to an approved pinned image}
+    profiles: ["operations"]
+    user: "0:0"
+    entrypoint: ["bash", "/operator/snapshot.sh"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:?Set POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - ./snapshot.sh:/operator/snapshot.sh:ro
+      - ${BACKUP_DIRECTORY:?Set BACKUP_DIRECTORY to the snapshot directory}:/backup
+      - homework_data:/volumes/homework
+      - knowledge_data:/volumes/knowledge
+      - resource_data:/volumes/resources
+      - storage_data:/volumes/storage
+      - chroma_data:/volumes/chroma
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy

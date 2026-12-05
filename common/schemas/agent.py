@@ -393,6 +393,10 @@ class QARequest(BaseModel):
     retrieval_context: dict[str, Any] = Field(default_factory=dict, exclude=True)
     use_knowledge_base: bool = False
     allow_web_knowledge: bool = True
+    analysis_depth: Literal["standard", "deep"] = Field(
+        default="standard",
+        description="Deep mode asks for step-by-step analysis with examples and caveats.",
+    )
 
 
 class MistakeBookUpdate(BaseModel):

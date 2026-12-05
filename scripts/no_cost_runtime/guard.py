@@ -184,3 +184,68 @@ def install() -> None:
 
     httpx.Client.send = checked_send
     httpx.AsyncClient.send = checked_async_send
+
+    _install_offline_embedding()
+
+
+def _install_offline_embedding() -> None:
+    """Swap the network-backed ONNX embedding for a deterministic offline one.
+
+    Production ``rag.py`` pins ``ONNXMiniLM_L6_V2`` for the thin HTTP Chroma
+    client. That class downloads an ONNX model on first use, which the no-cost
+    guard blocks, so knowledge end-to-end tests cannot index or retrieve. Chroma
+    is imported lazily, so use a meta-path finder that patches the module right
+    after it is loaded. This touches test infrastructure only: production
+    source and the operator's uncommitted ``rag.py`` change stay untouched.
+    """
+    import importlib.abc
+    import sys
+
+    class _OfflineEmbeddingFinder(importlib.abc.MetaPathFinder):
+        _TARGET = "chromadb.utils.embedding_functions"
+
+        def find_spec(self, fullname, path=None, target=None):
+            if fullname != self._TARGET:
+                return None
+            # Defer to the normal finders, then wrap the loader's exec_module
+            # so the substitution happens after the real module is populated.
+            for finder in list(sys.meta_path):
+                if finder is self:
+                    continue
+                find_spec = getattr(finder, "find_spec", None)
+                if not find_spec:
+                    continue
+                spec = find_spec(fullname, path, target)
+                if spec is None or spec.loader is None:
+                    continue
+                original_exec = spec.loader.exec_module
+
+                def exec_module(module, _exec=original_exec):
+                    _exec(module)
+                    self._patch(module)
+
+                spec.loader.exec_module = exec_module
+                return spec
+            return None
+
+        @staticmethod
+        def _patch(module) -> None:
+            try:
+                from deterministic_embedding import DeterministicEmbedding
+            except ImportError:
+                return
+            setattr(module, "ONNXMiniLM_L6_V2", DeterministicEmbedding)
+
+    # Only install once even if install() is called again in a child process.
+    # Compare by class name: each call redefines the local class, so isinstance
+    # against the fresh class would not recognize an already-installed finder.
+    if not any(
+        type(finder).__name__ == "_OfflineEmbeddingFinder" for finder in sys.meta_path
+    ):
+        sys.meta_path.insert(0, _OfflineEmbeddingFinder())
+
+    # If Chroma was imported before the guard was installed, the finder will
+    # never fire for this module; patch the already-loaded module directly.
+    loaded = sys.modules.get("chromadb.utils.embedding_functions")
+    if loaded is not None:
+        _OfflineEmbeddingFinder._patch(loaded)

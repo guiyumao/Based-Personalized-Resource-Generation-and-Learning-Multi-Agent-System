@@ -30,7 +30,44 @@
 
 4. 浏览器打开 `http://127.0.0.1/`。`build.ps1` 执行 TypeScript/Vite 构建、复制静态文件并运行 `nginx.exe -t`。`start.ps1` 复用已经健康的 8001–8006 服务，只启动缺失服务和本部署 Nginx；`stop.ps1` 只停止它记录且核对过的进程。更新配置可再次运行 `start.ps1` 触发 `nginx.exe -s reload`。故障用 `diagnose.ps1`，重启用 `restart.ps1`。
 
+启动和守护进程需要显式数据库配置。在 `config.ps1` 设置 `$DeploymentDatabasePath` 为经过核对的现有 SQLite 数据库绝对路径，或提供 `DATABASE_URL`。配置了 SQLite 路径时以该路径为准。首次启动和守护拉起的服务、启动脚本新建的 Worker 会继承该设置。重启脚本会在停止服务前检查数据库配置。已运行的服务不会因修改文件自动切库。 守护重启只会终止启动记录中 PID、启动时间和应用命令均匹配的进程。旧记录和占用端口但无法确认归属的进程需要先人工核对。
+
 Nginx/Windows 无法可靠读取此项目的中文路径，所以脚本把生成的站点、配置和日志放到 `%LOCALAPPDATA%\learning-sakurafrp\<项目路径哈希>\`，源码仍在原目录。若 Windows 用户目录也含非 ASCII 字符，在 `config.ps1` 设置 ASCII 路径的 `$RuntimeRoot`。不要把 `config.ps1`、访问密钥或证书私钥提交 Git。
+
+## 登录后自动启动
+
+现有 Windows 计划任务使用登录触发器。其启动入口为 `supervise.ps1 -Watch -StartWorkers`，会使用已部署的前端与 Nginx 配置，预检数据库，先拉起后端再建立网关，并在首轮启动 Worker。可以用 `supervise.ps1 -ValidateConfiguration` 仅检查数据库路径和已部署配置。整机重启后，需要登录触发该任务，再核验本地端口、Worker 与公网 HTTPS。
+
+Worker 现已纳入常驻巡检：守护每轮检查 `path_worker` 与 `knowledge_worker`（worker 模式下为 `assistant_worker`）是否在运行，进程消失即按原模块拉起，并在 `logs/supervisor.log` 记录「Worker 未运行…执行拉起」。同一模块 10 分钟内拉起 5 次仍不在运行则暂停自动重启并告警，避免崩溃循环刷屏。需要只守护 HTTP 服务时用 `supervise.ps1 -SkipWorkers`。`-StartWorkers` 为旧参数，保留兼容。
+
+Worker 没有 HTTP 端口，`health-check.ps1` 的六个探针不覆盖它们；排查队列不消费时先看 `logs/*.stderr.log` 与 `processes.json` 的 `workers` 记录。
+
+当前 Redis、RabbitMQ、Neo4j 和 Chroma 由 Docker Desktop 提供。容器的 `unless-stopped` 策略在 Docker 引擎启动后生效。维护窗口前需确认 Docker Desktop 的登录启动安排，重启演练时检查依赖是否及时就绪，以及 Worker 是否实际恢复处理任务。`health-check.ps1` 的六个 API 探针只检查接口可达，需分别核验 Redis `PING`、RabbitMQ 的 AMQP 连接、Neo4j 查询和 Chroma 集合读取。
+
+本机的 `LearningSystem-DockerDependencies` 计划任务在同一 Windows 用户登录时以及此后每 2 分钟执行 `ensure-dependencies.ps1`。它检查 Docker Desktop Linux 引擎，并按名称恢复现有的 SakuraFrp Chroma、Redis、RabbitMQ 和 Neo4j 容器。脚本复用已有数据卷。维护时先停用此计划任务再关闭 Docker Desktop，维护结束后重新启用并运行任务。
+
+## 教务系统（正方）同步配置
+
+学生端「课表导入 → 从教务系统同步」支持两类提供者：`demo`（内置演示数据，用于培训与自测）与 `zhengfang`（真实院校门户，默认关闭）。
+
+启用前在 `config.ps1` 或进程环境里配置，然后重启教师服务：
+
+```powershell
+$env:JW_ZHENGFANG_BASE_URL = 'https://jwxt.example.edu.cn'
+$env:JW_ZHENGFANG_FLAVOR = 'xtgl'      # auto | legacy | xtgl
+$env:JW_ZHENGFANG_CAPTCHA = 'auto'     # auto | true | false
+```
+
+- `xtgl` 是新版门户（`/xtgl/login_slogin.html`）：登录需要回放 `csrftoken` 与表单隐藏字段，密码按门户 RSA 公钥加密后提交。适配器在登录时现场调用 `/xtgl/login_getPublicKey.html` 取钥，不落盘保存。
+- `legacy` 是旧版 ASP.NET 门户（`/login.aspx` + `txtUserName`/`txtPassword`）。
+- 不设置 `JW_ZHENGFANG_FLAVOR` 时先按登录页自动判断，判断不出再回落到旧版流程。
+- 验证码：`auto` 在旧版门户默认要求、在新版 xtgl 门户默认不要求，也可显式覆盖。门户若在登录页把 `dlsfbxyzm` 置 1，适配器会明确要求先刷新验证码，而不是盲提交。
+- 课表抓取默认请求 `/xskbcx.aspx`；有的门户必须带菜单号，用 `JW_ZHENGFANG_TIMETABLE_GNMKDM` 补上。登录后若课表请求被重定向回登录页，接口会返回「登录后课表页被重定向回登录页」，而不是笼统的解析失败。
+- 学生教务口令在平台侧加密保存，接口只回显末四位，解绑即删除。真实账号联调前，建议先用该院校管理员自己的账号验证一轮，再开放给学生。
+
+## SQLite 与作业附件备份
+
+从项目根目录使用 `backup_sqlite.py backup`，通过 `--database`、`--homework-root` 和 `--backup-root` 传入核对过的 SQLite 文件、附件目录和已创建的私有备份目录。输出路径中包含 SQLite 一致性副本、该副本引用的作业原件及 SHA-256 清单。缺少原件或文件校验不一致时，脚本不会发布备份。复制快照到恢复环境后，用 `python deployment/sakurafrp/backup_sqlite.py verify $Snapshot` 核对，再按恢复环境配置启动服务。备份含用户数据，附件和备份目录均应限制访问。其他生成资源和运维配置需按部署实际位置单独备份。
 
 ## SakuraFrp 面板与客户端
 

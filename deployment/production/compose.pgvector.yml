@@ -1,0 +1,72 @@
+# Default release overlay. POSTGRES_IMAGE must include the pgvector extension.
+x-pgvector-app: &pgvector-app
+  env_file: !override
+    - path: ${PRODUCTION_APP_ENV_FILE:-../../.env.runtime}
+      required: false
+  environment:
+    CHROMA_MODE: postgres
+    REDIS_URL: ""
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_APP_USER:?Set POSTGRES_APP_USER}:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+    JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+    JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+    JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-120}
+    PASSWORD_SALT: ${PASSWORD_SALT:?Set PASSWORD_SALT}
+    NEO4J_USERNAME: ${NEO4J_USERNAME:?Set NEO4J_USERNAME}
+    NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+    DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com/v1}
+    DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+    LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-45}
+  depends_on: !override
+    postgres:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+    postgres-vector-init:
+      condition: service_completed_successfully
+
+services:
+  redis:
+    profiles: ["legacy-redis"]
+  chroma:
+    profiles: ["legacy-chroma"]
+  chroma-bootstrap:
+    profiles: ["legacy-chroma"]
+  chroma-gateway:
+    profiles: ["legacy-chroma"]
+
+  postgres-vector-init:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+    restart: "no"
+    command: ["python", "-m", "scripts.bootstrap_pgvector"]
+    env_file:
+      - ${PRODUCTION_ENV_FILE:-../../.env.production}
+    environment:
+      APP_LOAD_DOTENV: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:?Set POSTGRES_APP_USER}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD}
+    volumes:
+      - ../../scripts/bootstrap_pgvector.py:/app/scripts/bootstrap_pgvector.py:ro
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  user-service:
+    <<: *pgvector-app
+  agent-service:
+    <<: *pgvector-app
+  resource-service:
+    <<: *pgvector-app
+  evaluation-service:
+    <<: *pgvector-app
+  teacher-service:
+    <<: *pgvector-app
+  system-service:
+    <<: *pgvector-app
+  assistant-worker:
+    <<: *pgvector-app
+  path-worker:
+    <<: *pgvector-app

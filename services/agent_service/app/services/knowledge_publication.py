@@ -28,16 +28,19 @@ def verifying(source: str):
 
 
 def visible_chunks(rows: list[dict]) -> list[dict]:
+    from common.knowledge_paths import is_excluded_corpus_source
+
+    def source(row):
+        return str((row.get("metadata") or {}).get("source") or "")
+
     # Personal AI-draft chunks (P0-4) are only readable through the owner-scoped
     # ``ChromaRetriever.retrieve_personal`` path. The public gate fail-closes them
     # so a learner's private draft can never leak into public retrieval.
     rows = [
         row for row in rows
         if str((row.get("metadata") or {}).get("scope") or "") != "personal_draft"
+        and not is_excluded_corpus_source(source(row))
     ]
-
-    def source(row):
-        return str((row.get("metadata") or {}).get("source") or "")
 
     def managed(row):
         return Path(source(row)).name.startswith("candidate_")

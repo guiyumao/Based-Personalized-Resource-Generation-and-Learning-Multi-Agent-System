@@ -311,7 +311,7 @@ class TranscriptAnalysisOrchestrator:
                 "excellent_rate": round(sum(value >= 85 for value in percentages) / len(percentages) * 100, 1),
                 "score_bands": {
                     "0-59": sum(value < 60 for value in percentages),
-                    "60-72": sum(60 <= value <= 72 for value in percentages),
+                    "60-72": sum(60 <= value < 73 for value in percentages),
                     "73-85": sum(73 <= value <= 85 for value in percentages),
                     "86-100": sum(value > 85 for value in percentages),
                 },

@@ -1,5 +1,7 @@
 """ORM model exports."""
 
+from common.models.jw_account import JwAccount
+from common.models.student_academic import StudentAcademicProfile
 from common.models.checkin import (
     AttendanceRecord,
     AttendanceSession,
@@ -57,6 +59,8 @@ __all__ = [
     "CourseResourceDelivery",
     "ReinforcementDraft",
     "PersonalSchedule",
+    "JwAccount",
+    "StudentAcademicProfile",
     "AttendanceRecord",
     "AttendanceSession",
     "CardKnowledgeBinding",

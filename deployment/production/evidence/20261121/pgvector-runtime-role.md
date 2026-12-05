@@ -1,0 +1,11 @@
+# PostgreSQL runtime role and recovery rehearsal
+
+On 2026-11-21 two disposable local Compose projects used PostgreSQL 16.16 with pgvector 0.8.7, the corpus backend image `81042d3edd70414952c75c49c09405f4b281c6f3c0d26b0637486c49f03e5393` and the release-candidate frontend `b23c733cf8b6136265fd3b462d0ff97ddc236c003a9c74ffc30dd863e868e06f`. The vector initializer used the read-only script mount defined in the production overlay. Caddy accepted rehearsal traffic on the loopback interface.
+
+- Alembic and first administrator bootstrap succeeded under the database operator account. The six APIs and both workers each opened a real connection as `learning_runtime`. All eight container environments lacked the administrator and PostgreSQL operator passwords.
+- PostgreSQL denied the runtime role creation of a role and a persistent table, deletion of the vector table, and reading the Alembic version table. The role could write to a newly migrated table and use its sequence. Re-running initialization succeeded.
+- Via Caddy, the SPA, six API health routes, Agent JWT, teacher class and homework workflow, student file upload, review and access restrictions passed. The knowledge Worker published indexed content, returned the prior task for a repeated request, and processed withdrawal.
+- The snapshot restored into a separate, empty PostgreSQL cluster where the runtime role did not exist. After restoration the vector initializer provisioned the role. The Alembic revision `20261022_0042`, four accounts, and 189 vector records matched the source. Teacher and student logins could download the original file with the source SHA-256. An unrelated account received 403 and an anonymous request received 401. A filtered MiniLM query returned the same stored probe after recovery.
+- The release guard rejected a shared operator/runtime role, reuse of the operator password, and a runtime setting containing the operator password. The diagnostics omitted credential values.
+
+The [local rehearsal script](pgvector-role-smoke.py) uses disposable data and local image tags. The deployment overlay shares a single runtime role across the eight application processes. Public ingress and a second physical recovery host still require verification.

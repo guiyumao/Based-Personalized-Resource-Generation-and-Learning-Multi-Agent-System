@@ -7,7 +7,11 @@ Restore the backup only with all writers stopped, retaining the repaired file.
 import argparse
 import json
 import sqlite3
+import sys
 from pathlib import Path
+
+# 允许从任意 cwd 以 `python scripts/repair_learning_evidence.py` 直接运行。
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session

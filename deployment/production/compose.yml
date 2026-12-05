@@ -1,0 +1,327 @@
+# Use release.py for the default PostgreSQL/pgvector topology.
+name: personalized-learning
+
+x-backend: &backend
+  image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+  restart: unless-stopped
+  env_file:
+    - ${PRODUCTION_ENV_FILE:-../../.env.production}
+  environment: &backend-environment
+    APP_LOAD_DOTENV: "false"
+    AUTO_CREATE_SCHEMA: "false"
+    AUTO_CREATE_ADMIN: "false"
+    ENVIRONMENT: production
+    DEBUG: "false"
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/0
+    RABBITMQ_URL: amqp://${RABBITMQ_USER:?Set RABBITMQ_USER}:${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}@rabbitmq:5672/
+    CHROMA_MODE: http
+    CHROMA_HOST: chroma-gateway
+    CHROMA_PORT: "8000"
+    CHROMA_CREATE_COLLECTION: "false"
+    CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-education_resources}
+    CHROMA_COLLECTION_VERSION: ${CHROMA_COLLECTION_VERSION:-v1}
+    NEO4J_URI: bolt://neo4j:7687
+    NEO4J_ENABLED: "true"
+    KNOWLEDGE_RUNTIME_ROOT: /app
+    HOMEWORK_UPLOAD_ROOT: /data/homework-files
+    CORS_ALLOW_ORIGINS: https://${DOMAIN:?Set DOMAIN}
+    LLM_PREWARM_ENABLED: "false"
+  networks:
+    - backend
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+    chroma-gateway:
+      condition: service_started
+  expose:
+    - "8000"
+  volumes:
+    - knowledge_data:/app/knowledge_base
+    - resource_data:/app/resource_artifacts
+    - storage_data:/app/storage
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE to an approved pinned image}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: ${REDIS_IMAGE:-}
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: ${RABBITMQ_IMAGE:?Set RABBITMQ_IMAGE to an approved pinned image}
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Set RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  chroma:
+    image: ${CHROMA_IMAGE:-}
+    restart: unless-stopped
+    environment:
+      ANONYMIZED_TELEMETRY: "False"
+      CHROMA_SERVER_NOFILE: "65536"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - vector
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/heartbeat', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  chroma-bootstrap:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+    restart: "no"
+    environment:
+      CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-education_resources}
+      CHROMA_COLLECTION_VERSION: ${CHROMA_COLLECTION_VERSION:-v1}
+      ANONYMIZED_TELEMETRY: "False"
+    command:
+      - python
+      - -c
+      - |
+        import os
+        import chromadb
+        client = chromadb.HttpClient(host="chroma", port=8000)
+        client.get_or_create_collection(
+            name=os.environ["CHROMA_COLLECTION_NAME"],
+            metadata={"collection_version": os.environ["CHROMA_COLLECTION_VERSION"]},
+            embedding_function=None,
+        )
+    networks:
+      - vector
+    depends_on:
+      chroma:
+        condition: service_healthy
+
+  chroma-gateway:
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to the immutable frontend release image}
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.chroma", "--adapter", "caddyfile"]
+    volumes:
+      - ./Caddyfile.chroma:/etc/caddy/Caddyfile.chroma:ro
+    networks:
+      - backend
+      - vector
+    depends_on:
+      chroma:
+        condition: service_healthy
+      chroma-bootstrap:
+        condition: service_completed_successfully
+
+  neo4j:
+    image: ${NEO4J_IMAGE:?Set NEO4J_IMAGE to an approved pinned image}
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_USERNAME:?Set NEO4J_USERNAME}/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "bash", "-ec", ":</dev/tcp/127.0.0.1/7687"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+
+  migrate:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+    profiles: ["operations"]
+    env_file:
+      - ${PRODUCTION_ENV_FILE:-../../.env.production}
+    environment:
+      APP_LOAD_DOTENV: "false"
+      AUTO_CREATE_SCHEMA: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin-bootstrap:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+    profiles: ["operations"]
+    env_file:
+      - ${PRODUCTION_ENV_FILE:-../../.env.production}
+    environment:
+      APP_LOAD_DOTENV: "false"
+      AUTO_CREATE_SCHEMA: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB}
+    command: ["python", "-m", "scripts.bootstrap_admin"]
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend-image:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the immutable backend release image}
+    build:
+      context: ../..
+      dockerfile: Dockerfile.backend
+    profiles: ["build"]
+    command: ["python", "-c", "pass"]
+
+  user-service:
+    <<: *backend
+    command: ["uvicorn", "services.user_service.app.main:app", "--host", "0.0.0.0", "--port", "8001", "--proxy-headers"]
+    expose: ["8001"]
+    healthcheck: &api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  agent-service:
+    <<: *backend
+    command: ["uvicorn", "services.agent_service.app.main:app", "--host", "0.0.0.0", "--port", "8002", "--proxy-headers"]
+    environment:
+      <<: *backend-environment
+      ASSISTANT_TASK_EXECUTION_MODE: worker
+    expose: ["8002"]
+    healthcheck:
+      <<: *api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+
+  resource-service:
+    <<: *backend
+    command: ["uvicorn", "services.resource_service.app.main:app", "--host", "0.0.0.0", "--port", "8003", "--proxy-headers"]
+    expose: ["8003"]
+    healthcheck:
+      <<: *api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3)"]
+
+  evaluation-service:
+    <<: *backend
+    command: ["uvicorn", "services.evaluation_service.app.main:app", "--host", "0.0.0.0", "--port", "8004", "--proxy-headers"]
+    expose: ["8004"]
+    healthcheck:
+      <<: *api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=3)"]
+
+  teacher-service:
+    <<: *backend
+    command: ["uvicorn", "services.teacher_service.app.main:app", "--host", "0.0.0.0", "--port", "8005", "--proxy-headers"]
+    expose: ["8005"]
+    volumes:
+      - knowledge_data:/app/knowledge_base
+      - resource_data:/app/resource_artifacts
+      - storage_data:/app/storage
+      - homework_data:/data/homework-files
+    healthcheck:
+      <<: *api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8005/health', timeout=3)"]
+
+  system-service:
+    <<: *backend
+    command: ["uvicorn", "services.system_service.app.main:app", "--host", "0.0.0.0", "--port", "8006", "--proxy-headers"]
+    expose: ["8006"]
+    healthcheck:
+      <<: *api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8006/health', timeout=3)"]
+
+  assistant-worker:
+    <<: *backend
+    command: ["python", "-m", "services.agent_service.app.services.assistant_worker", "--skip-schema-bootstrap"]
+    environment:
+      <<: *backend-environment
+      ASSISTANT_TASK_EXECUTION_MODE: worker
+
+  path-worker:
+    <<: *backend
+    command: ["python", "-m", "services.agent_service.app.services.path_worker"]
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to the immutable frontend release image}
+    build:
+      context: ../..
+      dockerfile: deployment/production/Dockerfile.frontend
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - backend
+    depends_on:
+      user-service:
+        condition: service_healthy
+      agent-service:
+        condition: service_healthy
+      resource-service:
+        condition: service_healthy
+      evaluation-service:
+        condition: service_healthy
+      teacher-service:
+        condition: service_healthy
+      system-service:
+        condition: service_healthy
+
+networks:
+  backend: {}
+  vector:
+    internal: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  chroma_data:
+  neo4j_data:
+  knowledge_data:
+  resource_data:
+  storage_data:
+  homework_data:
+  caddy_data:
+  caddy_config:

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import NotificationCard from './notifications/NotificationCard.vue'
-import { ArrowDown, Brush, House, MagicStick, Menu, Search, SwitchButton } from '@element-plus/icons-vue'
+import { ArrowDown, Avatar, Brush, House, MagicStick, Menu, Search, SwitchButton } from '@element-plus/icons-vue'
 import { useRoute, useRouter } from 'vue-router'
 import { navigationForRole, navigationItemForRoute } from '../config/navigation'
 import { useAuthStore } from '../stores/auth'
@@ -110,6 +110,9 @@ async function handleLogout() {
           <el-icon class="user-arrow"><ArrowDown /></el-icon>
         </button>
         <div v-if="showUserMenu" class="user-popover" @mouseleave="showUserMenu = false">
+          <button v-if="authStore.user?.role === 'student'" type="button" @click="router.push('/student/profile/basic'); showUserMenu = false">
+            <el-icon><Avatar /></el-icon><span>基础信息</span>
+          </button>
           <button v-if="authStore.user?.role === 'student'" type="button" @click="router.push('/student/profile'); showUserMenu = false">
             <el-icon><MagicStick /></el-icon><span>学习画像</span>
           </button>

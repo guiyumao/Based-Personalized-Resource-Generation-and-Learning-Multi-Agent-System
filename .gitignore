@@ -80,6 +80,17 @@ web-app/coverage
 # Frontend build-verify artifacts and local preview outputs
 /web-app/dist-verify/
 /web-app/output/
+/web-app/.env.android
 
 # Local QA evidence may contain isolated test identities
 /playwright-report/
+/.playwright-mcp/
+/.codex-attachments/
+/.idea/
+/.slidep/
+/.workbuddy/artifacts/
+/.workbuddy/deploy/
+/homework-files/
+/srqre_work/
+/invalid test artifact
+/web-app/dist-sakura-*/

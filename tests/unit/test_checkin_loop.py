@@ -94,7 +94,14 @@ def _make_class(teacher_req, student_req, ids, name="打卡验收班"):
 def test_task_publish_submit_review_and_isolation(checkin):
     req, teacher_req, ids = checkin
     room = _make_class(teacher_req, req, ids)
-    now = datetime.now(UTC)
+    # Build the schedule in the school timezone. The service derives the
+    # one-off period key from the Asia/Shanghai date of start_at and compares
+    # it to local_today(); using a UTC "now" here used to flip start_at to the
+    # previous local date during the UTC-afternoon window (00:00-08:00 CST),
+    # leaving my_state=None and failing this test intermittently.
+    today = datetime.now(TZ).date()
+    start_local = datetime.combine(today, datetime.min.time(), tzinfo=TZ)
+    end_local = datetime.combine(today, datetime.max.time().replace(microsecond=0), tzinfo=TZ)
     task = teacher_req(
         "teacher",
         "POST",
@@ -105,8 +112,8 @@ def test_task_publish_submit_review_and_isolation(checkin):
             "goal": "掌握前中后序遍历",
             "description": "完成三道遍历题并写总结",
             "frequency": "once",
-            "start_at": _iso(now - timedelta(hours=1)),
-            "end_at": _iso(now + timedelta(days=1)),
+            "start_at": _iso(start_local),
+            "end_at": _iso(end_local),
             "review_mode": "manual",
         },
     )

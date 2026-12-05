@@ -1,11 +1,14 @@
-"""Administrator resource editing routes (P1-07): rewrite and image composition."""
+"""Resource editing and authenticated illustration delivery."""
+
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from common.db.session import get_db
-from common.dependencies import require_role
+from common.dependencies import get_current_user, require_role
 from common.models.learning import User
 from services.agent_service.app.services.resource_editor import (
     REWRITE_STYLES,
@@ -13,6 +16,7 @@ from services.agent_service.app.services.resource_editor import (
     illustrate_resource,
     image_provider_status,
     insert_illustration,
+    illustration_file,
     list_illustrations,
     resource_sections,
     review_illustration,
@@ -21,6 +25,23 @@ from services.agent_service.app.services.resource_editor import (
 )
 
 router = APIRouter(prefix="/admin", tags=["resource-editor"], dependencies=[Depends(require_role("admin"))])
+illustration_router = APIRouter(tags=["resource-editor"])
+
+
+@illustration_router.get("/illustrations/{illustration_id}")
+def read_illustration(
+    illustration_id: UUID,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> FileResponse:
+    path = illustration_file(db, str(illustration_id), user)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Illustration not found")
+    return FileResponse(
+        path,
+        media_type="image/png",
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 class RewriteRequest(BaseModel):

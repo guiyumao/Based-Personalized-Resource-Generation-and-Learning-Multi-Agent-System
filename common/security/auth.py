@@ -67,12 +67,8 @@ def resolve_jwt_algorithm(configured: str | None) -> str:
 JWT_ALGORITHM: str = resolve_jwt_algorithm(settings.jwt_algorithm)
 
 
-try:  # python-jose is the declared dependency; the local verifier is a fallback.
-    from jose import JWTError
-except ImportError:  # pragma: no cover - depends on the installed environment
-
-    class JWTError(Exception):  # type: ignore[no-redef]
-        """Stand-in used when python-jose is unavailable."""
+class JWTError(Exception):
+    """Compatibility name for token verification failures."""
 
 
 def hash_password(password: str) -> str:
@@ -105,28 +101,23 @@ def create_access_token(subject: str) -> str:
 
     expire = datetime.now(UTC) + timedelta(minutes=settings.jwt_expire_minutes)
     payload = {"sub": subject, "exp": expire}
-    try:
-        from jose import jwt
-
-        return jwt.encode(payload, settings.jwt_secret_key, algorithm=JWT_ALGORITHM)
-    except ImportError:
-        header = {"alg": JWT_ALGORITHM, "typ": "JWT"}
-        normalized_payload = {
-            "sub": subject,
-            "exp": int(expire.timestamp()),
-        }
-        header_b64 = base64.urlsafe_b64encode(json.dumps(header).encode("utf-8")).rstrip(b"=")
-        payload_b64 = base64.urlsafe_b64encode(
-            json.dumps(normalized_payload).encode("utf-8")
-        ).rstrip(b"=")
-        signing_input = header_b64 + b"." + payload_b64
-        signature = hmac.new(
-            settings.jwt_secret_key.encode("utf-8"),
-            signing_input,
-            _hmac_digest(JWT_ALGORITHM),
-        ).digest()
-        signature_b64 = base64.urlsafe_b64encode(signature).rstrip(b"=")
-        return b".".join([header_b64, payload_b64, signature_b64]).decode("utf-8")
+    header = {"alg": JWT_ALGORITHM, "typ": "JWT"}
+    normalized_payload = {
+        "sub": subject,
+        "exp": int(expire.timestamp()),
+    }
+    header_b64 = base64.urlsafe_b64encode(json.dumps(header).encode("utf-8")).rstrip(b"=")
+    payload_b64 = base64.urlsafe_b64encode(
+        json.dumps(normalized_payload).encode("utf-8")
+    ).rstrip(b"=")
+    signing_input = header_b64 + b"." + payload_b64
+    signature = hmac.new(
+        settings.jwt_secret_key.encode("utf-8"),
+        signing_input,
+        _hmac_digest(JWT_ALGORITHM),
+    ).digest()
+    signature_b64 = base64.urlsafe_b64encode(signature).rstrip(b"=")
+    return b".".join([header_b64, payload_b64, signature_b64]).decode("utf-8")
 
 
 def _hmac_digest(algorithm: str):
@@ -141,20 +132,10 @@ def decode_access_token(token: str) -> dict[str, Any]:
     Raises ``TokenError`` when the token is malformed, expired, unsigned, or its
     signature does not match ``JWT_SECRET_KEY``.
 
-    Verification is fail-closed: when ``python-jose`` is unavailable the built-in
-    HMAC-SHA256 verifier is used, which still rejects unsigned/``alg=none`` tokens
-    and any token whose signature was produced with a different secret.
+    Verification uses the built-in HMAC implementation, which rejects unsigned
+    tokens, asymmetric/unsupported algorithms, expired tokens, and bad signatures.
     """
-
-    try:
-        from jose import jwt
-    except ImportError:
-        return _decode_with_local_hmac(token)
-
-    try:
-        return jwt.decode(token, settings.jwt_secret_key, algorithms=[JWT_ALGORITHM])
-    except JWTError as exc:  # expired / bad signature / malformed / wrong alg
-        raise TokenError(str(exc)) from exc
+    return _decode_with_local_hmac(token)
 
 
 def _b64url_decode(value: str) -> bytes:
@@ -168,7 +149,7 @@ def _b64url_decode(value: str) -> bytes:
 
 
 def _decode_with_local_hmac(token: str) -> dict[str, Any]:
-    """Fail-closed verifier used only when ``python-jose`` is not installed."""
+    """Fail-closed verifier for the supported symmetric JWT algorithms."""
 
     parts = token.split(".")
     if len(parts) != 3:

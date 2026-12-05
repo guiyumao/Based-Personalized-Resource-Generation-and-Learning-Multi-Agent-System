@@ -2,19 +2,27 @@
 
 from __future__ import annotations
 
+import os
+
 from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from common.config import get_settings
 from common.db.base import Base
 from common.db.session import engine
-from common.models import checkin, learning  # noqa: F401
+from common.models import checkin, jw_account, jw_school, learning, student_academic  # noqa: F401
 from common.models.learning import User, UserProfile
 from common.security.auth import hash_password, verify_password
 
 
 def ensure_database_schema() -> None:
-    """Create all database tables when running local services directly."""
+    """Bootstrap local schemas unless deployment migrations own the schema."""
+
+    bootstrap_setting = os.getenv("AUTO_CREATE_SCHEMA", "true").strip().lower()
+    if bootstrap_setting in {"0", "false", "no", "off"}:
+        return
+    if bootstrap_setting not in {"1", "true", "yes", "on"}:
+        raise RuntimeError("AUTO_CREATE_SCHEMA must be a boolean value")
 
     Base.metadata.create_all(bind=engine)
     _ensure_legacy_columns()
@@ -145,6 +153,11 @@ def _ensure_legacy_columns() -> None:
             statements.append("ALTER TABLE resources ADD COLUMN assistant_operation_key VARCHAR(120)")
         if not has_operation_unique("resources"):
             index_statements.append("CREATE UNIQUE INDEX IF NOT EXISTS uq_resources_assistant_operation_key ON resources (assistant_operation_key)")
+
+    if "jw_accounts" in table_names:
+        jw_columns = {column["name"] for column in inspector.get_columns("jw_accounts")}
+        if "school_code" not in jw_columns:
+            statements.append("ALTER TABLE jw_accounts ADD COLUMN school_code VARCHAR(48) DEFAULT ''")
 
     if "exercises" in table_names:
         exercise_columns = {column["name"] for column in inspector.get_columns("exercises")}

@@ -105,7 +105,13 @@ def bootstrap_pytest() -> None:
 
     run_root = Path(tempfile.mkdtemp(prefix="learning-no-cost-"))
     environment = isolated_environment(run_root)
-    os.environ.clear()
+    # Do NOT os.environ.clear(): on Windows, deleting environment keys corrupts
+    # the process environment block, so every later subprocess.Popen child dies
+    # before running any code (rc=1, empty stdout/stderr). This silently broke
+    # all subprocess-based end-to-end unit tests. Update in place instead: the
+    # isolated environment already overwrites every risky key (API keys to "",
+    # proxies stripped, stub tokens), so inherited leftovers cannot enable paid
+    # traffic.
     os.environ.update(environment)
     sys.path.insert(0, str(GUARD))
     from guard import install

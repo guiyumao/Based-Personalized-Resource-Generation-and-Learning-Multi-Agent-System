@@ -18,7 +18,28 @@ const css = fs.readFileSync(katexCssPath, 'utf8').replace(/url\(([^)]+)\)/g, (_,
 })
 const [sourcePath, output] = process.argv.slice(2)
 const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'))
-const browser = await chromium.launch({ headless: true })
+
+// Launch a browser without assuming Playwright's bundled Chromium is installed.
+// On hosts that only ship system Chrome (common in offline/CI images), the
+// bundled download is absent and `chromium.launch()` fails with
+// "Executable doesn't exist". Prefer the system Chrome channel, then fall back
+// to the bundled build where it is available.
+async function launchBrowser() {
+  const attempts = [
+    { label: 'system Chrome', options: { headless: true, channel: 'chrome', args: ['--no-proxy-server'] } },
+    { label: 'bundled Chromium', options: { headless: true } },
+  ]
+  const failures = []
+  for (const attempt of attempts) {
+    try {
+      return await chromium.launch(attempt.options)
+    } catch (error) {
+      failures.push(`${attempt.label}: ${error.message.split('\n')[0]}`)
+    }
+  }
+  throw new Error(`无法启动浏览器进行课件渲染（${failures.join(' | ')}）`)
+}
+const browser = await launchBrowser()
 try {
   const page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 1 })
   await page.route('**/*', route => route.abort())

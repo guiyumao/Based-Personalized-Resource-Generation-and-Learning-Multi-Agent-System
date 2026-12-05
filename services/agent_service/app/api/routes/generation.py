@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
@@ -65,14 +66,26 @@ def generation_tasks(db: Session = Depends(get_db), user: User = Depends(get_cur
             "current_step": "等待后台执行" if task.status == "QUEUED" else "后台正在规划路径并生成配套资源",
             "created_at": task.created_at.isoformat(), "started_at": task.started_at.isoformat() if task.started_at else None,
             "progress": None, "route": "/student/learning-path"})
+    now = datetime.now(timezone.utc)
     for row in resources:
         if row.id in seen_resources:
             continue
         # A partial resource may survive a failed/interrupted task. Do not claim
         # that an unowned partial is still executing or invent remaining time.
+        # A stale partial (older than 24h with no live task) cannot still be
+        # running; label it as interrupted so users stop waiting on it.
         saved = _json(row.structured_json)
         chapters = saved.get("chapters") or []
+        created = row.created_at
+        age_hours = None
+        if created is not None:
+            created_utc = created if created.tzinfo else created.replace(tzinfo=timezone.utc)
+            age_hours = (now - created_utc).total_seconds() / 3600
+        stale = age_hours is not None and age_hours > 24
+        step = (f"已保存 {len(chapters)} 章，生成任务已中断，可查看已保存内容或重新生成"
+                if stale else f"已保存 {len(chapters)} 章，后台执行状态待确认")
         items.append({"key": f"resource:{row.id}", "id": row.id, "source": "resource", "label": "课件", "topic": row.title,
-            "status": "UNKNOWN", "current_step": f"已保存 {len(chapters)} 章，后台执行状态待确认",
-            "created_at": row.created_at.isoformat(), "progress": None, "resource_id": row.id, "route": "/student/resources"})
+            "status": "UNKNOWN", "current_step": step,
+            "created_at": row.created_at.isoformat() if created is not None else None,
+            "progress": None, "resource_id": row.id, "route": "/student/resources"})
     return {"items": items, "active_count": sum(item["status"] in ACTIVE for item in items)}

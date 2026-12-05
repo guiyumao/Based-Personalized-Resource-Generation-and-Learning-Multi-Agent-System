@@ -31,6 +31,49 @@ def test_resource_center_mindmap_edit_has_no_plan_requirement_and_checks_owner(m
     assert client.get('/learning/resources/1/resource-history').status_code == 404
 
 
+def test_mindmap_edit_keeps_node_details_and_rebuilds_connections(media):
+    client, factory, _ = media
+    with factory() as db:
+        resource = db.get(Resource, 1)
+        resource.structured_json = json.dumps({"structured": {
+            "knowledge_point": "TCP",
+            "nodes": [
+                {"id": "root", "label": "TCP", "parent_id": None},
+                {"id": "child", "label": "重传", "parent_id": "root", "detail": "超时后重传"},
+                {"id": "removed", "label": "旧节点", "parent_id": "root"},
+            ],
+            "edges": [
+                {"source": "root", "target": "child", "label": "机制"},
+                {"source": "root", "target": "removed", "label": "旧连线"},
+            ],
+            "mermaid_source": "mindmap\n  旧节点",
+        }}, ensure_ascii=False)
+        db.commit()
+        version = resource_version(resource)
+
+    response = client.put("/learning/resources/1/mindmap", json={
+        "expected_resource_version": version,
+        "nodes": [
+            {"id": "root", "label": "TCP", "parent_id": None},
+            {"id": "child", "label": "可靠重传", "parent_id": "root"},
+            {"id": "new", "label": "超时计时器", "parent_id": "child"},
+        ],
+    })
+    assert response.status_code == 200
+    with factory() as db:
+        resource = db.get(Resource, 1)
+        updated = json.loads(resource.structured_json)["structured"]
+        assert updated["nodes"][1]["detail"] == "超时后重传"
+        assert updated["nodes"][2]["level"] == 2
+        assert updated["edges"] == [
+            {"source": "root", "target": "child", "label": "机制"},
+            {"source": "child", "target": "new", "label": ""},
+        ]
+        assert updated["mermaid_source"] == ""
+        assert "**可靠重传**：超时后重传" in resource.content
+        assert "旧节点" not in resource.content
+
+
 def test_resource_video_works_without_learning_plan_and_is_version_scoped(media, monkeypatch):
     from common.db import session
     client, factory, _ = media

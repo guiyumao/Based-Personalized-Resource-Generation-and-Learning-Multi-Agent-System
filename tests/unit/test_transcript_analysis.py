@@ -45,6 +45,18 @@ def test_orchestrator_returns_serial_and_parallel_agent_contract() -> None:
     assert result["exercise_recommendations"]["distribution"]["foundation"] == 0.6
 
 
+def test_class_score_distribution_includes_fractional_scores_between_72_and_73() -> None:
+    rows = [
+        TranscriptRow(student_no=f"S{index}", subject="数学", score=score)
+        for index, score in enumerate((59.5, 60, 72, 72.5, 73, 85, 85.5, 100))
+    ]
+
+    result = TranscriptAnalysisOrchestrator().run(rows, scope="class", quality=1.0, owner_user_id=1)
+    bands = result["score_statistics"]["subject_statistics"]["数学"]["score_bands"]
+
+    assert bands == {"0-59": 1, "60-72": 3, "73-85": 2, "86-100": 2}
+
+
 def test_service_persists_report_and_updates_profile() -> None:
     engine = create_engine("sqlite+pysqlite:///:memory:", connect_args={"check_same_thread": False})
     Base.metadata.create_all(engine)

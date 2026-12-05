@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
 import re
 import threading
@@ -28,8 +29,9 @@ from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import func, update
+from sqlalchemy import String, cast, func, or_, update
 from sqlalchemy.orm import Session
+from sqlalchemy.sql import ColumnElement
 
 from common.config import get_settings
 from common.models.learning import (
@@ -45,6 +47,8 @@ from services.agent_service.app.services.llm_factory import LLMFactory
 from services.user_service.app.services.learning_content_profile import (
     build_learning_content_profile,
 )
+
+logger = logging.getLogger(__name__)
 
 AXES: dict[str, tuple[str, str, str]] = {
     "processing": ("信息加工", "沉思", "活跃"),
@@ -410,6 +414,16 @@ def _call_model(context: str) -> tuple[str, str]:
     return _coerce_text(result.content), str(name)
 
 
+def profile_timestamp_matches(db: Session, expected: datetime) -> ColumnElement[bool]:
+    matches = UserProfile.updated_at == expected
+    if db.get_bind().dialect.name == "sqlite" and expected.microsecond == 0:
+        # SQLite CURRENT_TIMESTAMP omits fractional seconds. SQLAlchemy binds
+        # datetimes with six digits, even when the fraction is zero.
+        seconds = expected.isoformat(sep=" ", timespec="seconds")
+        return or_(matches, cast(UserProfile.updated_at, String) == seconds)
+    return matches
+
+
 def _store(
     db: Session,
     user_id: int,
@@ -435,7 +449,7 @@ def _store(
     expected = profile.updated_at
     result = db.execute(
         update(UserProfile)
-        .where(UserProfile.user_id == user_id, UserProfile.updated_at == expected)
+        .where(UserProfile.user_id == user_id, profile_timestamp_matches(db, expected))
         .values(habits=habits, updated_at=expected)
     )
     if result.rowcount != 1:
@@ -540,16 +554,18 @@ def infer_learning_style(
             "evidence": counts,
         }
     except ValueError as exc:
+        logger.warning("Learning style inference unavailable (%s)", type(exc).__name__)
         return {
             "status": "blocked",
-            "message": f"未配置可用的模型服务：{str(exc)[:120]}",
+            "message": "未配置可用的模型服务，请联系管理员。",
             "evidence": counts,
         }
-    except Exception as exc:  # noqa: BLE001 - surface a bounded reason to the page
+    except Exception as exc:  # noqa: BLE001 - report a safe failure to the learner
         db.rollback()
+        logger.warning("Learning style inference failed (%s)", type(exc).__name__)
         return {
             "status": "failed",
-            "message": f"生成失败：{str(exc)[:120]}",
+            "message": "画像生成失败，请稍后重试。",
             "evidence": counts,
         }
     finally:

@@ -12,7 +12,11 @@ const auth=useAuthStore(), data=ref<Portrait|null>(null), busy=ref(false), savin
 const axes=reactive<Record<string,number|null>>({}), dimensions=reactive<Record<string,string>>({})
 const labels:Record<string,string>={knowledgeBase:'知识基础',cognitiveStyle:'认知风格',errorPreference:'易错偏好',learningSpeed:'学习节奏',interestDirection:'兴趣方向',goalOrientation:'目标导向'}
 const behaviorLabels:Record<string,string>={comprehension:'理解表现',memory:'复习保持',application:'应用表现',imagination:'开放任务表现',attention:'作答过程',knowledge_base:'知识基础',learning_goal:'学习目标'}
-async function load(){ busy.value=true;error.value='';try{data.value=(await userApi.get(`/users/${auth.user!.userId}/learning-portrait`)).data;editing.value=false}catch(e:any){error.value=e?.response?.data?.detail||'画像暂时无法读取，请重试。'}finally{busy.value=false} }
+function portraitError(error: unknown, fallback: string) {
+  const status = (error as { response?: { status?: number } })?.response?.status
+  return status === 409 ? '画像已更新，请刷新后再编辑' : fallback
+}
+async function load(){ busy.value=true;error.value='';try{data.value=(await userApi.get(`/users/${auth.user!.userId}/learning-portrait`)).data;editing.value=false}catch(e:any){error.value=portraitError(e, '画像暂时无法读取，请重试。')}finally{busy.value=false} }
 async function generate(){
   if(!data.value||generating.value)return
   generating.value=true;error.value='';aiMessage.value=''
@@ -22,7 +26,7 @@ async function generate(){
     aiMessage.value=result.message||''
     if(result.status==='completed')ElMessage.success(result.message||'模型已生成学习画像')
     else ElMessage.warning(result.message||'暂时无法生成画像')
-  }catch(e:any){error.value=e?.response?.data?.detail||'生成失败，请稍后重试'}finally{generating.value=false}
+  }catch(e:any){error.value=portraitError(e, '生成失败，请稍后重试')}finally{generating.value=false}
 }
 function edit(){
   if(!data.value)return
@@ -31,7 +35,7 @@ function edit(){
   for(const key of Object.keys(labels))dimensions[key]=data.value.dimensions[key]||''
   editing.value=true
 }
-async function save(){saving.value=true;error.value='';try{data.value=(await userApi.put(`/users/${auth.user!.userId}/learning-portrait`,{expected_updated_at:data.value?.updated_at,axes:{...axes},dimensions:{...dimensions}})).data;editing.value=false;ElMessage.success('学习画像已保存')}catch(e:any){error.value=e?.response?.data?.detail||'保存失败，请重试'}finally{saving.value=false} }
+async function save(){saving.value=true;error.value='';try{data.value=(await userApi.put(`/users/${auth.user!.userId}/learning-portrait`,{expected_updated_at:data.value?.updated_at,axes:{...axes},dimensions:{...dimensions}})).data;editing.value=false;ElMessage.success('学习画像已保存')}catch(e:any){error.value=portraitError(e, '保存失败，请重试')}finally{saving.value=false} }
 const shownAxes=computed(()=>data.value?.axes.map(axis=>({...axis,value:editing.value?axes[axis.key]??null:axis.value}))||[])
 const known=computed(()=>shownAxes.value.filter(axis=>axis.value!==null).length)
 const inferenceEvidence=computed(()=>{

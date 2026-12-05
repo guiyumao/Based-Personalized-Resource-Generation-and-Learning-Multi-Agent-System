@@ -1,8 +1,7 @@
 """Administrator resource editing (P1-07): LLM rewrite, image-provider config and
 an explicit BLOCKED entry for image-text composition.
 
-Everything here is administrator-only at the route layer. The two capabilities are
-kept honest:
+Editing operations require an administrator at the route layer.
 
 - ``rewrite`` calls the configured text model. When no model is configured the
   call returns ``status=blocked`` with a clear reason instead of fabricating a
@@ -28,7 +27,7 @@ from sqlalchemy.orm import Session
 
 from common.ai_errors import AIServiceError
 from common.config import get_settings
-from common.models.learning import AuditLog, Resource, SystemConfig
+from common.models.learning import AuditLog, Resource, SystemConfig, User
 from common.models.media import ResourceIllustration, ResourceRevision
 from common.resource_version import resource_version
 from services.agent_service.app.services.llm_factory import LLMFactory
@@ -37,6 +36,33 @@ LOGGER = logging.getLogger(__name__)
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[4]
 _ILLUSTRATION_DIR = _PROJECT_ROOT / "storage" / "illustrations"
+
+
+def illustration_file(db: Session, illustration_id: str, user: User) -> Path | None:
+    """Find a preview or an inserted image on a resource the user can read."""
+    illustration = db.get(ResourceIllustration, illustration_id)
+    if illustration is None or illustration.status == "rejected":
+        return None
+    filename = f"{illustration.id}.png"
+    if illustration.storage_path != f"illustrations/{filename}":
+        return None
+    resource = db.get(Resource, illustration.resource_id)
+    if resource is None:
+        return None
+    if user.role != "admin":
+        owner = resource.generated_for_user_id
+        shared = owner is None and resource.publish_status == "published" and resource.audit_status == "passed"
+        inserted = f"](/storage/{illustration.storage_path})" in resource.content
+        if (
+            illustration.status != "approved"
+            or not inserted
+            or resource.publish_status == "archived"
+            or not (owner == user.id or shared)
+        ):
+            return None
+    directory = _ILLUSTRATION_DIR.resolve()
+    path = (directory / filename).resolve()
+    return path if path.parent == directory and path.is_file() else None
 
 _IMAGE_PROVIDER_NAME_KEY = "image_provider.name"
 _IMAGE_PROVIDER_MODEL_KEY = "image_provider.model"

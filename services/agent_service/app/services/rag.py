@@ -15,7 +15,6 @@ from copy import deepcopy
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 from common.config import Settings, get_settings
@@ -323,15 +322,15 @@ def _settings_identity(settings: Settings) -> tuple[Any, ...]:
         settings.chroma_ssl,
         settings.chroma_collection_name,
         settings.chroma_collection_version,
+        settings.chroma_create_collection,
     )
 
 
 def _manifest_revision(settings: Settings) -> str:
-    from common.knowledge_paths import KNOWLEDGE_ROOT
-    path = (Path(settings.chroma_persist_directory) / "index_manifest.json" if settings.chroma_mode == "persistent"
-            else KNOWLEDGE_ROOT / ".cache" / f"chroma-index-{settings.chroma_collection_name}.json")
+    from common.knowledge_paths import index_manifest_path
+
     try:
-        stat = path.stat()
+        stat = index_manifest_path(settings).stat()
         return f"{stat.st_mtime_ns}:{stat.st_size}"
     except OSError:
         return ""
@@ -339,7 +338,12 @@ def _manifest_revision(settings: Settings) -> str:
 
 @lru_cache(maxsize=8)
 def _create_collection(identity: tuple[Any, ...]) -> tuple[Any | None, Any | None]:
-    mode, persist_directory, host, port, ssl, collection_name, collection_version = identity
+    mode, persist_directory, host, port, ssl, collection_name, collection_version, create = identity
+    if mode == "postgres":
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+        from services.agent_service.app.services.postgres_vectors import PostgresVectorCollection
+
+        return None, PostgresVectorCollection(collection_name, collection_version, ONNXMiniLM_L6_V2())
     try:
         import chromadb
     except ImportError:
@@ -352,12 +356,21 @@ def _create_collection(identity: tuple[Any, ...]) -> tuple[Any | None, Any | Non
     elif mode == "persistent":
         client = chromadb.PersistentClient(path=persist_directory)
     else:
-        raise ValueError("CHROMA_MODE must be either 'persistent' or 'http'")
+        raise ValueError("CHROMA_MODE must be 'persistent', 'http', or 'postgres'")
 
-    collection = client.get_or_create_collection(
-        name=collection_name,
-        metadata={"collection_version": collection_version},
-    )
+    # The HTTP-only distribution has no default embedding function. Keep the
+    # existing MiniLM embedding space explicitly for both client distributions.
+    from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+    embedding = ONNXMiniLM_L6_V2()
+    if create:
+        collection = client.get_or_create_collection(
+            name=collection_name,
+            metadata={"collection_version": collection_version},
+            embedding_function=embedding,
+        )
+    else:
+        collection = client.get_collection(name=collection_name, embedding_function=embedding)
     LOGGER.info(
         "knowledge_base_config mode=%s collection=%s collection_version=%s location=%s",
         mode,
@@ -396,7 +409,7 @@ def _build_where(filters: dict[str, Any] | None) -> dict[str, Any] | None:
 
 
 class ChromaRetriever:
-    """Retrieve educational snippets from one explicitly configured Chroma store."""
+    """Retrieve educational snippets from the configured vector store."""
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
@@ -557,7 +570,22 @@ class ChromaRetriever:
         self, query: str, top_k: int | None = None, **kwargs,
     ) -> list[dict[str, Any]]:
         from services.agent_service.app.services.knowledge_publication import visible_chunks
-        return visible_chunks(self._retrieve_with_metadata_unchecked(query, top_k, **kwargs))
+
+        limit = max(1, top_k or self.settings.rag_retrieval_top_k)
+        candidates = self._retrieve_with_metadata_unchecked(query, limit, **kwargs)
+        visible = visible_chunks(candidates)
+        if len(visible) < len(candidates) and len(visible) < limit:
+            # Unpublished or private rows can consume the store's top-k window.
+            # Keep visible results and fill from a bounded second search.
+            expanded = min(160, max(32, limit * 4))
+            if expanded > limit:
+                options = dict(kwargs)
+                if options.get("retrieval_mode", "hybrid") == "hybrid":
+                    options["retrieval_mode"] = "vector"
+                more = self._retrieve_with_metadata_unchecked(query, expanded, **options)
+                ids = {row["id"] for row in visible}
+                visible.extend(row for row in visible_chunks(more) if row["id"] not in ids)
+        return visible[:limit]
 
     def _retrieve_with_metadata_unchecked(
         self,

@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta, timezone
@@ -35,10 +36,23 @@ for candidate in (ROOT, ROOT / "scripts"):
 import requests  # noqa: E402
 from demo_teaching_dataset import DEFAULT_PASSWORD  # noqa: E402
 
-USER_API = "http://127.0.0.1:8001"
-EVAL_API = "http://127.0.0.1:8004"
-TEACHER_API = "http://127.0.0.1:8005"
-SYSTEM_API = "http://127.0.0.1:8006"
+# Ports are overridable so the same closed-loop suite can target an isolated
+# verification stack bound to the correct DATABASE_URL without touching a
+# running public stack. Defaults keep the original 8001/8004/8005/8006 layout.
+def _api_base(env_key: str, default_port: int) -> str:
+    return os.environ.get(env_key, f"http://127.0.0.1:{default_port}").rstrip("/")
+
+
+USER_API = _api_base("DEMO_USER_API", 8001)
+EVAL_API = _api_base("DEMO_EVAL_API", 8004)
+TEACHER_API = _api_base("DEMO_TEACHER_API", 8005)
+SYSTEM_API = _api_base("DEMO_SYSTEM_API", 8006)
+
+# A per-run nonce keeps answer submissions genuinely new on every invocation.
+# A fixed id would hit submit_answer's client_request_id replay shortcut on a
+# reused database, returning 200 without persisting a record and leaving the
+# before/after learning-evidence deltas flat.
+RUN_ID = os.urandom(6).hex()
 TZ = timezone(timedelta(hours=8))
 TAG = "[USECASE]"
 
@@ -442,23 +456,65 @@ def _prepare_one_class(
     )
 
     # --- schedule -----------------------------------------------------------
-    # Each class gets its own slot, otherwise the same teacher legitimately hits
-    # the "teacher already busy" conflict the service rejects with 409.
-    weekday = ((datetime.now(TZ).isoweekday() % 7) + slot) % 7 + 1
-    start_hour = 8 + slot
-    status, session_item = runner.call(
-        TEACHER_API, "POST", f"/learning/classes/{class_id}/schedule", teacher,
-        json={
-            "topic": f"{TAG} {head}专题",
-            "weekday": weekday,
-            "start_time": f"{start_hour:02d}:00",
-            "end_time": f"{start_hour + 1:02d}:40",
-            "week_start": "2026-09-07",
-            "week_end": "2027-01-10",
-            "location": "演示教室 A",
-            "mode": "offline",
-        },
+    # Pick a genuinely free slot: the demo database already carries scheduled
+    # classes, so a fixed weekday/hour can collide with an existing session and
+    # the service correctly rejects it with 409. Read the existing timetable and
+    # choose the first candidate with no same-weekday time overlap.
+    def _minutes(value: str) -> int:
+        hour, minute = value.split(":")[:2]
+        return int(hour) * 60 + int(minute)
+
+    _, existing = runner.call(
+        TEACHER_API, "GET", f"/learning/classes/{class_id}/schedule", teacher
     )
+    booked: dict[int, list[tuple[int, int]]] = {}
+    for item in ((existing or {}).get("sessions") or []) if isinstance(existing, dict) else []:
+        if item.get("weekday"):
+            booked.setdefault(int(item["weekday"]), []).append(
+                (_minutes(item["start_time"]), _minutes(item["end_time"]))
+            )
+
+    # The class timetable only shows this class's sessions, but the service also
+    # rejects a slot where the *teacher* is booked in another class. Try class-free
+    # candidates first, then the rest; a 409 simply moves to the next candidate.
+    def _candidates():
+        seen = set()
+        for prefer_free in (True, False):
+            for candidate_day in range(1, 8):
+                for candidate_hour in range(7, 21):
+                    begin, end = candidate_hour * 60, candidate_hour * 60 + 100
+                    busy = any(
+                        begin < finish and start < end
+                        for start, finish in booked.get(candidate_day, [])
+                    )
+                    if prefer_free == busy:
+                        continue
+                    key = (candidate_day, candidate_hour)
+                    if key not in seen:
+                        seen.add(key)
+                        yield candidate_day, candidate_hour
+
+    status, session_item = None, None
+    weekday, start_hour = None, None
+    for candidate_day, candidate_hour in _candidates():
+        status, session_item = runner.call(
+            TEACHER_API, "POST", f"/learning/classes/{class_id}/schedule", teacher,
+            json={
+                "topic": f"{TAG} {head}专题",
+                "weekday": candidate_day,
+                "start_time": f"{candidate_hour:02d}:00",
+                "end_time": f"{(candidate_hour + 1):02d}:40",
+                "week_start": "2026-09-07",
+                "week_end": "2027-01-10",
+                "location": "演示教室 A",
+                "mode": "offline",
+            },
+        )
+        if status == 200 and (session_item or {}).get("id"):
+            weekday, start_hour = candidate_day, candidate_hour
+            break
+    if weekday is None:
+        raise RuntimeError(f"No free schedule slot for class {class_id} (last status {status})")
     ctx["session_id"] = (session_item or {}).get("id")
     ctx["session_topic"] = f"{TAG} {head}专题"
     step(
@@ -685,7 +741,7 @@ def _submit_batch(
                 "time_spent": round(25 + _ratio(student.username, question["id"], "t") * 140, 1),
                 "exercise_type": "fill" if question["type"] in {"blank", "fill"} else question["type"],
                 "difficulty": "intermediate",
-                "client_request_id": f"uc-{student.key}-{question['id']}",
+                "client_request_id": f"uc-{RUN_ID}-{student.key}-{question['id']}",
                 "knowledge_point_ids": [question["knowledge_point"]],
             }
         )

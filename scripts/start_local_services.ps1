@@ -1,21 +1,44 @@
 $ErrorActionPreference = "Stop"
 
+# PowerShell 5.1 decodes native-command output with the console codepage, while
+# Python writes UTF-8 JSON. Without this, Chinese paths in preflight output are
+# mojibake and the failure hint is unreadable.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+# Windows may hold both HTTP_PROXY and http_proxy (same variable, two casings).
+# Start-Process hands the process environment to a case-sensitive .NET
+# dictionary and throws "item already added" when both casings are present.
+# Collapse each proxy pair to a single canonical lowercase entry before spawn.
+foreach ($name in @("http_proxy", "https_proxy", "no_proxy")) {
+    $upperName = $name.ToUpperInvariant()
+    $lowerValue = [System.Environment]::GetEnvironmentVariable($name, "Process")
+    $upperValue = [System.Environment]::GetEnvironmentVariable($upperName, "Process")
+    if ($lowerValue -and $upperValue) {
+        [System.Environment]::SetEnvironmentVariable($upperName, $null, "Process")
+    }
+}
+
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 # Windows keeps a registry proxy (Internet Settings) that httpx/openai pick up
 # even when no *_PROXY environment variable exists. When that proxy is dead,
 # every model call dies with "SSL: UNEXPECTED_EOF_WHILE_READING" and assistant
-# tasks fail as "任务未完成". Keep loopback and model endpoints on the direct
-# connection; other hosts still honour the system proxy.
-if (-not $env:NO_PROXY) {
-    $env:NO_PROXY = "127.0.0.1,localhost,::1,api.deepseek.com,dashscope.aliyuncs.com"
-    $env:no_proxy = $env:NO_PROXY
+# tasks fail as "任务未完成". Always merge the required exemptions, even when
+# the caller already set a partial NO_PROXY; other hosts keep the system proxy.
+$noProxyRequired = @("127.0.0.1", "localhost", "::1", "api.deepseek.com", "dashscope.aliyuncs.com")
+$noProxyCurrent = @()
+if ($env:NO_PROXY) {
+    $noProxyCurrent = $env:NO_PROXY.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 }
+$env:NO_PROXY = (@($noProxyCurrent) + $noProxyRequired | Select-Object -Unique) -join ','
+# Write only the uppercase casing here; writing both recreates the duplicate
+# that makes Start-Process fail. The collapse above keeps lowercase consumers.
 
-# The live local data lives in the restored runtime database. The root
-# learning_system.db is a stale snapshot without the newer tables, so booting
-# against it makes the UI load but every data call look broken.
+# The live local data lives in the restored runtime database. The packaged
+# learning_system.db keeps the schema and some rows, but classrooms, the model
+# ledger and assistant tasks are empty: the UI opens and teaching workflows
+# fail silently. The preflight gate below rejects it before any process starts.
 $runtimeDb = Join-Path $root "artifacts\local-start-20261019\runtime.sqlite"
 if (-not $env:DATABASE_URL -and (Test-Path $runtimeDb)) {
     $env:DATABASE_URL = "sqlite+pysqlite:///" + $runtimeDb.Replace('\', '/')
@@ -101,6 +124,25 @@ function Ensure-FrontendEnvFile {
     $frontendEnvLines | Set-Content -Path $envLocalPath -Encoding UTF8
 }
 
+# Fail fast before spawning anything. A healthy /health response does not prove
+# the database is the demo runtime; without this gate a stale snapshot boots,
+# passes every health check and then serves empty classrooms and no AI ledger.
+$preflightScript = Join-Path $root "scripts\runtime_preflight.py"
+if (Test-Path $preflightScript) {
+    Write-Host "Checking runtime database before startup..."
+    $preflightOutput = & python $preflightScript --database-url $env:DATABASE_URL 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  FAIL  runtime database preflight"
+        Write-Host "        $($preflightOutput -join ' ')"
+        Write-Host "Set DATABASE_URL to artifacts/local-start-20261019/runtime.sqlite and retry."
+        exit 1
+    }
+    Write-Host "  OK    runtime database preflight"
+}
+else {
+    Write-Host "  WARN  preflight script missing: $preflightScript (health checks only)"
+}
+
 Ensure-FrontendEnvFile
 
 foreach ($service in $services) {
@@ -127,7 +169,8 @@ foreach ($service in $services) {
         }
 
         if (Test-PortListening -Port $service.Port) {
-            Write-Host "$($service.Name) already listening on $($service.Port); no managed stale process could be safely restarted, skip."
+            $ownerPid = ($listeners | Select-Object -First 1).OwningProcess
+            Write-Host "$($service.Name) port $($service.Port) is held by PID $ownerPid (not a recognised managed process); skip. Run .\stop-dev.bat if this is stale."
             continue
         }
     }

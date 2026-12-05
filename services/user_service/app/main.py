@@ -1,5 +1,7 @@
 """FastAPI entrypoint for the user service."""
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -35,11 +37,12 @@ def startup_bootstrap() -> None:
     """Ensure local development auth can work without manual DB setup."""
 
     ensure_database_schema()
-    db = SessionLocal()
-    try:
-        ensure_default_admin(db)
-    finally:
-        db.close()
+    if os.getenv("AUTO_CREATE_ADMIN", "true").strip().lower() in {"1", "true", "yes", "on"}:
+        db = SessionLocal()
+        try:
+            ensure_default_admin(db)
+        finally:
+            db.close()
 
 
 @app.get("/health", summary="Health check")

@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+WORKDIR /src
+COPY web-app/package.json web-app/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --registry=https://registry.npmjs.org
+COPY web-app/index.html web-app/tsconfig.json web-app/tsconfig.app.json web-app/vite.config.ts ./
+COPY web-app/public/ ./public/
+COPY web-app/src/ ./src/
+ARG VITE_USER_API_BASE_URL=/api/user
+ARG VITE_AGENT_API_BASE_URL=/api/agent
+ARG VITE_RESOURCE_API_BASE_URL=/api/resource
+ARG VITE_EVALUATION_API_BASE_URL=/api/evaluation
+ARG VITE_TEACHER_API_BASE_URL=/api/teacher
+ARG VITE_SYSTEM_API_BASE_URL=/api/system
+ENV VITE_USER_API_BASE_URL=$VITE_USER_API_BASE_URL \
+    VITE_AGENT_API_BASE_URL=$VITE_AGENT_API_BASE_URL \
+    VITE_RESOURCE_API_BASE_URL=$VITE_RESOURCE_API_BASE_URL \
+    VITE_EVALUATION_API_BASE_URL=$VITE_EVALUATION_API_BASE_URL \
+    VITE_TEACHER_API_BASE_URL=$VITE_TEACHER_API_BASE_URL \
+    VITE_SYSTEM_API_BASE_URL=$VITE_SYSTEM_API_BASE_URL
+RUN npm run build
+
+FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS caddy-build
+WORKDIR /src
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=https://proxy.golang.org
+RUN go mod init release-ingress \
+    && go get github.com/caddyserver/caddy/v2/cmd/caddy@v2.11.9 \
+        golang.org/x/net@v0.62.0 \
+        github.com/klauspost/compress@v1.20.2 \
+    && go mod verify \
+    && go build -p 2 -trimpath -ldflags="-s -w" -o /out/caddy github.com/caddyserver/caddy/v2/cmd/caddy \
+    && /out/caddy version
+
+FROM scratch
+ENV PATH=/usr/bin XDG_CONFIG_HOME=/config XDG_DATA_HOME=/data
+WORKDIR /srv
+COPY --from=caddy-build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=caddy-build /out/caddy /usr/bin/caddy
+COPY --from=build /src/dist /srv
+COPY deployment/production/Caddyfile /etc/caddy/Caddyfile
+EXPOSE 80 443 443/udp
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

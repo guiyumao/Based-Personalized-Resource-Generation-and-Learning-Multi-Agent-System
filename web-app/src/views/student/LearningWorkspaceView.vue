@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { agentApi, evaluationApi, userApi } from '../../api/http'
 import { useAuthStore } from '../../stores/auth'
 import { renderLearningMarkdown } from '../../utils/renderLearningMarkdown'
+import { vResourceIllustrations } from '../../utils/resourceIllustrations'
 import ResourceArtifactPanel from '../../components/ResourceArtifactPanel.vue'
 import GenerationProgress from '../../components/GenerationProgress.vue'
 import CoursewareReader from '../../components/CoursewareReader.vue'
@@ -171,7 +172,7 @@ watch(() => [snapshot.value?.id, job.value?.id, job.value?.status] as const, asy
           <h2>{{ selectedPlan?.data.stages.find(stage => stage.stage_id === snapshot?.module_id)?.tasks.find(task => task.task_id === snapshot?.task_id)?.title || snapshot.knowledge_point }}</h2><p class="context-caption">计划 #{{ snapshot.plan_id }} · {{ snapshot.module_id }} · {{ snapshot.task_id }} · revision {{ snapshot.plan_revision }}</p>
           <details class="related-resources"><summary>其他同知识点资源（{{ snapshot.resource_candidates.length }}）</summary><div class="workspace-resources"><el-button v-for="resource in snapshot.resource_candidates" :key="resource.id" size="small" @click="openResource(resource)">{{ resource.title || '资源' }} · #{{ resource.id }}</el-button></div></details>
           <template v-if="snapshot.resource"><h3>{{ snapshot.resource.title }}</h3><p class="context-caption">资源 #{{ snapshot.resource.id }} · 版本 {{ snapshot.resource.version.slice(0, 12) }}</p>
-            <CoursewareReader v-if="snapshot.resource.type === 'courseware'" :key="snapshot.id" :content="snapshot.resource.content || ''" :resource-id="snapshot.resource.id" :version="snapshot.resource.version" :structured="snapshot.resource.structured_json" /><div v-else-if="supportedText" class="markdown-content" v-html="resourceHtml" />
+            <CoursewareReader v-if="snapshot.resource.type === 'courseware'" :key="snapshot.id" :content="snapshot.resource.content || ''" :resource-id="snapshot.resource.id" :version="snapshot.resource.version" :structured="snapshot.resource.structured_json" /><div v-else-if="supportedText" v-resource-illustrations class="markdown-content" v-html="resourceHtml" />
             <MindmapEditor v-else-if="snapshot.resource.type === 'mind_map'" :key="snapshot.id" :context-id="snapshot.id" :version="snapshot.resource.version" :structured="snapshot.resource.structured_json || '{}'" @saved="catalog(); snapshot=null; error='导图新版本已保存，请重新选择任务和资源。'"/>
             <el-alert v-else title="此类型请在资源中心使用专用预览；当前未提供工作区播放器。" type="info" :closable="false" />
           </template>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds talk to the LAN HTTP backends configured in .env.android, so
+  cleartext has to stay on here. Release builds use the generated
+  src/release/res/xml/network_security_config.xml instead.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

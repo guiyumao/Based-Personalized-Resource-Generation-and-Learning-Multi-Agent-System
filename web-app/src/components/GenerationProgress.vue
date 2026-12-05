@@ -54,6 +54,9 @@ watch(() => [props.job?.id, finished.value] as const, () => {
 }, { immediate: true })
 onUnmounted(() => { if (timer) clearInterval(timer) })
 const elapsed = computed(() => {
+  // UNKNOWN = 孤儿/中断任务：没有可靠的后台启动时间。此时 created_at 只是
+  // 资源落库时间，把它当"已运行时长"会显示数万分钟的荒谬值，误导用户。
+  if (props.job?.status === 'UNKNOWN') return ''
   const raw = props.job?.started_at || props.job?.created_at
   if (!raw || finished.value) return ''
   const iso = /[Zz]|[+-]\d{2}:?\d{2}$/.test(raw) ? raw : `${raw}Z`

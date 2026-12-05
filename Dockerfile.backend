@@ -1,0 +1,73 @@
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim-trixie@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 AS python-base
+
+FROM scratch AS minilm-archive
+# Model distribution and digest from chromadb-client 0.6.3.
+ADD https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz /onnx.tar.gz
+
+FROM python-base AS minilm-assets
+RUN --mount=type=bind,from=minilm-archive,source=/onnx.tar.gz,target=/tmp/minilm.tar.gz \
+    echo '913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3  /tmp/minilm.tar.gz' | sha256sum -c - \
+    && mkdir /model && tar -xzf /tmp/minilm.tar.gz -C /model && chmod -R a=rX /model/onnx
+
+FROM python-base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    APP_LOAD_DOTENV=false \
+    AUTO_CREATE_SCHEMA=false
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    rm -f /etc/apt/apt.conf.d/docker-clean \
+    && sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && printf 'Acquire::Retries "5";\n' > /etc/apt/apt.conf.d/80-retries \
+    && apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends \
+        libglib2.0-0t64 \
+        libgomp1 \
+        tesseract-ocr \
+        tesseract-ocr-chi-sim \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system --gid 10001 app \
+    && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app
+
+WORKDIR /app
+COPY pyproject.toml requirements.lock README.md ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install --require-hashes -r requirements.lock
+COPY --chown=app:app alembic.ini ./
+COPY --chown=app:app alembic/ ./alembic/
+COPY --chown=app:app common/ ./common/
+COPY --chown=app:app knowledge_base/ ./knowledge_base/
+COPY --chown=app:app prompts/ ./prompts/
+COPY --chown=app:app scripts/ ./scripts/
+COPY --chown=app:app services/ ./services/
+RUN python -m pip install --no-deps --no-build-isolation . \
+    && chown app:app /app \
+    && install -d -o app -g app \
+        /app/storage /app/resource_artifacts /app/knowledge_base/index /data/homework-files
+COPY --from=minilm-assets /model/onnx/ /app/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx/
+RUN install -D -m 0644 /usr/share/common-licenses/Apache-2.0 /usr/share/doc/all-minilm-l6-v2/LICENSE \
+    && printf '%s\n' \
+        'Model: sentence-transformers/all-MiniLM-L6-v2' \
+        'Model card: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2' \
+        'ONNX distribution: Chroma 0.6.3 all-MiniLM-L6-v2 archive' \
+        > /usr/share/doc/all-minilm-l6-v2/NOTICE
+# Debian trixie fixed CVE-2026-19499 and CVE-2026-5435 in deb13u5.
+# Check the installed version even when the base package layer was cached.
+RUN --mount=type=tmpfs,target=/var/lib/apt/lists \
+    --mount=type=tmpfs,target=/var/cache/apt \
+    apt-get -o Acquire::Languages=none update \
+    && apt-get install -y --only-upgrade --no-install-recommends libc6 libc-bin \
+    && for package in libc6 libc-bin; do \
+        dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge '2.41-12+deb13u5' || exit 1; \
+    done
+ENV HOME=/app
+USER 10001:10001
+RUN --network=none JWT_SECRET_KEY=build-smoke-test-only \
+    python -c 'from services.teacher_service.app.main import app; assert app.title == "teacher-service"'
+RUN --network=none python -c 'import numpy as np; from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2; vectors = np.asarray(ONNXMiniLM_L6_V2()(["embedding model smoke test"])); assert vectors.shape == (1, 384) and np.isfinite(vectors).all()'
+EXPOSE 8000
+CMD ["python", "-c", "raise SystemExit('Set a service command in Docker Compose')"]

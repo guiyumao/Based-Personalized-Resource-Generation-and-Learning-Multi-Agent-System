@@ -190,4 +190,47 @@ class PersonalScheduleItem(PersonalSchedulePayload):
     id: int
 
 
+class ScheduleImportRow(PersonalSchedulePayload):
+    source_row: int | None = None
+
+
+class ScheduleImportIssue(BaseModel):
+    row: int
+    reason: str
+    raw: dict[str, str] = Field(default_factory=dict)
+
+
+class ScheduleImportPreview(BaseModel):
+    file_name: str
+    file_type: str = ""
+    headers: list[str] = Field(default_factory=list)
+    field_mapping: dict[str, str | None] = Field(default_factory=dict)
+    rows: list[ScheduleImportRow] = Field(default_factory=list)
+    issues: list[ScheduleImportIssue] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    semester_start: str | None = None
+    required_periods: list[int] = Field(default_factory=list)
+
+
+class ScheduleImportRequest(BaseModel):
+    rows: list[PersonalSchedulePayload]
+    mode: Literal["append", "replace"] = "append"
+
+    @field_validator("rows")
+    @classmethod
+    def valid_rows(cls, value: list[PersonalSchedulePayload]) -> list[PersonalSchedulePayload]:
+        if not value:
+            raise ValueError("没有可导入的课程行")
+        if len(value) > 200:
+            raise ValueError("单次最多导入 200 节课")
+        return value
+
+
+class ScheduleImportResult(BaseModel):
+    created: int
+    updated: int
+    skipped: int
+    entries: list[PersonalScheduleItem] = Field(default_factory=list)
+
+
 StudentSchedule.model_rebuild()

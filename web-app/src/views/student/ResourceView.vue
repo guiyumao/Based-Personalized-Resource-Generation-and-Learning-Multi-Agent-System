@@ -33,6 +33,7 @@ import LearningContent from '../../components/LearningContent.vue'
 import LearningAtmosphere from '../../components/LearningAtmosphere.vue'
 import { useAuthStore } from '../../stores/auth'
 import { renderLearningMarkdown } from '../../utils/renderLearningMarkdown'
+import { vResourceIllustrations } from '../../utils/resourceIllustrations'
 
 const knowledgeLoading = ref(false)
 const authStore = useAuthStore()
@@ -157,6 +158,7 @@ const detailStructured = computed<StructuredResourcePayload | null>(() => select
 const detailValidation = computed<ContentValidationReport | null>(
   () => selectedResource.value?.content_validation ?? null,
 )
+const isOwnerEditedMap = computed(() => selectedResource.value?.type === 'mind_map' && detailValidation.value?.source === 'owner_edit')
 
 /**
  * Flatten the mind map into depth-first display order.
@@ -246,6 +248,7 @@ const failedValidationChecks = computed(() =>
  */
 const validationVerdictText = computed(() => {
   const report = detailValidation.value
+  if (isOwnerEditedMap.value) return '本人编辑'
   if (!report?.verdict) return '校验报告缺失'
   if (report.verdict === 'unsupported') {
     const hasAnyCitation = (report.citations ?? []).length > 0
@@ -1316,7 +1319,8 @@ async function deleteAllImportedResources() {
                   data-testid="validation-verdict"
                 >{{ validationVerdictText }}</span>
               </div>
-              <p v-if="detailValidation" class="validation-meta">
+              <p v-if="isOwnerEditedMap" class="validation-meta">导图结构已校验。</p>
+              <p v-else-if="detailValidation" class="validation-meta">
                 结构：{{ detailValidation.structure_passed ? '通过' : '未通过' }} ·
                 来源：{{ detailValidation.source_passed ? '通过' : '未通过' }} ·
                 来源覆盖率：{{ Math.round(Number(detailValidation.source_coverage ?? 0) * 100) }}%
@@ -1411,7 +1415,7 @@ async function deleteAllImportedResources() {
         <section v-else-if="selectedResource.source_type === 'generated' && ['courseware', 'notes', 'exam'].includes(selectedResource.type)" class="generated-resource-content" data-testid="generated-resource-content">
           <p v-if="detailLoading">正在加载资源正文…</p>
           <p v-else-if="detailError" role="alert">{{ detailError }}</p>
-          <CoursewareReader v-else-if="selectedResource.type === 'courseware' && selectedResource.content" :content="selectedResource.content" :resource-id="selectedResource.id" :version="selectedResource.version || undefined" :structured="selectedResource.teaching_json || undefined" /><div v-else-if="selectedResource.content" v-html="renderLearningMarkdown(selectedResource.content)"></div>
+          <CoursewareReader v-else-if="selectedResource.type === 'courseware' && selectedResource.content" :content="selectedResource.content" :resource-id="selectedResource.id" :version="selectedResource.version || undefined" :structured="selectedResource.teaching_json || undefined" /><div v-else-if="selectedResource.content" v-resource-illustrations v-html="renderLearningMarkdown(selectedResource.content)"></div>
           <p v-else>该资源暂无可显示的正文。</p>
         </section>
 

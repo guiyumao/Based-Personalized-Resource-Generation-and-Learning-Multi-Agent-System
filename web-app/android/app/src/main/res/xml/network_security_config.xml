@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release/default posture: HTTPS only.
+  scripts/build-android.ps1 -Release generates app/src/release/res/xml/network_security_config.xml
+  from .env.android, which permits cleartext only for the exact hosts configured there
+  (LAN testing). Debug builds override this file with src/debug/res/xml/network_security_config.xml.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

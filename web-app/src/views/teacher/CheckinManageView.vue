@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import {
@@ -396,22 +396,47 @@ async function createAttendance() {
 
 async function openLive(sessionId: number) {
   liveSessionId.value = sessionId
+  live.value = null
   liveDialog.value = true
   await loadLive()
 }
 
-async function loadLive() {
-  if (!liveSessionId.value) return
+let latestLiveRequest = 0
+async function loadLive(signal?: AbortSignal) {
+  const sessionId = liveSessionId.value
+  if (!sessionId || !liveDialog.value) return
+  const requestId = ++latestLiveRequest
   try {
     const { data } = await teacherApi.get<ApiEnvelope<AttendanceLive>>(
-      `/learning/checkin/manage/attendance/${liveSessionId.value}/live`,
+      `/learning/checkin/manage/attendance/${sessionId}/live`,
+      { signal },
     )
-    live.value = data.data
+    if (liveDialog.value && liveSessionId.value === sessionId && requestId === latestLiveRequest) {
+      live.value = data.data
+    }
   } catch (error: any) {
+    if (signal || !liveDialog.value || requestId !== latestLiveRequest) return
     ElMessage.error(errorText(error, '实时出勤加载失败'))
     liveDialog.value = false
   }
 }
+
+watch(liveDialog, (visible, _, onCleanup) => {
+  if (!visible) return
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout>
+  async function poll() {
+    if (live.value?.session.status === 'open') await loadLive(controller.signal)
+    if (!controller.signal.aborted && live.value?.session.status !== 'closed') {
+      timer = setTimeout(poll, 5000)
+    }
+  }
+  timer = setTimeout(poll, 5000)
+  onCleanup(() => {
+    clearTimeout(timer)
+    controller.abort()
+  })
+})
 
 async function closeAttendance(session: AttendanceSessionItem) {
   try {

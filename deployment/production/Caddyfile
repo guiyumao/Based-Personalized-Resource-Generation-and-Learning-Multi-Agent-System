@@ -1,0 +1,67 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	root * /srv
+	
+	@api_docs path_regexp api_docs ^/api/[^/]+/(docs|redoc|openapi\.json)(/|$)
+	handle @api_docs {
+		respond "Not Found" 404
+	}
+
+	handle_path /api/user/* {
+		reverse_proxy user-service:8001
+	}
+	handle /api/agent/health {
+		rewrite * /health
+		reverse_proxy agent-service:8002
+	}
+	handle_path /api/agent/* {
+		forward_auth user-service:8001 {
+			uri /users/me
+		}
+		reverse_proxy agent-service:8002 {
+			flush_interval -1
+			transport http {
+				response_header_timeout 180s
+			}
+		}
+	}
+	handle_path /api/resource/* {
+		reverse_proxy resource-service:8003
+	}
+	handle_path /api/evaluation/* {
+		reverse_proxy evaluation-service:8004
+	}
+	handle_path /api/teacher/* {
+		reverse_proxy teacher-service:8005
+	}
+	handle_path /api/system/* {
+		reverse_proxy system-service:8006
+	}
+	handle /api/* {
+		respond "Not Found" 404
+	}
+
+	@health path /health
+	handle @health {
+		respond "ok" 200
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=2592000, immutable"
+}

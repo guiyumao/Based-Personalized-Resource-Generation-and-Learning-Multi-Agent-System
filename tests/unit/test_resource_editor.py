@@ -7,7 +7,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from common.db.base import Base
-from common.models.learning import AuditLog, Resource, SystemConfig
+from common.models.learning import AuditLog, Resource, SystemConfig, User
 from common.models.media import ResourceIllustration, ResourceRevision
 from services.agent_service.app.services import resource_editor
 from services.agent_service.app.services.resource_editor import (
@@ -69,6 +69,36 @@ def test_image_provider_is_blocked_without_credential(editor_db):
         assert status["configured"] is False
         assert status["status"] == "blocked"
         assert status["reason"]
+
+
+def test_shared_illustration_requires_insert_and_publication(editor_db, monkeypatch, tmp_path):
+    factory, make_resource = editor_db
+    resource_id = make_resource()
+    illustration_id = "00000000-0000-4000-8000-000000000001"
+    file = tmp_path / f"{illustration_id}.png"
+    file.write_bytes(b"synthetic file")
+    monkeypatch.setattr(resource_editor, "_ILLUSTRATION_DIR", tmp_path)
+    with factory() as db:
+        stored = ResourceIllustration(
+            id=illustration_id, resource_id=resource_id, section_title="概念", model="test",
+            prompt="fixture", storage_path=f"illustrations/{file.name}", created_by=1,
+        )
+        db.add(stored)
+        db.flush()
+        admin = User(id=1, role="admin")
+        student = User(id=2, role="student")
+        assert resource_editor.illustration_file(db, illustration_id, admin) == file
+        assert resource_editor.illustration_file(db, illustration_id, student) is None
+
+        resource_editor.review_illustration(db, illustration_id, approve=True, admin_id=1)
+        resource_editor.insert_illustration(db, illustration_id, admin_id=1)
+        assert resource_editor.illustration_file(db, illustration_id, student) is None
+
+        resource = db.get(Resource, resource_id)
+        resource.publish_status = "published"
+        assert resource_editor.illustration_file(db, illustration_id, student) == file
+        resource.content = "图已从正文移除"
+        assert resource_editor.illustration_file(db, illustration_id, student) is None
 
 
 def test_set_image_provider_records_metadata_and_audit(editor_db):

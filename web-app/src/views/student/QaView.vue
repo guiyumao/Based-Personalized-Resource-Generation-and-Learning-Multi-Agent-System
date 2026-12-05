@@ -10,7 +10,7 @@ import {
   deleteChatSession,
   getChatSession,
   listChatSessions,
-  qaApi,
+  streamQaAnalysis,
   type ApiEnvelope,
   type ChatMessageItem,
   type ChatSessionDetail,
@@ -28,6 +28,7 @@ import {
   readStudentWorkspaceContext,
   type StudentWorkspaceContext,
 } from '../../utils/studentWorkspace'
+import { renderLearningMarkdown } from '../../utils/renderLearningMarkdown'
 
 type UiMessage = {
   id: string
@@ -89,6 +90,7 @@ const qaForm = reactive<QARequestPayload>({
   learning_route: {},
   error_book: {},
   learning_history: {},
+  analysis_depth: 'standard',
 })
 
 const sessions = ref<UiSession[]>([])
@@ -101,6 +103,8 @@ const sideCollapsed = ref(false)
 const sessionSearch = ref('')
 const messagesRef = ref<HTMLDivElement | null>(null)
 const lastFailedQuestion = ref('')
+const analysisDepth = ref<'standard' | 'deep'>('standard')
+const streamStage = ref('')
 let sessionSearchTimer: ReturnType<typeof setTimeout> | undefined
 
 const activeSession = computed(() => sessions.value.find((item) => item.id === activeSessionId.value) ?? null)
@@ -113,7 +117,7 @@ const visibleSessions = computed(() => searchedSessions.value ?? sessions.value)
 const suggestionQuestions = [
   '用通俗的例子解释相对论',
   '帮我规划 Python 入门学习路线',
-  '通货膨胀为什么会影响日常生活？',
+  '深度分析：导数应用题常见的错误思路有哪些？',
 ]
 
 function resolveQaError(error: any, fallback = '请求暂时未完成', retryable = true): QaErrorState {
@@ -697,39 +701,94 @@ async function openExercisesInPractice(exerciseSet: ExerciseGenerationResponse) 
   await router.push({ name: 'student-exercise' })
 }
 
+function appendLocalMessage(session: UiSession, role: 'user' | 'assistant', content: string): UiMessage {
+  const createdAt = new Date().toISOString()
+  const message: UiMessage = {
+    id: `${role}-local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    role,
+    content,
+    created_at: createdAt,
+    analysis: null,
+    confidence: null,
+    generatedExercises: null,
+    generatedResource: null,
+  }
+  session.messages.push(message)
+  session.messageCount = session.messages.length
+  session.updatedAt = createdAt
+  return message
+}
+
+function buildQaPayload(question: string): QARequestPayload {
+  const focusedTopic = useWorkspaceContext.value ? workspaceContext.value?.topic.trim() : ''
+  return {
+    ...qaForm,
+    student_id: String(user.userId),
+    subject: qaForm.subject.trim() || (focusedTopic ? workspaceContext.value?.subject || '' : ''),
+    current_knowledge_points: focusedTopic ? [focusedTopic] : [],
+    use_knowledge_base: Boolean(focusedTopic) || analysisDepth.value === 'deep',
+    learning_route: focusedTopic ? {
+      subject: workspaceContext.value?.subject || '',
+      knowledge_point: focusedTopic,
+      overview: workspaceContext.value?.goal ?? '',
+    } : {},
+    question,
+    session_id: qaForm.session_id,
+    session_title: qaForm.session_title || activeSession.value?.title || question.slice(0, 24),
+    analysis_depth: analysisDepth.value,
+  }
+}
+
 async function askQaAgent() {
   const question = qaForm.question.trim()
   if (!question || sending.value) {
     return
   }
 
-  const currentSession = activeSession.value
-  if (!currentSession) {
+  if (!activeSession.value) {
     createLocalDraftSession(false)
   }
+  const current = activeSession.value
+  if (!current) {
+    return
+  }
+
+  const payload = buildQaPayload(question)
+  appendLocalMessage(current, 'user', question)
+  const answerMessage = appendLocalMessage(current, 'assistant', '')
+  let finalPayload: QAResponsePayload | null = null
+  let deltaCount = 0
 
   sending.value = true
+  streamStage.value = '正在理解你的问题…'
   clearQaError()
   try {
-    const focusedTopic = useWorkspaceContext.value ? workspaceContext.value?.topic.trim() : ''
-    const { data } = await qaApi.post<QAResponsePayload>('/qa/analyze', {
-      ...qaForm,
-      student_id: String(user.userId),
-      subject: qaForm.subject.trim() || (focusedTopic ? workspaceContext.value?.subject || '' : ''),
-      current_knowledge_points: focusedTopic ? [focusedTopic] : [],
-      use_knowledge_base: Boolean(focusedTopic),
-      learning_route: focusedTopic ? {
-        subject: workspaceContext.value?.subject || '',
-        knowledge_point: focusedTopic,
-        overview: workspaceContext.value?.goal ?? '',
-      } : {},
-      question,
-      session_id: qaForm.session_id,
-      session_title: qaForm.session_title || currentSession?.title || question.slice(0, 24),
+    await streamQaAnalysis(payload, (event) => {
+      if (event.event === 'start') {
+        if (event.data.session_id) {
+          current.id = event.data.session_id
+          current.persisted = true
+          activeSessionId.value = current.id
+          qaForm.session_id = event.data.session_id
+        }
+        const title = resolveSessionTitle(event.data.session_title, question.slice(0, 24))
+        current.title = title
+        qaForm.session_title = title
+      } else if (event.event === 'stage') {
+        streamStage.value = event.data.message
+      } else if (event.event === 'delta') {
+        answerMessage.content += event.data.text
+        if (++deltaCount % 4 === 0) {
+          void scrollToBottom()
+        }
+      } else if (event.event === 'final') {
+        finalPayload = event.data
+        upsertSessionFromResponse(event.data, question)
+      }
     })
-
-    upsertSessionFromResponse(data, question)
-    await syncQaMistakeToNotebook(data, question)
+    if (finalPayload) {
+      await syncQaMistakeToNotebook(finalPayload, question)
+    }
     qaForm.question = ''
     qaForm.student_answer = ''
     qaForm.wrong_answer = ''
@@ -737,11 +796,12 @@ async function askQaAgent() {
     await scrollToBottom()
   } catch (error: any) {
     lastFailedQuestion.value = question
-    const state = resolveQaError(error, '发送失败，请稍后重试')
-    qaError.value = state
-    ElMessage.error(state.message)
+    setQaError(error, '发送失败，请稍后重试')
+    ElMessage.error(qaError.value?.message ?? '发送失败，请稍后重试')
+    await scrollToBottom()
   } finally {
     sending.value = false
+    streamStage.value = ''
   }
 }
 
@@ -749,8 +809,42 @@ async function retryLastQuestion() {
   if (!lastFailedQuestion.value || sending.value) {
     return
   }
+  const current = activeSession.value
+  if (current) {
+    const lastUserIndex = current.messages.map((item) => item.role).lastIndexOf('user')
+    if (lastUserIndex >= 0 && current.messages[lastUserIndex].content === lastFailedQuestion.value) {
+      current.messages = current.messages.slice(0, lastUserIndex)
+      current.messageCount = current.messages.length
+    }
+  }
   qaForm.question = lastFailedQuestion.value
   await askQaAgent()
+}
+
+async function regenerateLastAnswer() {
+  if (sending.value) {
+    return
+  }
+  const lastUser = [...activeMessages.value].reverse().find((item) => item.role === 'user')
+  if (!lastUser) {
+    return
+  }
+  qaForm.question = lastUser.content
+  await askQaAgent()
+}
+
+function isLastAssistant(message: UiMessage) {
+  const list = activeMessages.value
+  return message.role === 'assistant' && list[list.length - 1]?.id === message.id
+}
+
+async function copyMessage(content: string) {
+  try {
+    await navigator.clipboard.writeText(content)
+    ElMessage.success('已复制回答')
+  } catch {
+    ElMessage.warning('复制失败，请手动选择文本。')
+  }
 }
 
 async function scrollToBottom() {
@@ -845,7 +939,7 @@ onMounted(() => {
         <div class="qa-header-copy">
           <div class="qa-header-kicker"><span></span> AI 学习助教</div>
           <h2>{{ sessionTitle }}</h2>
-          <p>自由提问、跨学科交流；需要时也能结合学习内容生成课件与练习。</p>
+          <p>支持长会话追问与深度分析，逐字生成、公式与代码清晰呈现，需要时还能生成课件与练习。</p>
         </div>
         <div class="qa-header-meta" aria-label="当前对话信息">
           <span>{{ activeSubject }}</span>
@@ -872,7 +966,7 @@ onMounted(() => {
         <div v-else-if="!activeMessages.length" class="qa-empty-chat">
           <div class="qa-empty-icon"><el-icon><ChatDotRound /></el-icon></div>
           <strong>今天想弄懂什么？</strong>
-          <p>学习、生活或跨学科问题都可以直接问；当前知识点仅在你选择时加入上下文。</p>
+          <p>支持连续追问与深度分析；同一会话会记住上下文，当前知识点仅在你选择时加入。</p>
           <div class="qa-suggestion-list">
             <button v-for="item in suggestionQuestions" :key="item" type="button" @click="useSuggestion(item)">
               {{ item }}
@@ -893,13 +987,22 @@ onMounted(() => {
           <div class="qa-message-column">
             <div class="qa-role">{{ message.role === 'user' ? '你' : 'AI 学习助教' }}</div>
             <div class="qa-bubble">
-              <div class="qa-bubble-content">{{ message.content }}</div>
+              <div
+                v-if="message.role === 'assistant' && message.content"
+                class="qa-bubble-content qa-markdown"
+                v-html="renderLearningMarkdown(message.content)"
+              ></div>
+              <div v-else class="qa-bubble-content">{{ message.content }}</div>
               <div class="qa-bubble-meta">
                 <span>{{ formatSessionTime(message.created_at) }}</span>
                 <span v-if="formatModelUsed(message.model_used)">{{ formatModelUsed(message.model_used) }}</span>
                 <span v-if="message.confidence !== null && message.confidence !== undefined">
                   置信度 {{ Math.round(message.confidence * 100) }}%
                 </span>
+              </div>
+              <div v-if="message.role === 'assistant' && message.content && isLastAssistant(message)" class="qa-message-actions">
+                <button type="button" @click="copyMessage(message.content)">复制回答</button>
+                <button type="button" :disabled="sending" @click="regenerateLastAnswer">重新生成</button>
               </div>
               <p v-if="(message.generatedExercises?.exercises?.length ?? 0) > 2" class="qa-card-summary">
                 其余题目已带入练习测评页，可在那里继续答题、提交和记录错题。
@@ -968,10 +1071,27 @@ onMounted(() => {
           </div>
         </article>
 
-        <div v-if="sending" class="qa-system-card qa-typing"><span></span><span></span><span></span> AI 正在思考</div>
+        <div v-if="sending" class="qa-system-card qa-typing">
+          <span></span><span></span><span></span>{{ streamStage || 'AI 正在思考' }}
+        </div>
       </div>
 
       <footer class="qa-composer">
+        <div class="qa-mode-row">
+          <div class="qa-mode-switch">
+            <button
+              type="button"
+              :class="{ active: analysisDepth === 'standard' }"
+              @click="analysisDepth = 'standard'"
+            >标准回答</button>
+            <button
+              type="button"
+              :class="{ active: analysisDepth === 'deep' }"
+              @click="analysisDepth = 'deep'"
+            >深度分析</button>
+          </div>
+          <span>{{ analysisDepth === 'deep' ? '分步推导 · 具体例子 · 易错点与边界条件' : '快速直接地回答问题' }}</span>
+        </div>
         <details class="qa-context-details">
           <summary><el-icon><Setting /></el-icon>补充学习上下文（可选）</summary>
           <label v-if="workspaceContext?.topic" class="qa-context-toggle">
@@ -989,7 +1109,7 @@ onMounted(() => {
             v-model="qaForm.question"
             class="qa-textarea"
             rows="2"
-            placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"
+            placeholder="输入你的问题，Enter 发送，Shift + Enter 换行；支持连续追问"
             @keydown.enter.exact.prevent="askQaAgent"
           />
           <button
@@ -1536,6 +1656,89 @@ onMounted(() => {
   font-size: 14px;
 }
 
+.qa-markdown {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.qa-markdown > :first-child { margin-top: 0; }
+.qa-markdown > :last-child { margin-bottom: 0; }
+.qa-markdown h1,
+.qa-markdown h2,
+.qa-markdown h3,
+.qa-markdown h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.qa-markdown p,
+.qa-markdown ul,
+.qa-markdown ol,
+.qa-markdown blockquote { margin: 6px 0; }
+.qa-markdown ul,
+.qa-markdown ol { padding-left: 20px; }
+.qa-markdown li { margin: 3px 0; }
+.qa-markdown strong { font-weight: 700; }
+.qa-markdown code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 7%, var(--panel));
+  font-size: 12px;
+}
+.qa-markdown pre {
+  max-width: 100%;
+  overflow: auto;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 7%, var(--panel));
+}
+.qa-markdown pre code { padding: 0; background: transparent; }
+.qa-markdown blockquote {
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+.qa-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+.qa-markdown th,
+.qa-markdown td {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+}
+.qa-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.qa-message-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.qa-message-actions button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 9px;
+  color: var(--muted);
+  background: var(--panel);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.qa-message-actions button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+}
+
+.qa-message-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+
 .qa-bubble-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1667,6 +1870,44 @@ onMounted(() => {
 
 .qa-analysis-text {
   color: var(--muted);
+}
+
+.qa-mode-row {
+  width: min(900px, 100%);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qa-mode-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.qa-mode-switch button {
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 13px;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.qa-mode-switch button.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+}
+
+.qa-mode-row > span {
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .qa-composer {

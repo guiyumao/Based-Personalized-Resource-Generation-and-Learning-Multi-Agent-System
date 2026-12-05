@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -121,8 +121,12 @@ def test_insights_uses_only_selected_user_and_period(runtime):
     assert client.get("/evaluation/analytics/1/insights?days=365").status_code == 422
 
 
-def test_portrait_save_reload_reset_and_cas_preserve_existing_data(runtime):
+@pytest.mark.parametrize("legacy_timestamp", [False, True])
+def test_portrait_save_reload_reset_and_cas_preserve_existing_data(runtime, legacy_timestamp):
     db, _, client = runtime
+    if legacy_timestamp:
+        db.execute(text("UPDATE user_profiles SET updated_at = CURRENT_TIMESTAMP WHERE user_id = 1"))
+        db.commit()
     original = client.get("/users/1/learning-portrait").json()
     assert all(axis["value"] is None for axis in original["axes"])
     saved = client.put(
@@ -217,7 +221,8 @@ class _Model:
         return SimpleNamespace(content=content)
 
 
-def test_model_inference_fills_axes_and_manual_values_win(runtime, monkeypatch):
+@pytest.mark.parametrize("legacy_timestamp", [False, True])
+def test_model_inference_fills_axes_and_manual_values_win(runtime, monkeypatch, legacy_timestamp):
     db, _, client = runtime
     _seed_answer(db)
     model = _Model(
@@ -240,6 +245,9 @@ def test_model_inference_fills_axes_and_manual_values_win(runtime, monkeypatch):
         json={"expected_updated_at": original["updated_at"], "axes": {"input": 0.7}},
     )
     assert saved.status_code == 200
+    if legacy_timestamp:
+        db.execute(text("UPDATE user_profiles SET updated_at = CURRENT_TIMESTAMP WHERE user_id = 1"))
+        db.commit()
 
     result = client.post("/users/1/learning-portrait/infer", json={}).json()
     assert result["status"] == "completed", result

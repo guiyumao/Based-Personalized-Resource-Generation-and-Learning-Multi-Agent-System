@@ -84,6 +84,11 @@ const router = createRouter({
           component: () => import('./views/student/TimetableView.vue'),
         },
         {
+          path: 'profile/basic',
+          name: 'student-profile-basic',
+          component: () => import('./views/student/AcademicProfileView.vue'),
+        },
+        {
           path: 'checkin',
           name: 'student-checkin',
           component: () => import('./views/student/CheckinCenterView.vue'),

@@ -1,0 +1,26 @@
+# Optional compatibility candidate. Use with compose.yml in that order.
+services:
+  chroma:
+    image: ${CHROMA_REBUILT_IMAGE:?Set CHROMA_REBUILT_IMAGE to the reviewed rebuilt Chroma image}
+    volumes: !override
+      - chroma_rebuilt_data:/data
+
+  chroma-copy-index:
+    image: ${CHROMA_REBUILT_IMAGE:?Set CHROMA_REBUILT_IMAGE to the reviewed rebuilt Chroma image}
+    profiles: ["operations"]
+    user: "0:0"
+    network_mode: none
+    volumes:
+      - chroma_data:/source:ro
+      - chroma_rebuilt_data:/data
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        test -f /source/chroma.sqlite3 || { echo "Source Chroma database is missing" >&2; exit 1; }
+        test -z "$$(ls -A /data)" || { echo "Destination Chroma volume must be empty" >&2; exit 1; }
+        test -z "$$(find /source ! -type f ! -type d -print -quit)" || { echo "Unexpected file type in source index" >&2; exit 1; }
+        cp -a /source/. /data/
+        chown -R 10001:10001 /data
+
+volumes:
+  chroma_rebuilt_data:

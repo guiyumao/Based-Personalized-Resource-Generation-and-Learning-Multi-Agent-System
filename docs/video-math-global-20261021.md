@@ -4,7 +4,7 @@
 
 旧实现 Pillow 绘制纯文本，按30字符切行，导致 LaTeX 源码外露/公式拆断。现在网页和视频共用 learningMarkdownCore.mjs 的 Markdown/KaTeX 解析器，支持 $…$、$$…$$、\(…\)、\[…\]；本地 Chromium 排版、按实际文字行/公式/表格行边界分页，再由 OpenCV 编码为960×600的无声VP8/WebM。无效公式阻断输出；超出画面的不可分内容明确失败。保留冒泡排序已有步骤动画。页面明确标示来源。
 
-render_courseware_frames.mjs 仅读取本地包/字体，阻断浏览器网络请求；不执行资源HTML。运行依赖现有Node.js、web-app/node_modules中的Markdown/KaTeX、workspace/node_modules中的Playwright及其Chromium，中文字体和OpenCV；部署时需要一起准备，缺失会明确失败。公式排版与内容数学正确性审核是不同事项，本轮未自动更改正文或数学结论。
+render_courseware_frames.mjs 仅读取本地包/字体，阻断浏览器网络请求；不执行资源HTML。运行依赖现有Node.js、web-app/node_modules中的Markdown/KaTeX、workspace/node_modules中的Playwright，中文字体和OpenCV；部署时需要一起准备，缺失会明确失败。浏览器解析有回退：优先系统 Chrome（`channel: 'chrome'`），不可用时回退 Playwright 自带 Chromium，因此只装其一即可，无需强制下载 bundled Chromium（离线/代理环境常见）。公式排版与内容数学正确性审核是不同事项，本轮未自动更改正文或数学结论。
 
 课件视频缓存增加 math-v2 后缀，避免复用旧画面，保留旧文件。运行库备份在 artifacts/video-math-20261021/activation/before.sqlite，无迁移、无正文修改。实际运行环境没有历史ResourceArtifact视频行（只读核对为0）；后续工作区导出也统一使用新生成器。
 

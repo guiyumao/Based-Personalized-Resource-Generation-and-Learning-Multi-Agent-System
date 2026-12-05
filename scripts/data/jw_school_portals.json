@@ -1,0 +1,35 @@
+{
+  "_comment": "由 scripts/jw_catalog_discover.py 探测生成；只包含实测返回教务登录页的门户。",
+  "_generated_at": "2026-11-22",
+  "schools": [
+    {
+      "school": "广西科技大学",
+      "domain": "gxust.edu.cn",
+      "status": "verified",
+      "system_code": "zhengfang_xtgl",
+      "base_url": "https://jwxt.gxust.edu.cn",
+      "login_path": "/xtgl/login_slogin.html",
+      "title": "教学管理信息服务平台",
+      "http_status": 200,
+      "verified_at": "2026-11-22",
+      "attempted": 29,
+      "alternatives": [
+        {
+          "system_code": "zhengfang_xtgl",
+          "url": "http://jwxt.gxust.edu.cn/xtgl/login_slogin.html",
+          "title": "教学管理信息服务平台"
+        },
+        {
+          "system_code": "zhengfang_xtgl",
+          "url": "http://jwxt.gxust.edu.cn/xtgl/login_slogin.html",
+          "title": "教学管理信息服务平台"
+        },
+        {
+          "system_code": "zhengfang_xtgl",
+          "url": "http://jwxt.gxust.edu.cn/xtgl/login_slogin.html",
+          "title": "教学管理信息服务平台"
+        }
+      ]
+    }
+  ]
+}

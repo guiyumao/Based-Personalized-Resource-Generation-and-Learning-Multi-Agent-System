@@ -65,8 +65,8 @@ def list_knowledge_subject_catalog() -> list[dict[str, Any]]:
 
 def _read_manifest() -> dict[str, Any]:
     settings = get_settings()
-    from scripts.index_resources import _manifest_path
-    path = _manifest_path(settings)
+    from common.knowledge_paths import index_manifest_path
+    path = index_manifest_path(settings)
     if not path.is_absolute():
         path = ROOT_DIR / path
     try:
@@ -207,6 +207,11 @@ def publish_document_and_reindex(*, target: Path, content: str, subject: str, lo
         target.resolve().relative_to(CRAWLED_DIR.resolve())
     except ValueError as exc:
         raise ValueError("Publication path must stay inside the knowledge corpus") from exc
+    # Import before the try block: the exception path below also calls it. A
+    # conditional import inside try leaves the name unbound if indexing fails,
+    # masking the original error with UnboundLocalError during compensation.
+    from services.agent_service.app.services.rag import clear_retrieval_runtime_caches
+
     with knowledge_write_lock(KNOWLEDGE_ROOT, inherited_token=lock_token) as token:
         retired = []
         for old in retire_paths or []:
@@ -222,7 +227,6 @@ def publish_document_and_reindex(*, target: Path, content: str, subject: str, lo
             temporary.replace(target)
         try:
             result = _run_index_command(subject=subject, force=False, lock_token=token)
-            from services.agent_service.app.services.rag import clear_retrieval_runtime_caches
             clear_retrieval_runtime_caches()
             if verify:
                 verify()

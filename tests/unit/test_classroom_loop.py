@@ -240,6 +240,23 @@ def test_scope_evidence_does_not_mix_unrelated_points_or_students(loop):
     with SessionLocal() as db:
         path = db.query(LearningPath).filter_by(user_id=ids[3], status="active").first()
         assert path.path_data_json["teacher_scope"]["id"] == saved["id"]
+        catalog = db.query(SystemSubject).filter_by(name=subject).one()
+        individual = KnowledgePoint(subject_id=catalog.id, name=f"定向知识点-{uuid4().hex[:8]}")
+        db.add(individual)
+        db.flush()
+        exercise = Exercise(knowledge_point_id=individual.id, type="short_answer", content="定向练习", answer="答案")
+        db.add(exercise)
+        db.flush()
+        db.add_all([
+            AnswerRecord(user_id=ids[2], exercise_id=exercise.id, user_answer="错误", is_correct=False),
+            AnswerRecord(user_id=ids[3], exercise_id=exercise.id, user_answer="正确", is_correct=True),
+        ])
+        personal_point_name = individual.name
+        db.commit()
+    r(0, "POST", "/teaching-scopes", dict(scope, knowledge_points=[personal_point_name], student_user_id=ids[2]))
+    stats = r(0, "GET", f"/classes/{c['id']}/teaching-analytics")
+    assert stats["student_count"] == 2 and stats["answered_students"] == 2
+    assert stats["total_answers"] == 3 and stats["total_mistakes"] == 3 and stats["correct_rate"] == 0
     r(0, "DELETE", f"/classes/{c['id']}/members/{ids[3]}")
     assert r(3, "GET", "/students/me/teaching-scopes") == []
     with SessionLocal() as db:

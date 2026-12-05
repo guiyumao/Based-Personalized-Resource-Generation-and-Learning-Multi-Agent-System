@@ -1,7 +1,9 @@
 """Persisted async paths, broker fallback and ownership without model calls."""
 from datetime import datetime, timedelta
 from types import SimpleNamespace
+from unittest.mock import Mock
 
+import pika
 import pytest
 from fastapi import HTTPException
 from sqlalchemy import create_engine
@@ -9,10 +11,39 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from common.db.base import Base
-from common.models.learning import CoordinationTask, LearningPath, Resource, User
+from common.models.learning import CoordinationTask, KnowledgeBuildTask, LearningPath, Resource, User
+from common.models.operations import WorkerInstance
 from common.schemas.agent import CoordinationRequest
 from services.agent_service.app.api.routes import agents, learning
 from services.agent_service.app.services import path_worker as worker
+
+
+def test_worker_reconnects_if_closing_dropped_connection_also_fails(monkeypatch):
+    class Reconnected(Exception):
+        pass
+
+    dropped_connection = Mock()
+    dropped_connection.process_data_events.side_effect = pika.exceptions.StreamLostError("connection dropped")
+    dropped_connection.close.side_effect = pika.exceptions.StreamLostError("connection lost during close")
+    healthy_connection = Mock()
+    healthy_connection.process_data_events.side_effect = Reconnected
+    connect = Mock(side_effect=[dropped_connection, healthy_connection])
+
+    monkeypatch.setattr(worker, "get_settings", lambda: SimpleNamespace(rabbitmq_url="amqp://localhost"))
+    monkeypatch.setattr(pika, "BlockingConnection", connect)
+    monkeypatch.setattr(worker.time, "sleep", Mock())
+
+    def sweep():
+        if healthy_connection.process_data_events.called:
+            raise Reconnected
+
+    monkeypatch.setattr(worker, "sweep_stale", sweep)
+    with pytest.raises(Reconnected):
+        worker.consume_forever()
+
+    dropped_connection.close.assert_called_once()
+    healthy_connection.channel.return_value.basic_consume.assert_called_once()
+    assert connect.call_count == 2
 
 
 @pytest.fixture
@@ -71,6 +102,41 @@ def test_sweep_persists_failure(sessions, monkeypatch):
         row = db.query(CoordinationTask).one()
         assert row.status == "FAILED" and row.error_code == "ValueError"
         assert row.completed_at is not None
+
+
+def test_path_worker_heartbeat_and_interruption_fence(sessions, monkeypatch):
+    start = datetime.utcnow() - timedelta(minutes=2)
+    with sessions() as db:
+        db.add(WorkerInstance(
+            id=worker.WORKER_ID, kind="path", pid=1, capabilities=["coordination"],
+            status="RUNNING", started_at=start, heartbeat_at=datetime.utcnow(),
+            heartbeat_interval=5, batches=0,
+        ))
+        task = CoordinationTask(user_id=1, request_json={"user_id": 1, "intent": "path"})
+        db.add(task)
+        db.commit()
+        task_id = task.id
+
+    def complete_after_expiry(*_args):
+        with sessions() as db:
+            db.get(CoordinationTask, task_id).started_at = start
+            db.commit()
+        assert worker.fail_interrupted_tasks() == 0
+        with sessions() as db:
+            db.get(WorkerInstance, worker.WORKER_ID).heartbeat_at = start
+            db.commit()
+        assert worker.fail_interrupted_tasks() == 1
+        return {"status": "late"}
+
+    monkeypatch.setattr(worker, "run_coordination", complete_after_expiry)
+    worker.execute_task(task_id)
+    worker.execute_task(task_id)
+    with sessions() as db:
+        task = db.get(CoordinationTask, task_id)
+        assert task.status == "FAILED"
+        assert task.error_code == "WORKER_INTERRUPTED"
+        assert task.result_json == {}
+        assert task.completed_at is not None
 
 
 def test_connection_failure_runs_database_sweep(monkeypatch):
@@ -165,3 +231,46 @@ def test_history_never_links_another_learners_courseware(sessions):
         item = learning.list_path_history(1, db, owner, limit=10, offset=0)["items"][0]
         assert item["courseware_resource_id"] is None
 
+
+
+def test_coordination_resumes_same_request_after_knowledge_is_ready(sessions, monkeypatch):
+    with sessions() as db:
+        knowledge = KnowledgeBuildTask(
+            actor_user_id=1, client_request_id="public-test", request_hash="test",
+            trigger_source="student", operation_type="PUBLIC_KNOWLEDGE_BUILD",
+        )
+        task = CoordinationTask(
+            user_id=1, request_json={"user_id": 1, "intent": "path"},
+            created_at=datetime.utcnow() - timedelta(minutes=1),
+        )
+        db.add_all([knowledge, task])
+        db.commit()
+        task_id, knowledge_id = task.id, knowledge.id
+
+    calls = []
+
+    def run(payload, db):
+        calls.append(payload.intent)
+        if db.get(KnowledgeBuildTask, knowledge_id).status != "COMPLETED":
+            raise HTTPException(202, {"code": "PUBLIC_KNOWLEDGE_PROCESSING", "task_id": knowledge_id})
+        return {"status": "success", "outputs": {"path_planning_agent": {"learning_path": {"subject": "TCP"}}}}
+
+    monkeypatch.setattr(worker, "run_coordination", run)
+    worker.execute_task(task_id)
+    assert worker.sweep_stale() == 0
+    with sessions() as db:
+        pending = db.get(CoordinationTask, task_id)
+        assert pending.status == "WAITING_KNOWLEDGE"
+        assert pending.result_json == {"knowledge_task_id": knowledge_id}
+        assert pending.completed_at is None
+        db.get(KnowledgeBuildTask, knowledge_id).status = "COMPLETED"
+        db.commit()
+
+    assert worker.sweep_stale() == 1
+    assert worker.sweep_stale() == 0
+    with sessions() as db:
+        done = db.get(CoordinationTask, task_id)
+        assert done.status == "SUCCEEDED"
+        assert done.result_json["outputs"]["path_planning_agent"]["learning_path"]["subject"] == "TCP"
+        assert db.query(CoordinationTask).count() == 1
+    assert calls == ["path", "path"]

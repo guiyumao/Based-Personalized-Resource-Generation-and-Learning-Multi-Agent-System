@@ -417,8 +417,8 @@ def execute_task(task_id: int) -> bool:
                 from common.config import get_settings
                 from common.models.learning import KnowledgeCandidate
                 from services.agent_service.app.services.knowledge_publication import reconcile
-                if get_settings().chroma_mode != "http":
-                    raise RuntimeError("Publication Worker requires Chroma HTTP mode")
+                if get_settings().chroma_mode not in {"http", "postgres"}:
+                    raise RuntimeError("Publication Worker requires a shared vector store")
                 def publication_guard(write_db=None):
                     if write_db is not None:
                         guard_write(write_db, task_id, worker_id, attempt)
@@ -437,8 +437,8 @@ def execute_task(task_id: int) -> bool:
                         result = {"version_id": version.id, "retrieval_matches": len(matches), "reconciled": result}
             elif task.operation_type == "INDEX_REPAIR":
                 from common.config import get_settings
-                if get_settings().chroma_mode != "http":
-                    raise RuntimeError("Worker index repair requires Chroma HTTP mode; embedded indexing belongs to the administrator API process")
+                if get_settings().chroma_mode not in {"http", "postgres"}:
+                    raise RuntimeError("Worker index repair requires a shared vector store")
                 if not renew_lease(task_id, worker_id, attempt):
                     raise KnowledgeLeaseLost()
                 result = reindex_knowledge_base(subject=task.subject or None, force=False)

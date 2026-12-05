@@ -167,8 +167,9 @@ def run_maintenance(task: KnowledgeBuildTask, guard) -> dict[str, Any]:
             candidate_ids.extend((child.result_json or {}).get("candidate_ids", []))
         guard()
         from common.config import get_settings
-        if policy.repair_index and get_settings().chroma_mode != "http":
-            raise RuntimeError("Scheduled index repair requires Chroma HTTP mode")
+        shared_index = get_settings().chroma_mode in {"http", "postgres"}
+        if policy.repair_index and not shared_index:
+            raise RuntimeError("Scheduled index repair requires a shared vector store")
         repair = reindex_knowledge_base(subject=task.subject or None, force=False) if policy.repair_index else None
         published_count = 0
         if policy.mode == "POLICY_BASED_AUTO_PUBLISH" and policy.auto_publish_authorized:
@@ -186,7 +187,7 @@ def run_maintenance(task: KnowledgeBuildTask, guard) -> dict[str, Any]:
                                 and urlsplit(candidate.source_url).hostname in policy.allowed_domains
                                 and candidate.source_url == old.source_url
                                 and "".join(candidate.content.split()) == "".join(old.content.split()))
-                if eligible and get_settings().chroma_mode == "http":
+                if eligible and shared_index:
                     guard(db); submit_candidate(db, candidate)
                     guard(db); review_candidate(db, candidate, reviewer_user_id=task.actor_user_id, approved=True,
                                                 notes=f"Maintenance plan {task.requirements_json['plan_id']}: licensed formatting-only update")

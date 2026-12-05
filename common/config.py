@@ -155,6 +155,7 @@ class Settings:
     chroma_ssl: bool = _get_bool("CHROMA_SSL", False)
     chroma_collection_name: str = os.getenv("CHROMA_COLLECTION_NAME", "education_resources")
     chroma_collection_version: str = os.getenv("CHROMA_COLLECTION_VERSION", "v1")
+    chroma_create_collection: bool = _get_bool("CHROMA_CREATE_COLLECTION", True)
     #: Chroma 0.5.x has no authentication, so the service refuses to connect to a
     #: non-loopback/non-private host unless this is explicitly enabled.
     chroma_allow_remote_host: bool = _get_bool("CHROMA_ALLOW_REMOTE_HOST", False)

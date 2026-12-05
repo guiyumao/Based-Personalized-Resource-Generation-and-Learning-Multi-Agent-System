@@ -1,3 +1,183 @@
+# 上线标准核验结论（2026-11-21）
+
+- **2026-11-25 公网知识检索和学习路径已恢复**：启动 Docker Desktop 后，专用 Chroma、Redis、RabbitMQ 和 Neo4j 原容器恢复。公网 TCP 搜索 200 返回 6 条，路径预检 READY，测试任务 8 成功写入 3 阶段和 10 项任务；其后用 Chrome 学生表单提交任务 9，终态成功，页面显示 3 阶段且刷新可读。23 个入口静态资源、六个后端健康接口和管理员学校目录复测通过。新增 `LearningSystem-DockerDependencies`，交互登录和每 2 分钟检查既有容器，已验证计划触发退出码 0。未人为中断公网 Docker 或重启整机。广西科技大学目录标为支持正方直连，真实账号同步未验收。两名复测账号已停用，见 `artifacts/public-recovery-20261125/browser-confirm.json`。
+
+- **2026-11-23 晚间磁盘与守护恢复**：多服务日志确认 `No space left on device`。清理可重建 npm 下载缓存后 C 盘余约 3.9 GiB，公网六路健康恢复 200，管理员登录、看板和教务省份目录通过。通过监听地址、完整模块命令、解释器、仓库目录和部署 SQLite 路径核验六个进程，原子补齐进程登记并保留副本；守护运行、路径与知识 Worker 心跳正常。Anaconda 按原 312 版恢复 pywin32，在该环境启动项中预载匹配的 PyWinTypes，5 个新 Python 进程均能导入 Win32、COM、Jupyter 和 xlwings，启动无报错。未重启现网服务或整机。
+
+- **2026-11-23 已修复并公网复验两处异常**：路径 Worker 在 RabbitMQ 断线清理时捕获二次连接异常并继续重连，开机守护任务已重新运行。原排队任务 4 已成功，公网 Chrome 从学生页提交的新任务 5 在 23 秒内成功，3 个阶段刷新后仍可读。只重载教师服务并原子切换前端入口至 `526c719c…`，管理员教务门户目录可搜索广西科技大学，匿名 401、学生 403。公网 23 个入口资源和六路 API 健康均为 200。前端 77 项、教务 30 项、路径 9 项通过。数据库与作业原件快照已校验，临时账号已停用。真实正方直连仍未启用，未做整机重启。详见 `artifacts/public-recovery-20261123/report.md`。
+
+- **2026-11-23 SakuraFrp 公网复测**：公网 HTTPS、六路后端、学生/教师/管理员登录、私有班级作业附件与批改、个人课表、知识检索、真实小智问答及课件/练习生成通过。Chrome 巡检 49 个入口，其中 43 个直接通过，5 个为预期空态或兼容跳转，管理员教务门户目录入口回到看板且接口 404。学习路径预检通过，任务 4 排队 96.7 秒仍未开始，路径 Worker 无活动进程且最近登记失败。7 个临时账号已停用，2 个私有班级已停用。保留测试记录和路径排队任务。详见 `artifacts/public-acceptance-20261123/report.md`。
+
+- **2026-11-22 Worker 纳入守护，正方教务适配器重写**。巡检前实测两个 Worker 都没在运行（队列无人消费），现已由 `supervise.ps1` 每轮检查并拉起：16:04:54 停 `knowledge_worker` → 16:05:01 检出 → 16:05:02 新进程，`path_worker` 未被误重启；同时复核教师服务停掉后由守护重启并重载 Nginx。前台单轮运行拉起的 Worker 会随会话回收，生产必须走计划任务。教务侧查明 `jwxt.gxust.edu.cn` 已是新版 xtgl 门户（`/xtgl/login_slogin.html`、`yhm`/`mm`/`csrftoken`、RSA 加密密码、本次不需要验证码），旧适配器只支持 `login.aspx`+`txtUserName`，直接启用必然失败；已重写为 flavor 识别 + csrftoken 回放 + PKCS#1 v1.5 加密，并用不存在的学号对真实门户验证，门户返回「用户名或密码不正确」，说明请求形态被受理。新增 8 项适配器测试（真实登录页夹具），教务三套 28 项通过。生产仍未启用 `zhengfang`。仍待：真实学号口令联调与登录态课表端点确认。详见 `deployment/sakurafrp/test-report.md`。
+
+- **2026-11-22 教务同步、管理员写操作与真实图像生成已公网验收**。前端二次切换为 `7a3572c2…`（本地与公网字节一致，23 个资源全部 200），本次含会话语义修复：教务密码错误由 401 改为 422，前端不再把它当会话过期登出；反向验证真实 401 仍跳转 `/login?reason=session-expired` 并清空令牌。教务 demo 提供者完成绑定、脱敏回显、预览 6 行、导入 6 节课并渲染周面板，凭证以密文落库（账号/口令均 100 字符，解密回环一致），解绑幂等；正方提供者未配置时按 503 失败关闭。管理员完成建号、重复 409、停用后旧令牌与重登均 401、启用、改教师后学生接口 403 与教师接口 200、非管理员操作 403，审计读到 1 条角色变更与 2 条状态变更。通义万相 `wanx2.1-t2i-turbo` 真实生成 9.0 秒、251,482 字节、1024×1024，草稿与插入后权限矩阵正确，学生课件弹窗实际绘制该图。质量评估：构图清晰但「三次握手」只画两次交互且 ACK 方向反了，提示词的「无文字」未生效，协议类示意图需人工校对。仍待：真实正方教务账号同步、手机蜂窝网络、整机重启与异机恢复。详见 `deployment/sakurafrp/test-report.md`。
+
+- **2026-11-22 候选前后端已发布到 SakuraFrp 公网**。前端入口由 `8c918666…` 切换为 `3bbf8c4b…`，本地与公网取回字节一致，入口 24 个资源全部 200；旧入口备份在 `backups/frontend-20261122-150206/index.html`，旧 `assets` 未删除，回滚只需恢复该文件。六个 FastAPI 服务与两个 Worker 以当前工作树源码重启，数据库先做一致性快照 `sakurafrp-db-homework-20261122-150041-303219`（schema `20261121_0044`，`verify` 通过）。公网复验已收紧断言并通过：班级学情 3 次作答/33%/2 条错题、成绩单分段含 72.5 且历史入口与 PDF 56,099/Word 37,071 字节下载、导图新增与说明/连线一致、签到弹窗自动从 0 变 1 与失效码 409、配图路由匿名 401 与登录后 404、画像 200。另清除 2026-11-21 遗留的一组验收账号及其班级/课程/作业/提交/附件/审计，清理后 users 98（1 管理员/8 教师/89 学生）、classrooms/courses/assignments 均为 0。仍待：真实外部图像生成、实际教务账号同步、管理员写操作、蜂窝网络、整机重启与异机恢复。详见 `deployment/sakurafrp/test-report.md`。
+
+- 2026-11-22 公网浏览器通过课堂发帖、教师消息回复、同学回复、消息已读、退班后撤销访问，以及平台打卡当天更新和日历刷新。4 个临时账号与数据已清理。综合前端 77 项通过，242 个候选资产已核对，隔离原子切换与回滚通过。公网入口未切换。
+
+- 2026-11-22 教师成绩单公网实测通过 CSV 导入、成绩校正、班级分析、分层练习建议与报告追问。发现 72.5 分漏入分段、页面缺少历史入口。候选修复后隔离 Chrome 验证班级历史读回、成绩明细、师生 PDF 和 Word 下载；后端 8 项通过。修复待发布，公网临时数据已清理。
+
+- 2026-11-22 公网实测全班和定向课件投放、教学目标同步、教师查阅学生错题均通过；班级汇总多计了一条不在个人教学范围内的作答。候选后端修复后，隔离浏览器确认由 4 次、50% 修正为 3 次、33%。教师专项 12 项通过，统计修复待发布，公网测试班及临时数据已清理。
+
+- 2026-11-22 公网知识图谱和依赖查询通过，学生浏览器绘制 5 个节点和 8 条关系。公网导图改名、版本历史和刷新通过，新增节点按钮失效且保存后丢失旧说明。已修复新增与保存后的结构一致性，在隔离 Chrome 验证全部编辑流程；前端 77 项与资源后端 33 项回归通过。修复待发布，公网 2 名临时学生及关联数据已清理。
+
+- 2026-11-22 教师调课、补课、撤销调课与两名学生课表同步，在隔离 Chrome 和 SakuraFrp 公网实测均通过。学生个人改名、隐藏和恢复未影响同班另一人。现网确认两人各收到 2 条通知，3 名临时用户及对应私有班级和测试记录已清理。排课后端专项 8 项通过。
+
+- 2026-11-22 修复配图在管理端和学生课件显示失败。使用本机合成图片供应端点和实际 Chrome 验证待审预览、通过审核、插入、学生端阅读、归档后限制读取和 Word 课件下载。SakuraFrp 候选构建及前端 77 项回归通过。修复涉及前后端，尚未发布。真实外部图像生成和新版本公网验证待补。
+
+- 2026-11-22 复现 SakuraFrp 现网前端基线：以当前工作区构建，只将成绩单页面和教师签到页面替换为修复前源码，生成的 `index.html` 与现网 SHA-256 一致，构建清单中的 241 个文件全部与现网资源逐项一致。加入两项修复后，候选清单齐全，与现网同名资源之间无字节冲突。原子替换候选入口及回滚已在隔离目录演练并逐项校验。现网仍运行旧入口，切换等待用户授权。
+
+- 2026-11-22 补齐 SakuraFrp 公网工作区和课表导入。工作区创建返回 201、刷新保持同一上下文、关联笔记保存返回 201 且能从笔记页读回。个人课表 CSV 的 7 项浏览器检查通过，包含预览不写库、追加持久化、重复跳过、显式覆盖及三类非法文件反馈。两个临时学生及对应计划、工作区笔记、个人课表均已清理；两个用例没有触发新模型生成。
+
+- 2026-11-22 SakuraFrp 公网浏览器实测完成真实课件、字幕视频、习题生成及答题评分、错题、学习报告、路径、问答、笔记闪卡、注册和知识库搜索。发现成绩单导出旧前端请求无登录凭据，公网复核 401。源码改为通过现有认证客户端下载，隔离构建的真实 Chrome 流程确认 PDF 和 Word 均返回 200 并下载有效文件，暂未切换公网产物。隔离三端浏览器回归 48 项通过。公网临时学生及本轮产物已按账号归属清理。见 `deployment/sakurafrp/test-report.md`。
+
+- 画像与 RabbitMQ 恢复复验：评估服务先提交答题和画像数据，再发送 `ProfileUpdateEvent`；模拟 RabbitMQ 不可用时仍能保存评估结果的回归与事件回归均通过（2 项）。同现网 RabbitMQ 3.13 镜像在隔离网络实测合成消息发布、NACK 重投、容器重启后消费与 ACK，全部通过；隔离实例用 UID 999 启动，默认入口初次创建在本机遇到 cookie 权限错误。一次使用 Windows 随机映射端口的试验中，容器内已就绪但宿主 AMQP 未及时恢复；通过的消费验证走独立容器网络。实际维护窗口仍需从 Windows 宿主核验 5672 的 AMQP 连接。现网 2 条画像事件仍持久化且无消费者，未读或更改消息内容。
+
+- 补充 Neo4j 本机备份：从现网只读导出 42 个节点和 72 条关系，在与现网同镜像的临时实例中恢复，逐项比对标签、属性、关系类型和端点均一致，临时实例已清理。备份 `sakurafrp-neo4j-logical-20261121-235204-020774.json` 保留在部署私有 `backups` 目录，SHA-256 `2bc436852fe2be964eaedfe1506c97fcc5f12b9878ed8c8dc18724ff9dff055a`。Redis 当前配置的数据库为空；RabbitMQ 路径队列有 1 个活跃消费者、无积压，`profile_updates` 有 2 条待消费消息、无消费者。此次只读检查未读取或转移消息内容，档案不包含 RabbitMQ 消息。
+
+- 补充现网数据备份范围。只读核查 SQLite：生成制品、插图与私有知识原件记录均为 0，有 1 份当前发布语料文件，已复制并校验 SHA-256，目录 `sakurafrp-published-corpus-20261121-234945-389052`。从现网 Chroma 逻辑导出 1 个集合、2160 条记录到 `sakurafrp-chroma-logical-20261121-234927-547946.json.gz`，SHA-256 `36771499b204c0c137633169f364f3b14632bd4bf88a763293426095394b75fe`；用本机临时 Chroma 全量导入，验证 ID、文本、元数据和 URI 一致，向量最大绝对差 `2.22e-08`，向量查询通过。产物留在本机部署 `backups` 目录。SQLite、语料和 Chroma 为分开采集的备份，未验证跨服务同一时间点恢复；本轮没有重启或写入现网服务。
+
+- 独立 Docker 网络模拟 RabbitMQ 晚于路径 Worker 启动。镜像内 `path_worker.py` 的 SHA-256 与工作区一致；隔离测试跳过数据库扫表，先观察连接失败，再启动独立 RabbitMQ，同一 Worker 进程自动连接并成为 `path_generation` 的活跃消费者。隔离容器和网络已清理。现网只读复核显示路径与知识 Worker 心跳均在 5 秒内，RabbitMQ 中有 1 个活跃路径消费者；公网登录页仍返回 HTTPS 200。Windows 实际重启仍待维护窗口。
+
+- 当前部署配置的依赖连接通过只读实测：Redis `PING`、RabbitMQ AMQP 通道、Neo4j `RETURN 1`、Chroma 心跳及集合列表（1 个集合）。发现 Docker Desktop 当前 `AutoStart=false`，未发现对应登录启动项；容器虽设 `unless-stopped`，仍依赖引擎先启动。维护窗口需覆盖 Docker 启动及依赖就绪时序，重启后核对 Worker 实际运行；本轮保留当前设置和公网服务。
+
+- 用户确认暂时没有可用于恢复验收的异机，继续保持当前状态。现有备份保留在本机。
+
+- 在本机 Docker 的无网络 Linux 容器内，使用 backend 镜像 `sha256:8dd95b1b4171b99de38db4d95415ca4aa5feaa16073b8deadac2b77a0a071756` 从只读备份复制到临时文件系统完成跨系统恢复验证。SQLite 修订 `20261121_0044` 及 1 份作业原件校验通过；教师服务启动正常，提交者和任课教师下载结果均为 200 且 SHA-256 与备份一致，无关学生 403，匿名 401。测试只使用容器内临时签名密钥，容器退出即清理。实体异机备份与恢复仍待验证。
+
+- 用户选择暂时保持 SakuraFrp 公网在线，实际重启留待维护窗口。复查确认新版计划任务已注册且等待交互登录，最近执行时间仍早于本次更新；登录页和六个服务健康端点均返回 HTTPS 200，六个后端进程仍监听本机回环地址。维护窗口内重启并登录后，核对开机时间、计划任务最近执行时间、监听进程启动时间与公网健康端点，补齐自动恢复证据。
+
+- 用户授权更新 Windows 计划任务。LearningSystem-AutoStart 改为调用新版 `supervise.ps1 -Watch -StartWorkers`，保留交互登录触发及原运行身份，常驻任务不限时。Windows PowerShell 5.1 对当前数据库、静态站点及 Nginx 配置的预检通过；旧任务 XML 在 `%LOCALAPPDATA%/learning-sakurafrp/c38d34969e4b/backups/autostart-review-20261121-232924-249/before.xml`。任务已注册并回读验证，未手动启动；网关和六个 API 的 PID 未变，公网六路 HTTPS 健康均通过。重启并登录后的实际恢复仍待验证。
+
+- 用户授权创建并清理临时测试数据。SakuraFrp 现网用 3 个专用临时账号通过 16 个 HTTPS 请求：师生登录和本人信息、私有建班、入班、作业发布、上传及提交、学生与任课教师下载原件、无关学生 403、匿名 401、教师批改成功。清理事务只匹配本次用户名及班级标记，确认 3 个临时用户和 1 份合成附件文件已移除。登录入口和公开文档屏蔽也通过。开机任务存在，尚无重启后自动恢复证据；异机恢复仍待验收。
+
+- SakuraFrp 联合备份已工具化，新增 `deployment/sakurafrp/backup_sqlite.py backup/verify`。用现网只读输入生成 `%LOCALAPPDATA%/learning-sakurafrp/c38d34969e4b/backups/sakurafrp-db-homework-20261121-232442-686745/`，实际验证 SQLite 0044 和 1 份附件。隔离负向测试确认原件缺失、内容变更时不发布备份，损坏副本不能通过 verify。程序未更改现网数据。
+
+- SakuraFrp 现网已完成 SQLite 加作业原件的联合备份和同机恢复。`%LOCALAPPDATA%/learning-sakurafrp/c38d34969e4b/backups/sakurafrp-db-homework-20261121-232318-008744/` 含 SQLite 一致性副本、数据库记录引用的 1 份原件和 SHA-256 清单。隔离恢复后以教师服务真实下载路由验证：所属学生与任课教师下载的字节匹配数据库摘要，匿名 401、无关学生 403，缓存为 private/no-store。隔离 JWT 仅用于本机副本，演练目录已清理，现网未重启或写入业务数据。异机和公网真实账号闭环仍待验收。
+
+- SakuraFrp 最新在线备份 `explicit-db-20261121-232007-184875` 已通过同机恢复演练。按记录核对 SHA-256 后恢复到独立 SQLite，`integrity_check`、Alembic 0044、必需业务表和角色人数一致。六个服务在恢复库上完成独立应用启动和健康检查，使用隔离签名验证学生、教师、管理员可读取本人信息，匿名拒绝。演练目录已清理。现网未重启；附件文件、异机恢复和公网真实账号登录仍待验收。
+
+- 用户选择先用 SakuraFrp。Windows Restart Manager 文件占用查询确认 8001–8006 都打开现网 `learning_system.db`，未打开演示 `runtime.sqlite`。对现网库做在线 SQLite 一致性备份，`quick_check=ok`、Alembic `0044`，保留旧本机配置和备份 SHA-256，目录为 `%LOCALAPPDATA%/learning-sakurafrp/c38d34969e4b/backups/explicit-db-20261121-232007-184875/`。本机忽略文件 `deployment/sakurafrp/config.ps1` 已显式固定同一库，预检通过；网关与六 API PID 在修改前后相同，六个 HTTPS 健康端点均通过。现网未重启、未切库，本轮未做登录后的角色写入或异机恢复。
+
+- 最终前后端及 PostgreSQL 补丁镜像组合通过隔离 pgvector Compose：空库拦截后迁移至 0044，通过管理员登录、六 API、师生作业、附件权限和批改，两个 Worker 启动，未启动 Chroma。临时栈已清理。演练使用本机回环 HTTP 与合成数据；系统盘一度约 2 MB，目标主机验收仍待完成。见 `deployment/production/evidence/20261121/current-0044.md`。
+
+- Docker 引擎恢复至 29.4.0；已按标签清理上次隔离项目的 8 个容器、9 个卷、1 个网络。新 PostgreSQL 镜像 `sha256:24a2515ee7cc81cd7f046e6535f5291c9e175590395c1ad107076924a21a9c0d` 构建完成，glibc 为 deb13u5。用旧镜像创建的独立测试卷验证新镜像启动和 pgvector 0.8.7 向量保留。当前快照脚本已在真实 PostgreSQL 上恢复测试向量与附件原件，演练使用同机隔离目标。真实镜像 SBOM 与 Scout 复扫落盘，0 严重、12 高危（原始扫描计数，仍需审阅）。见 `deployment/production/evidence/20261121/current-0044.md`。
+
+- 快照恢复增加完整校验清单、转储与文件归档预读，目标数据库查询或存储卷检查失败时拒绝继续。Git Bash 隔离验证真实打包/解包及模拟 PostgreSQL 命令，覆盖清单缺项、摘要错误、重新计算摘要后的无效归档、数据库查询失败和卷缺失。当前 Docker 引擎仍不可用，本轮真实 PostgreSQL 恢复及异机演练待完成。
+
+- SakuraFrp 守护程序只会结束启动记录中 PID、启动时间和应用命令均匹配的监听进程，初次启动和守护重启均记录进程身份。PowerShell 5.1 隔离测试验证匹配进程可识别、未登记进程、复用 PID、外部命令和旧记录均拒绝接管。现网未操作；本机 Docker 引擎不可用，系统盘仍不足。
+
+- 生产环境准备工具已修正必填镜像空值、旧版 Redis/Chroma 参数不落盘和覆盖既有配置的问题。字段预检失败不创建文件，成功时以独占方式新建，在 POSIX 上初始权限为 0600。隔离合成配置覆盖无效输入、重复运行、密钥不回显及默认/旧版两套真实 Compose 静态门禁。实际生产配置未更改。
+
+- SakuraFrp 启动入口、守护拉起和手动重启复用显式数据库配置。SQLite 只接收已存在的绝对路径，缺失或格式错误在启动前失败，重启先校验再停服务。Windows PowerShell 5.1 解析、4 类配置拒绝和子进程读取隔离 SQLite 均通过；已独立核对 WorkBuddy 师生业务证据为 218/218。现网未重启、未切库，运行服务实际连库状态还需依据部署配置确认。
+
+- 本轮按 `deployment/production/README.md` 的六项发布门禁逐条核验，**结论：当前不满足部署上线标准，版本不放行**。核验记录见 `deployment/production/evidence/20261121/current-0044.md`。
+- 本机实测通过的项：后端单测与集成测试 973 通过 / 2 跳过；前端 Vitest 76 通过（14 个文件）；C 盘回升到 4.1 GiB；Docker CLI 29.4.0 与 Compose v5.1.1 本身可用；三份 Compose 清单静态解析通过；补丁后端 SPDX 清单确认 `libc6`/`libc-bin` 为 `2.41-12+deb13u5`。
+- 本机实测未通过的项：`docker info` 与 `docker ps` 均超时，守护进程不可用；`com.docker.service` 处于 Stopped，当前会话权限无法启动；`wsl.exe` 被安全策略禁止调用。新 PostgreSQL glibc 镜像无构建日志、无清单、无扫描、无已有数据卷启动复验；师生复验与临时测试栈清理无完成证据。补丁后端复扫已于本轮补齐，见下方后续处置。
+- 发布配置门禁未通过：`.env.production` 仍为占位值。用 `release.py` 自身校验函数实测，`DOMAIN=learn.example.org` 不是真实域名、`RELEASE_TAG` 是占位符、六个镜像都不是 `@sha256:` 摘要引用、密钥仍是 `replace-with-` 前缀；`release.py check` 退出码 2。即使 Docker 恢复，该门禁仍会拦截。
+- 目标环境门禁未通过：Linux 目标主机、真实域名、公网 HTTPS、目标库副本的迁移演练、异机恢复演练均无证据；剩余 1 项前端高危（go-jose v3.0.5）与 13 项后端高危仍需针对目标配置审阅。
+- 发布溯源未通过：工作树有 173 个已跟踪文件改动、165 个未跟踪文件、111 个语料文件删除，HEAD 停在 `05c3c6c0`（2026-11-17）。候选镜像源自未提交工作树，无法用提交号精确复现。
+- 本轮后续处置（2026-11-21 20:2x）：**补丁后端 Scout 复扫已闭环**——用 Scout 1.20.3 从 `backend-0044-glibc.spdx.json` 以 `sbom://` 离线生成 `backend-0044-glibc-scout.sarif`，0 严重 / 15 高危，15 个 CVE 与原始报告逐项一致，证明 glibc 升级未引入新高危。前端 go-jose 高危经目标 Caddyfile 核查未启用 `acme_server`，目标配置下不可达。**Docker 引擎根因已定位**：C 盘耗尽期间 WSL2 swap 读错误使 init/postgres/python 进程 SIGBUS 崩溃，VM 无法自愈；`wsl.exe` 在安全黑名单、系统为家庭版无 Hyper-V、会话无管理员权限，本机无法恢复。PostgreSQL glibc 镜像的 SBOM 静态推导被否决为证据（Scout 不解析 Debian glibc 修复，u4 与模拟 u5 同为 14 项高危），推导产物已删除，真实镜像复扫仍必需。`.env.production` 的域名、摘要与凭证不能编造，保持占位。详见 `deployment/production/evidence/20261121/current-0044.md`。
+- **师生业务闭环复验已闭环（2026-11-21 21:2x，不需 Docker，218/218 通过）**：四个本地服务（8001/8004/8005/8006）健康，无需 Docker。发现公网栈服务进程未带 `DATABASE_URL` 而回落到默认库（101 用户、无 demo 账号），演示数据在 `runtime.sqlite`；`supervise.ps1` 自愈重启同样不传该变量，是公网栈真实配置缺口（本轮未改生产栈）。新增 `scripts/run_role_usecases_isolated.py` 用临时端口独立栈对准正确库跑验收；修复 `demo_role_use_cases.py` 三处工具缺陷（API 端口可覆盖、每次运行唯一 `client_request_id` 避免幂等跳过落库、排课遇 409 换时段重试）。证据 `deployment/production/evidence/20261121/role-usecases-final/result.json` 218/218。生产库未改动，用清空作答的副本验证"从零产出学情"链路。
+- **发布配置工具化（2026-11-21 21:2x）**：新增 `deployment/production/prepare_env.py`，以权威模板 `deployment/production/.env.example` 为源，自动生成强随机凭证（含 pgvector 必需的 `POSTGRES_APP_PASSWORD`）、仅接受运维 CLI 传入的域名/摘要/邮箱、复用 `release.py` 正则做无需 Docker 的字段预检、不编造值也不改源文件。修复根 `.env.production` 过时缺 `POSTGRES_APP_*` 的问题（工具不再以它为源）。
+- **放行结论不变：不放行**。本轮关闭了"师生业务复验"和"配置准备工具"两项，但 Docker 引擎、目标 Linux 主机+公网 HTTPS、目标库副本迁移与异机恢复、真实域名/摘要/凭证、可复现提交这些外部门禁仍未满足。
+
+# SakuraFrp 公网恢复与功能验收（2026-11-21）
+
+- 已发布周视图 `TimetableView-CRbAq4F_.js`。课程表采用七天列和 13 节时间轴，课卡按实际时间跨格，同时段课程分列，点击查看并编辑。生产构建和 20 项隔离浏览器验收通过，含 390px 七列、三节跨度及个人课程编辑；公网入口和资源与构建一致。回退目录 `backups/timetable-weekgrid-20261121-190400/`。
+- 已发布个人课表前端 `TimetableView-D6RixD6N.js`。网格 PDF 自动使用截图确认的 1–13 节默认时间，可在预览前修改，导入后可以按分钟编辑单门课程。生产构建和 19 项隔离 Chrome 验收通过，公网首页及资源与构建一致。回退目录 `backups/timetable-periods-20261121-185318/`。
+- 个人课表公网新版 `TimetableView-msDGkeKi.js` 默认进入文件导入，学校网址可选，可为未收录学校填写官方地址；学校简称按完整别名匹配。新增星期网格 PDF 解析，支持跨页及单双周，用户输入本校节次钟点和学期首周后再生成可保存预览。真实两页样本在隔离库验证 51 条，缺失钟点用测试值；未上传用户文档到公网。生产构建、33 项后端回归、16 项浏览器验收通过。公网用合成样本验证普通与网格 PDF、DOCX、自定义学校及六个健康端点，测试数据已清理；旧首页备份 `backups/timetable-grid-20261121-183819/`。
+- 个人课表已发布至现有 SakuraFrp 公网入口。仅重启 8005，由守护进程恢复；生产前端切换后，公网登录页、课表深链接及静态文件与构建产物校验一致（`TimetableView-C1jSO3Dy.js`），六个 API 健康检查通过。临时学生通过公网完成中文 DOCX/PDF 的预览、写入、重读和重复跳过，已删除临时账号和课程。旧首页保留在运行目录 `backups/timetable-release-20261121-182712/`，旧静态资源仍可回退。
+
+- 个人课程表新增 Word（DOCX 表格）及文字版 PDF 导入，同一入口支持拖放和选择文件。中文 DOCX/PDF 从拖放到落库通过，纯图片 PDF 提示转换，旧版 DOC 需另存为 DOCX。生产构建、33 项后端回归和 14 项隔离 Chrome 验收通过。
+
+- 「文件导入」可拖入单个 CSV/XLSX/XLS 并自动预览，仍由用户确认保存。生产前端构建通过，隔离 Chrome 验收包含拖放和原导入回归。
+
+- 个人课程表导入：修复粘贴文本在浏览器构造表单时报错，导入默认追加并跳过重复，覆盖需主动选择。33 项后端回归通过，同源生产前端构建通过。在隔离 SQLite 与真实教师服务上，Chrome 对构建产物完成 10 项验收，覆盖 CSV/XLSX/XLS 与粘贴、预览不写库、刷新回显、覆盖、权限及 20 MB 限制。测试证据 `C:/Users/wdx/.codex/visualizations/2026/11/21/01a1fd88-00e1-7c21-b206-3e8dfe44b1b8/import-result.json`。实际教务账号同步和目标部署环境待验收。按用户确认，实际二维码图片识别不列入本次上线验收。
+
+- 公网入口为 `https://ai-lab.u3862668.nyat.app:63446/login`。旧 SQLite 有 77 张表且 Alembic 版本表为空，部分字段由开发期建表残留。用完整 Alembic 链建到 `20261022_0042`，复制旧业务表并逐表校对，切换时保留完整原文件和一致性备份，位于部署运行目录的 `backups/schema-v8vzkmy1/`。未增加外键异常，保留 3,272 条历史孤立引用，主要是旧习题及画像对话；不能把这些计作可用练习数据。
+- 已恢复六个 API、Nginx 和路径 Worker，Worker 已连 RabbitMQ。公网实测登录页、画像、学习概览、笔记、资源、课堂、课表、通知、错题、报告、生成任务和路径预检等 17 次请求均 200。画像异常改为安全提示；SakuraFrp 使用独立构建目录，防止 Android/普通构建覆盖，构建与 Nginx 配置检查通过。
+- 后续：公网浏览器会话复验、学科语料初始化、真实路径/课件/练习生成、教师和管理员流程。路径预检对计算机网络返回 `public_build_pending / SUBJECT_MISSING`，只证明接口恢复；当前浏览器控制连接初始化失败，已先用真实公网 HTTP 做验证。数据库已迁移，勿重跑历史修复或盲目 stamp。
+
+# 发布候选最新核验（2026-11-21）
+
+- 原 PostgreSQL 16.16 候选的 SPDX 清单确认 `libc6`/`libc-bin` 均为 `2.41-12+deb13u4`。PostgreSQL 镜像构建已加入与后端相同的 glibc 最低修复版本校验。当前 Docker 查询超时、C 盘约 130 MiB，尚无新数据库镜像、构建证明或启动与已有卷复验。
+
+- 新后端候选 `sha256:8dd95b1b4171b99de38db4d95415ca4aa5feaa16073b8deadac2b77a0a071756` 从签名 APT 源升级 `libc6`/`libc-bin` 至 `2.41-12+deb13u5`，覆盖 Debian 确认修复的 CVE-2026-19499、CVE-2026-5435。镜像 SPDX 清单确认版本，构建时教师导入、离线 MiniLM 和隔离 PostgreSQL `0044` 门禁通过。低磁盘空间和 Docker/WSL 响应异常导致本次师生闭环、临时栈清理和 Scout 复扫仍缺完成证据。目标 Linux、公开 HTTPS、目标库副本和异机恢复验收待完成。见 `deployment/production/evidence/20261121/current-0044.md`。
+
+- Docker 专用 WSL 实例恢复后，引擎 29.4.0 和原有 7 个容器可用。用 WSL 内存目录从当前后端镜像生成 SPDX 清单（303 包），Scout 复核 0 严重、15 高危，集中在 5 个 Debian 包。当前前端高危项为 go-jose v3.0.5，镜像内的 Caddy 默认配置未启用内置 ACME 服务。目标配置下的高危处理和放行审阅尚待完成。证据见 `deployment/production/evidence/20261121/current-0044.md`。
+
+- 当前源码已构建正式 Dockerfile 的 Linux amd64 前后端候选。新镜像在隔离 pgvector Compose 上通过空库迁移门禁、`0044`、管理员初始化、六 API、Caddy、师生作业和附件权限。两个 Worker 启动，测试栈已清理。前端 Scout 为 0 严重、1 高危，后端扫描导出时触发主机磁盘阈值并中止。镜像摘要和验收范围见 `deployment/production/evidence/20261121/current-0044.md`。
+
+- 复用已扫描 Linux 后端运行环境，用只读挂载加载当前源码，以 UID 10001 在内存目录通过锁文件哈希安装 `cryptography 50.0.2`、`cffi` 和 `pycparser`。六个 API 的 ASGI `/health` 均返回 200，容器内解析到 Alembic `0044`，合成教务凭证完成 Fernet 加解密。测试容器已自动移除。系统盘约 85 MB，当前源码的正式后端镜像构建、扫描和全栈验收仍待执行。
+
+- Docker Desktop 重启后引擎恢复为 29.4.0，原有 7 个容器重新运行。用已审阅的 PostgreSQL 16.16 镜像 `51855cd1338fe3ac61873b59f85ccd3b9c9f3d143a4b91def820ab02e3bef589`、独立内存数据目录和本机源码运行完整迁移到 `0044`，验证 pgvector 0.8.7、384 维写入与检索、应用账号可读新增业务表且无建表及读取迁移表权限。测试容器已移除。系统盘剩余约 80 MB，Docker 日志有 ENOSPC，当前后端和前端候选镜像尚待重建和扫描。
+
+- 使用 WSL Ubuntu 内存目录中的临时 PostgreSQL 16.15 和生产锁定的 Alembic 1.20.1，在真实 PostgreSQL 验证空库全链、带合成用户的 `0042 → 0044`、字段默认值、级联删除、测试库降级及重新升级。版本门禁拒绝空库及 `0042`，接受 `0044`。自定义格式备份恢复到同一实例中的独立空库，迁移版本、用户、学业档案与合成教务绑定一致。临时实例已关闭。当前镜像、目标库副本和异机恢复仍待验收。
+
+- 发布入口在 `up` 和 `admin-bootstrap` 前使用候选镜像和迁移账号只读校验 Alembic 版本，数据库无法连接或版本不匹配时停止发布。真实 Compose 配置解析加模拟容器退出码覆盖了两个命令的放行和拦截，确认错误输出不显示数据库诊断原文。按生产锁安装 Alembic 1.20.1 后，实测拒绝空 SQLite 与 `0042`，接受 `0044`。Docker Desktop 仍无法启动，真实 Compose 容器与 PostgreSQL 的联动待验收。
+
+- 当前源码发布复核：补齐教务同步使用的 `cryptography` 生产依赖并锁定哈希，后端镜像改为逐目录复制运行文件并在构建时离线导入教师服务。Linux amd64 / Python 3.11 新增依赖哈希解析、本地源码 Wheel、19 项教务回归、Compose 发布配置预检均通过。隔离 SQLite 验证带数据的 `0042 → 0044`、外键和默认值、降级后再升级。Docker Desktop 当前无法启动，C 盘剩余约 110 MB，当前镜像构建、PostgreSQL 迁移和全栈复验待完成。目标主机、正式 HTTPS 及异机恢复待验收。
+
+- 正式 Compose 发布入口默认使用 pgvector，`--vector-postgres` 仍可用，旧部署须显式选择 `--legacy-chroma`。预检用真实 Compose 验证两条配置路径，并用独立停止容器验证默认启动拒绝覆盖旧 Chroma 项目。两套隔离环境复用了默认清单选择，通过六个 API、作业、知识发布撤回、可信 HTTPS 与快照恢复，确认无 Chroma 容器。SakuraFrp 演示部署与此验收分开。见 `deployment/production/evidence/20261121/pgvector-default.md`。
+- RabbitMQ 生产构建已升至 4.4.1 Alpine 并更新 OpenSSL 和 zlib。补丁镜像 `91575094a99874de964b44b23eb08338f29303e2adc6d95320286d9695690e6d` 精确复扫为 0 项严重、1 项 musl 高危。两套隔离 pgvector 环境验证真实 AMQP 重投、Broker 重启后的持久消费、Worker 中断回收和数据库补偿、可信 HTTPS、作业与知识发布、原件与向量恢复。使用全新 Broker 数据卷，旧 3.13 卷迁移仍待目标验收。见 `deployment/production/evidence/20261121/rabbitmq-4.4.1.md`。
+- 前端入口用 Go 1.27.4 重建 Caddy 2.11.9，更新 x/net 和 compress，运行阶段使用静态二进制。新镜像 `aaa8d8205402ad4289e848d4db154feb9a4ad2a207337c5deee258cbcb76fab9` 扫描从 4 项高危降到 1 项，剩余为 go-jose v3，上游无已发布修复。容器内 Node 22.23.5 的前端测试 73 项通过。新镜像在两套隔离 pgvector 栈通过可信本机 HTTPS、HTTP/2 协商、Zstandard、六个 API、作业、知识发布撤回、原件及向量恢复。见 `deployment/production/evidence/20261121/ingress-patched.md`。
+- pgvector 六个 API 和两个 Worker 已改用受限 PostgreSQL 账号，迁移、初始化和快照由独立运维账号执行。通过建班、作业、附件权限、知识发布与撤回；验证运行账号无法建角色、建持久表、删向量表或读取迁移记录。全新隔离项目完成快照恢复并重建运行账号，迁移版本、4 个用户、189 条向量一致，原附件 SHA-256、下载权限和 MiniLM 筛选检索通过。证据见 `deployment/production/evidence/20261121/pgvector-runtime-role.md`。
+- 含语料检索修复的新后端按镜像摘要用 Docker Scout 复扫，0 项严重、14 项高危，包含此前已记录的 setuptools vendored 元数据匹配。扫描方式与旧版 Syft 文件清单不同。测试栈已清理，开发服务运行，C 盘约 5.3 GB 可用。
+- 计算机网络打包语料 32 份、197 片段跑通 pgvector 真实索引，pgvector 清单移至共享知识卷并按集合和版本隔离。修复未发布片段占满候选导致公开检索空结果，隔离一份将 Ping 误写为 UDP 的外部文档并增量移除 4 片段。新后端镜像 `81042d3edd70414952c75c49c09405f4b281c6f3c0d26b0637486c49f03e5393` 在 PostgreSQL 16.16 全栈中通过作业、跨 Agent/Worker 清单读取和 12 项语料检查，定向测试 34 项通过。见 `deployment/production/evidence/20261121/corpus-retrieval.md`。
+- PostgreSQL 候选升至 16.16，确认 APT 3.0.4 并安装 Debian zlib 安全补丁。运行文件复扫 0 项严重、12 项高危，旧版 3 项 APT/zlib 匹配已消失。pgvector 0.8.7 已有官方修复证据，保留原始扫描告警供审阅。16.15 原测试卷的 20,000 条 384 维向量和迁移版本完整，升级后样本检索首条正确，8 并发过滤查询本地 p95 22.05 ms。详见 `deployment/production/evidence/20261121/postgres-16.16.md`。
+- 已清理可重建缓存，C 盘回升到约 2 GB；停止卡住的 Docker 进程并重启 WSL 后引擎恢复，五个原有开发服务连通性通过。完整 pgvector 后端镜像 `5174161f91ae18eb3d98e7029ed88f8f5ae034f95235e253c9731ac4316f9c64` 无源码挂载复验六个 API、作业、MiniLM、知识 Worker 发布和撤回通过。隔离验收的 RabbitMQ 和 Neo4j 初始文件损坏，已切换新测试卷，原有开发卷未替换。
+- 完整 pgvector 后端运行文件扫描为 0 项严重、13 项高危。PostgreSQL 原镜像的 4 项严重均来自 `gosu`；改用 Debian `setpriv` 后，新 PostgreSQL 镜像扫描为 0 项严重、15 项高危，空库初始化、已有卷启动、非 root 运行均通过。证据见 `deployment/production/evidence/20261121/image-scan.md`。高危项和生产环境验收仍待完成。
+- 新增不启动 Chroma 的 pgvector 候选配置、PostgreSQL 16 镜像及事务式索引导入。隔离环境通过真实 MiniLM 检索、权限、原索引转移、失败整笔回滚及 PostgreSQL 向量恢复；六个 API 和作业流程通过，定向回归 32 项通过。后端演练使用现有镜像加只读源码挂载，仍需构建和扫描完整镜像，验证真实语料规模及发布流程后再考虑切换默认配置。见 `deployment/production/evidence/20261121/pgvector.md`。
+- 增加生产发布入口 `deployment/production/release.py`，在迁移、管理员初始化及启动前核对 Compose 解析后的域名、镜像摘要和密钥设置。真实 Compose 解析验证了样例配置、浮动标签、缺少初始化密码及重复密钥会被拒绝，诊断信息不显示密钥。只验证配置，未连接目标镜像仓库或服务器。见 `deployment/production/evidence/20261121/release-preflight-smoke.py`。
+- 将来源和 SHA-256 固定的 MiniLM ONNX 权重内置后端镜像；支持构建端下载或提供同一份归档，校验失败会在解包前退出。无外网的构建及隔离 Chroma 环境中，真实中英文文本入库、384 维检索向量、学科筛选与私人草稿隔离通过。证据见 `deployment/production/evidence/20261121/minilm.md`；质量指标及该镜像复扫待验收。
+- 增加生产基础 Compose 的数据库与应用卷快照工具。通过两个本机隔离项目演练 PostgreSQL、作业附件、语料、资源、应用存储和 Chroma 索引联合恢复。恢复后学生及教师可下载原件且哈希一致，访问权限与索引查询保持；非空目标和错误校验值均被拒绝。异机恢复仍待验收。见 `deployment/production/evidence/20261121/snapshot-recovery.md`。
+- 路径 Worker 接入进程心跳，下一轮扫表将失联的运行任务置为 `FAILED / WORKER_INTERRUPTED`，保留已有成果，不自动重放可能有副作用的任务。旧进程的晚到结果无法覆盖终态。本地 PostgreSQL 和 RabbitMQ 演练真实杀进程、重复投递与排队补偿，小智只读画像任务在第二次尝试完成且只生成一条消息，相关测试 9 项通过。见 `deployment/production/evidence/20261121/worker-recovery.md`。
+- 新增独立索引卷的 Chroma 自建版演练配置。用官方 0.6.3 的 1,100 条向量验证复制、检索、候选卷写入、原卷回退及非空目标拒绝覆盖。切换后用自建镜像复验六个 API 和师生作业流程通过。证据见 `deployment/production/evidence/20261121/chroma-copy.md`。当前生产样例仍使用官方兼容镜像。
+- 生产 Chroma 放入独立内部网络，固定参数的一次性服务初始化集合，应用只通过内部网关打开已有集合。网关放行实际检索和索引操作，拒绝集合管理。隔离环境验证应用网络不能直接连接 Chroma、向量操作通过、集合管理请求 403；全栈作业冒烟复验及 31 项定向单测通过。后端新镜像 ID、验收范围和漏洞残余见 `deployment/production/evidence/20261121/chroma-gateway.md`。
+- 用独立 Compose 项目、全新 PostgreSQL 和仅回环 HTTP 运行部署流程。修正管理员命令为 `python -m scripts.bootstrap_admin`、后端网络按 Compose 项目隔离、Caddy 前端回退改为仅处理未匹配请求，并在后端镜像创建归应用账号所有的附件目录；从新镜像挂载空卷验证可写。
+- 用重建后的镜像通过六个 API 健康端点、前端深链接、管理员登录、Agent JWT、API 文档屏蔽、建班→布置作业→学生上传原件并提交→教师批改；学生和教师下载字节一致，无关账号 403、匿名 401。两个 Worker 进程启动，任务执行及恢复待验证。
+- 在同一隔离 PostgreSQL 将逻辑备份恢复到另一数据库，迁移版本 `20261022_0042`、3 条提交及 3 条附件记录与源库一致。异机恢复、附件卷及索引恢复还待验证。构建日志和冒烟脚本见 `deployment/production/evidence/20261121/`。
+- 按 ID 提取 SBOM 完成 Docker Scout 扫描：加入网关后的后端 0 项严重、14 项高危，告警与前一版完全一致。前端 0 项严重、4 项高危，自建 Chroma 1 项严重、6 项高危。Compose 仍使用漏洞更多的官方 Chroma 兼容镜像。证据见 `deployment/production/evidence/20261121/image-scan.md`。用户暂无目标服务器，尚未验收公网 HTTPS。
+
+# Android APK 构建与真机链路（2026-11-21）
+
+- `web-app/scripts/build-android.ps1` 增加两处前置校验：JDK 按**版本窗口**挑选（扫描 `ANDROID_STUDIO_JBR`、Android Studio 自带 JBR、`JAVA_HOME`、`~/.jdks`、`Program Files\Java`，挑 **21–24**；≥21 是因为 AGP 编译要 `source 21`，≤24 是因为 Gradle 8.14.3 在 Java 25 上报 `Unsupported class file major version 69`），以及分级磁盘预检（无 Gradle 缓存要求 2 GB；命中 `%USERPROFILE%\.gradle\wrapper\dists\<version>-*` 时 800 MB）。实测全局 `JAVA_HOME` 指向 `ms-17.0.15`、JBR 为 25 时，脚本稳定选中 `~/.jdks/ms-21.0.7` 并 `BUILD SUCCESSFUL`；磁盘 1.06 GB 时旧阈值会误拦增量构建，分级后放行。
+- `.env.android`（git 忽略）指向局域网 `192.168.43.57:8001~8006`；重打包后的 APK 内置地址为这六个局域网地址，不再是 `127.0.0.1`。用 `Medium_Phone` 模拟器完成真实登录与页面联动验收：后端 `POST /users/login` 200，`profile/status`、`profile/dashboard`、`notifications/unread-count` 均 200，学生工作台渲染真实数据；请求来源为 `192.168.43.57`。截图见 `artifacts/apk-acceptance/`。
+- **签名 release 包已打通**：新增 `npm run android:apk:release`（`-Release` 开关）。`android/app/build.gradle` 读取本地 `keystore.properties`（`*.jks`、`keystore/`、`keystore.properties` 均由 `android/.gitignore` 忽略）配置 `signingConfigs.release`，缺失时脚本直接报错而不产出未签名包。产物 `app-release.apk`（7.09 MB），`apksigner verify --print-certs` 通过（CN=Zhixue Platform）。因 release 默认禁明文 HTTP，脚本按 `.env.android` 自动生成 `app/src/release/res/xml/network_security_config.xml`：全 HTTPS 则 HTTPS-only，含 HTTP 则仅对精确主机放行明文并打印警告；debug 用独立的 `src/debug/res/xml/` 配置放行明文，两者互不影响。release 包已装模拟器并真实登录 `demo_s01`，后端 `POST /users/login 200 OK`、logcat 无 `ERR_CLEARTEXT_NOT_PERMITTED`、工作台真实数据渲染，截图 `artifacts/apk-acceptance/04~05`。
+- 边界：仍是明文 HTTP + 局域网地址的 debug/自签名 release 包，手机需与电脑同 WLAN 且后端已启动（`LOCAL_SERVICE_HOST=0.0.0.0` 并放行 `http://localhost`、目标 IP、`http://10.0.2.2`）。HTTPS 域名、正式分发渠道、物理真机安装验收均未完成，不得宣称可对外发布；对外分发前须把 `.env.android` 换成 HTTPS 域名（脚本会自动收紧为 HTTPS-only）。
+- **版本控制边界（需用户决策）**：`web-app/android/` 整个原生工程当前 **0 文件被 git 追踪**（纯 untracked）。本轮新增/修改的 `app/build.gradle`（签名）、`AndroidManifest.xml`（networkSecurityConfig）、`src/main|debug/res/xml/network_security_config.xml`（明文策略）、`android/.gitignore` 都只在本机生效，换机 checkout 会丢失，导致 release 无法复现。密钥库与 release 网络配置本应保持不入库；要可复现需把上述 android 源文件纳入版本控制或改由脚本生成。`capacitor.config.ts`、`scripts/build-android.ps1`、`package.json`、`ANDROID.md` 位于 web-app 下可正常提交。
+
+## 2026-11-20 的候选镜像记录
+
+- Trixie 后端镜像 `sha256:ec1dadd2cfd8835746b70e4cb0eb060a82697aeccc6aaeaa0d1c4b20aef29fda` 构建成功；镜像内 `pip check`、六个 API 模块及两个 Worker 模块导入通过，`soupsieve` 为 4.1.3。镜像包含生产管理员 bootstrap 保护；其 SQLite 隔离回归 2 passed。该镜像尚未完成安全扫描和全栈运行验收。
+- 独立重建的 Chroma 0.6.3 镜像 `sha256:2f38b23bb985aa747a04ef0301fb3587caeaf6b519dde34986c979dbcd757974` 构建成功；`pip check`、v1/v2 心跳和显式向量写入、查询、删除通过。尚未接入 Compose；其 Docker Scout 扫描因本机磁盘空间耗尽、Docker Desktop 临时停止而失败，不能认为已消除漏洞。Docker Desktop 已恢复，本轮临时容器已移除。
+- 当前 Compose 样例仍使用官方 Chroma 0.6.3 镜像；已完成的该镜像扫描为 13 critical/103 high，证据 `deployment/production/evidence/20261120/chroma-063-scout.sarif`。前端镜像仍有 4 high。发布安全门禁关闭。
+- `.dockerignore` 排除构建证据和临时文件。用户确认暂无服务器；目标主机 HTTPS、发布库副本/回滚、异机备份恢复、完整师生业务和模型质量均未验收。当前仅为本地部署候选，不得宣称真实上线。
+
+# 最新上线准备核验（2026-11-20，续）
+
+- 已移除 python-jose，始终使用既有 HMAC JWT 路径；认证相关 53 项测试通过。生产 Linux 哈希锁已更新。
+- Chroma thin client 0.6.3 → server 0.5.5 实测 404；→ server 0.6.3 显式向量 add/query/delete 通过。生产样例已锁 0.6.3 服务端；RAG 显式 MiniLM 并补 onnxruntime/tokenizers/tqdm。文本嵌入、完整 RAG 仍待验收；thin client 不支持本地 persistent 模式，需 local-chroma extra。
+- 前端 0 critical/4 high；旧 Bookworm thin-client 后端 1 critical/32 high，证据在 deployment/production/evidence/20261120/。Trixie 新后端已构建并完成依赖/模块导入检查，尚未复扫和运行完整业务；不得将旧镜像扫描结果归到新镜像。
+- 当前主机/域名 HTTPS、真实备份恢复、发布库副本/回滚、完整师生业务及模型质量仍未验收，发布门禁关闭。下方为历史过程记录，冲突以本节和当前源码/证据为准。
+
+# 单机生产部署准备（2026-11-20）
+
+- 新增 `deployment/production/` 单台 Linux Docker Compose 目标，提供 Caddy 同源 HTTPS、前端静态构建、六个 API、assistant/path workers、PostgreSQL/Redis/RabbitMQ/Chroma/Neo4j、数据卷、健康检查及显式迁移/管理员初始化流程；开发 `docker-compose.yml` 保持独立。
+- 新增通用非 root 后端镜像 `Dockerfile.backend`、生产前端构建 `deployment/production/Dockerfile.frontend`、根 `.dockerignore` 与部署操作/备份/回滚说明。Caddy API 前缀按前端实际 `/api/user|agent|resource|evaluation|teacher|system` 配置；agent API 加用户服务 JWT `forward_auth`，仅健康端点公开。
+- 新增 `AUTO_CREATE_SCHEMA=false` 部署开关；生产容器由显式 Alembic 迁移管理 schema。默认本地行为保持不变。管理员自动种子可关闭；`scripts/bootstrap_admin.py` 提供迁移后的显式一次性初始化，避免每次服务启动重置初始管理员密码。
+- Compose 配置（含 `operations` / `build` profiles）使用样例 env 解析通过；`git diff --check`、Python 编译通过。前端锁文件已更新，`npm audit` 为 0 项，Node 24 环境下前端 73 项测试和 Vite build 通过。生产前端镜像重建成功；升级可用 Alpine 包后 Docker Scout 扫描仍有 4 项 high（3 项 Go 依赖、1 项 musl），无 critical。Caddyfile 校验通过。早期 Python 哈希锁的 pip-audit 报告 9 条 advisories，涉及 chromadb、ecdsa、python-jose、soupsieve；其后已移除 python-jose 并更新 soupsieve，但须对当前锁和镜像重新审计。
+- 修复 `20261017_0011_assistant_tasks`：它此前引用未由迁移链创建的 `chat_sessions.id`。现在该迁移会按需创建 ORM 会话/消息表并补缺失索引；已存在的表和聊天行保留，降级也不删除聊天表。验证：重建的候选后端镜像在隔离 PostgreSQL 16 空库从头运行至 `20261022_0042` head；另在 `0010` 后预建旧式会话/消息表并插入数据，再升级至 head，两个聊天行都保留；六个服务与两个 worker 模块导入成功。还未验证真实版本数据库副本、服务运行与回滚。
+- 当前仍是“生产部署候选”，尚未上线：前端 npm 依赖及后端 Python 依赖均有锁文件，但正式镜像摘要尚未作为发布版本固定；前端容器扫描的 4 项 high、官方 Chroma 镜像的 13 项 critical/103 项 high 仍待处置，当前后端和自建 Chroma 镜像尚未完成扫描。目标 Linux 主机/域名 HTTPS、真实备份恢复、角色业务冒烟及运维告警/RPO/RTO 尚未验收。域名、主机与运维责任尚未提供/确定；不具备多机高可用。`alembic upgrade head --sql` 仍在 `20261016_0009_reconcile_orm_drift` 因 inspector 需要在线连接而失败；生产流程使用在线迁移。不得把 Compose 解析或镜像构建当成完整上线验收。
+
+## 现有 Web 项目兼容 Android APK（2026-11-17）
+
+- 基于现有 Vue/Vite 前端接入 Capacitor 8.6.2，保留 Web 构建；Android 工程位于 `web-app/android/`。命令与环境说明见 `web-app/ANDROID.md`。
+- APK 使用单独的 `web-app/.env.android` 配置手机可达的六个后端地址；该文件已加入忽略规则，`.env.android.example` 为模板。`npm run android:apk` 的 PowerShell 脚本会检查地址并选择 Android Studio JDK；HTTP 调试时自动切换本地 WebView scheme，release 默认 HTTPS。
+- 验证：`npm run android:sync` 成功；使用 Android Studio JBR、Gradle 9.2.1 和临时 Maven Central 镜像执行 `assembleDebug` 成功。APK `web-app/android/app/build/outputs/apk/debug/app-debug.apk`（约 8.5 MB，包名 `com.zhixue.learning`，minSdk 24）。当前 `.env.android` 尚未配置，已生成 APK沿用 `.env.local` 的 127.0.0.1 后端地址，仅验证原生打包链；真机使用前需填写 `.env.android` 并重打包。未做设备安装/运行验收，未生成签名 release APK。
+
 ## 全站审计、启动加固与参赛打包（2026-10-24）
 
 - 全站只读巡检：admin 13 + teacher 6 + student 20 = 39 个路由，0 个 4xx/5xx、0 个 pageError、0 个页面级报错；两条“告警”分别是巡检自身拦截的 POST 与“学习报告已刷新”成功提示。
@@ -412,4 +592,10 @@ INC-01 后需核对 DeepSeek 账单并决定是否轮换测试密钥；后续真
 - tools/zhixue-qa-mcp：10个官方SDK工具，已登记Codex全局MCP；docs/qa 保存Prompt、43项矩阵、Schema和协议实测。
 - 独立批次2管理员/3教师/10学生、3班/3课/10成员；API创建与合成历史明确区分。受控失败1项→关闭注入后48 passed(含43导航巡检)，提交评分新增断言后P0 5 passed；外键/关系/清理/进程重启查询通过。
 - 全功能AI业务、并发/过期/网络/性能、Codex桌面重启与UI Mode人工验收未完成。详见docs/qa/acceptance-report.md。未改产品源码，不宣称全站业务通过。
+
+## 全国高校教务目录与按校门户检索（2026-11-22）
+- 目录数据：`app/data/jw_schools.json` 收录阳光高考院校库 2988 所学校（省份/本专科/公办民办，无 URL）；`app/data/jw_school_portals.json` 只放实测返回教务系统登录页的入口。`jw_schools` 表 + `jw_accounts.school_code` 迁移；教师服务启动自动灌种子且不覆盖管理员手改。
+- 学生端不再填教务网址：基础信息页与课表导课页改为远程检索学校，服务端按 `school_code` 返回该校教务系统（学校官网/教务处站点不算），未收录时给“申请收录 + 文件导入”。新增管理员页「教务门户目录」可编辑、探测收录、查看系统类型。
+- 多校适配：正方 xtgl/legacy 由目录 per-school 配置实例化适配器；强智/URP/SSO/generic 仅跳转与文件导入。判定规则集中在 `jw_portal_probe.py`，批量脚本 `scripts/jw_catalog_discover.py` 合并结果。
+- 验证：教务三组 30 项单测通过；学生检索/门户解析/收录申请/管理员查询端到端冒烟通过；前端 `tsc --noEmit` 通过。全量 `pytest tests/unit` 因本机 C 盘写满（ENOSPC）中断，待释放空间后复跑。
 

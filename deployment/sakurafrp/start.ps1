@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
+Initialize-DeploymentDatabase
 
 $nginx = Initialize-Runtime
 & $nginx -t -p (Get-NginxPrefix) -c 'conf/nginx.conf'
 if ($LASTEXITCODE -ne 0) { throw 'Nginx 配置校验失败。' }
 $python = Get-PythonExe
 $state = Get-ManagedState
-$managed = @($state.services)
 
 foreach ($service in $Services) {
     if (Test-ServiceHealth $service) { Write-Host "$($service.Name) 已就绪。"; continue }
@@ -15,9 +15,7 @@ foreach ($service in $Services) {
     $out = Join-Path $RuntimeRoot "logs\$($service.Segment).stdout.log"
     $err = Join-Path $RuntimeRoot "logs\$($service.Segment).stderr.log"
     $process = Start-Process -FilePath $python -ArgumentList @('-m', 'uvicorn', $service.App, '--host', '127.0.0.1', '--port', [string]$service.Port) -WorkingDirectory $ProjectRoot -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
-    $managed += [pscustomobject]@{ name = $service.Name; app = $service.App; pid = $process.Id }
-    $state.services = $managed
-    Save-ManagedState $state
+    Register-DeploymentService $state $service $process
     $ready = $false
     for ($attempt = 0; $attempt -lt 20; $attempt++) {
         Start-Sleep -Seconds 1
@@ -27,6 +25,8 @@ foreach ($service in $Services) {
     if (-not $ready) { throw "$($service.Name) 未就绪，请查看 $err" }
     Write-Host "$($service.Name) 已启动。"
 }
+
+Start-DeploymentWorkers $python $state
 
 $gateway = Get-NetTCPConnection -State Listen -LocalPort 80 -ErrorAction SilentlyContinue
 if (-not $gateway) {

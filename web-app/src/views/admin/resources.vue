@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { useAdminWorkspace } from '../../composables/useAdminWorkspace'
+import { vResourceIllustrations } from '../../utils/resourceIllustrations'
 const { resourceError, resourceFilter, selectedResource, loading, visibleResources, rewriteInstruction, rewriteStyle, rewriteResult, rewriteBusy, resourceSections, resourceIllustrations, illustratePrompt, illustrateBusy, imageProvider, fetchManagedResources, showResource, changeResourceStatus, rewriteSelectedResource, applyRewrite, loadResourceSections, loadIllustrations, generateIllustration, reviewIllustration, insertIllustration } = useAdminWorkspace('resources')
 
-function illustrationUrl(path: string) {
-  return `/storage/${path}`
-}
 </script>
 <template>
 <div class="admin-module">        <section class="workspace-panel">
@@ -66,7 +64,7 @@ function illustrationUrl(path: string) {
             <div class="list-stack">
               <div v-for="ill in resourceIllustrations" :key="ill.id" class="list-card static admin-user-row">
                 <div style="display:flex; gap:12px; align-items:flex-start">
-                  <img v-if="ill.status !== 'rejected'" :src="illustrationUrl(ill.storage_path)" :alt="ill.section_title" style="width:120px; height:120px; object-fit:cover; border-radius:6px; background:#eee" />
+                  <img v-if="ill.status !== 'rejected'" v-resource-illustrations :data-resource-illustration="ill.id" :alt="ill.section_title" style="width:120px; height:120px; object-fit:cover; border-radius:6px; background:#eee" />
                   <div>
                     <strong>{{ ill.section_title }}</strong>
                     <span>{{ ill.model }} · {{ ill.status }}</span>

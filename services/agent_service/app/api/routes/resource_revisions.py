@@ -13,6 +13,8 @@ from common.learning_context import validate_context
 from common.models.learning import Resource, User
 from common.models.media import ResourceRevision
 from common.resource_version import resource_version
+from common.schemas.agent import MindMapEdge, MindMapNode, MindMapResource
+from services.agent_service.app.services.resource_generation import ResourceGenerationService
 
 router = APIRouter(prefix="/learning/contexts", tags=["resource-revisions"])
 resource_router = APIRouter(prefix="/learning/resources", tags=["resource-revisions"])
@@ -52,6 +54,7 @@ def save_owned_mindmap(resource, payload, db, user):
     nodes = {node.id: node for node in payload.nodes}
     if len(nodes) != len(payload.nodes) or sum(node.parent_id is None for node in payload.nodes) != 1:
         raise HTTPException(422, "Unique nodes and one root required")
+    depths = {}
     for node in payload.nodes:
         visited = {node.id}
         parent = node.parent_id
@@ -60,17 +63,54 @@ def save_owned_mindmap(resource, payload, db, user):
                 raise HTTPException(422, "Mindmap has missing parent or cycle")
             visited.add(parent)
             parent = nodes[parent].parent_id
+        depths[node.id] = len(visited) - 1
     snapshot(db, user.id, resource)
     try:
         stored = json.loads(resource.structured_json or "{}")
     except ValueError:
         stored = {}
-    structured = stored.setdefault("structured", {})
-    structured["nodes"] = [node.model_dump() for node in payload.nodes]
-    structured["root_id"] = next(node.id for node in payload.nodes if node.parent_id is None)
-    stored["content_validation"] = {"status": "passed", "source": "owner_edit", "checks": ["unique_nodes", "single_root", "acyclic"]}
+    if not isinstance(stored, dict):
+        stored = {}
+    previous = stored.get("structured", stored)
+    if not isinstance(previous, dict):
+        previous = {}
+    old_nodes = previous.get("nodes")
+    old_edges = previous.get("edges")
+    details = {
+        node["id"]: node["detail"][:500]
+        for node in (old_nodes if isinstance(old_nodes, list) else [])
+        if isinstance(node, dict) and isinstance(node.get("id"), str) and isinstance(node.get("detail"), str)
+    }
+    edge_labels = {
+        (edge["source"], edge["target"]): edge["label"][:80]
+        for edge in (old_edges if isinstance(old_edges, list) else [])
+        if isinstance(edge, dict) and all(isinstance(edge.get(key), str) for key in ("source", "target", "label"))
+    }
+    map_data = MindMapResource(
+        title=(resource.title or "思维导图")[:200],
+        knowledge_point=str(previous.get("knowledge_point") or ""),
+        root_id=next(node.id for node in payload.nodes if node.parent_id is None),
+        nodes=[
+            MindMapNode(**node.model_dump(), level=min(depths[node.id], 6), detail=details.get(node.id, ""))
+            for node in payload.nodes
+        ],
+        edges=[
+            MindMapEdge(source=node.parent_id, target=node.id, label=edge_labels.get((node.parent_id, node.id), ""))
+            for node in payload.nodes if node.parent_id is not None
+        ],
+    )
+    stored["structured"] = map_data.model_dump()
+    stored["content_validation"] = {
+        "status": "passed",
+        "source": "owner_edit",
+        "structure_passed": True,
+        "checks": [
+            {"check_id": check, "stage": "structure", "status": "passed", "passed": True, "detail": ""}
+            for check in ("unique_nodes", "single_root", "acyclic")
+        ],
+    }
     body = json.dumps(stored, ensure_ascii=False)
-    markdown = f"# {resource.title or '思维导图'}\n\n" + "\n".join(f"- {node.label}" for node in payload.nodes)
+    markdown = ResourceGenerationService.render_mind_map_markdown(map_data)
     # Compare content and access state in the UPDATE itself; SQLite SELECT
     # FOR UPDATE alone would not prevent another tab's concurrent edit.
     conditions = [Resource.id == resource.id]

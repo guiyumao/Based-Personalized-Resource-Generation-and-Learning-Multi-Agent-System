@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common.config import Settings, get_settings
 from common.knowledge_lock import knowledge_write_lock
-from common.knowledge_paths import CORPUS_DIR, KNOWLEDGE_ROOT
+from common.knowledge_paths import CORPUS_DIR, KNOWLEDGE_ROOT, index_manifest_path, is_excluded_corpus_source
 from services.agent_service.app.services.rag import ChromaRetriever
 from services.agent_service.app.services.tag_analysis import TagAnalysisService
 
@@ -117,12 +117,6 @@ def chunk_document(content: str, *, chunk_size: int = 800, overlap: int = 120) -
     if current_parts:
         chunks.append("\n\n".join(current_parts).strip())
     return [chunk for chunk in chunks if chunk]
-
-
-def _manifest_path(settings: Settings) -> Path:
-    if settings.chroma_mode == "persistent":
-        return Path(settings.chroma_persist_directory) / "index_manifest.json"
-    return KNOWLEDGE_ROOT / ".cache" / f"chroma-index-{settings.chroma_collection_name}.json"
 
 
 def _load_manifest(path: Path) -> dict[str, Any]:
@@ -303,7 +297,7 @@ def _main(argv: list[str] | None = None) -> None:
             "Install chromadb or verify CHROMA_MODE/CHROMA_HOST/CHROMA_PORT."
         )
     tag_service = TagAnalysisService(settings)
-    manifest_path = _manifest_path(settings)
+    manifest_path = index_manifest_path(settings)
     manifest = _load_manifest(manifest_path)
     if not args.dry_run and retriever.collection is not None and retriever.collection.count() == 0:
         # A restored/empty collection must not reuse a manifest belonging to
@@ -341,6 +335,9 @@ def _main(argv: list[str] | None = None) -> None:
     seen: set[str] = set()
     for index, filepath in enumerate(files, 1):
         relative_path = filepath.relative_to(CRAWLED_DIR).as_posix()
+        if is_excluded_corpus_source(relative_path):
+            print(f"[{index}/{len(files)}] SKIP excluded source {relative_path}")
+            continue
         seen.add(relative_path)
         content = filepath.read_text(encoding="utf-8")
         document_version, index_version = _fingerprint(content, settings)

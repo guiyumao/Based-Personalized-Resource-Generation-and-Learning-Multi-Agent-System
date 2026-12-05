@@ -597,41 +597,44 @@ class TeacherManager(ClassroomMembership):
         if not classroom or not student_ids:
             return []
         from common.models.teacher_support import CourseResourceDelivery
-        names = {
-            point
-            for scope in db.query(TeachingScope).filter(
-                TeachingScope.class_id == class_id,
-                TeachingScope.student_user_id.is_(None) | TeachingScope.student_user_id.in_(student_ids),
-            ).all()
-            for point in (scope.knowledge_points or [])
-        }
-        names.update(point for delivery in db.query(CourseResourceDelivery).filter(
-            CourseResourceDelivery.class_id == class_id,
-            CourseResourceDelivery.student_user_id.is_(None) | CourseResourceDelivery.student_user_id.in_(student_ids),
-        ).all() for point in (delivery.knowledge_points or []))
-        points = [
-            point
-            for name in names
+
+        names_by_recipient = defaultdict(set)
+        for model in (TeachingScope, CourseResourceDelivery):
+            deliveries = db.query(model).filter(
+                model.class_id == class_id,
+                model.student_user_id.is_(None) | model.student_user_id.in_(student_ids),
+            )
+            for delivery in deliveries:
+                names_by_recipient[delivery.student_user_id].update(delivery.knowledge_points or [])
+
+        points_by_name = {
+            name: point
+            for name in set().union(*names_by_recipient.values())
             if (point := resolve_point(db, name, subject=classroom.subject)) is not None
-        ]
+        }
+        point_ids_by_student = {}
         evidence_ids = set()
         for student_id in student_ids:
-            for point in points:
+            names = names_by_recipient[None] | names_by_recipient[student_id]
+            points = {points_by_name[name].id: points_by_name[name] for name in names if name in points_by_name}
+            point_ids_by_student[student_id] = set(points)
+            for point in points.values():
                 evidence_ids.update(
                     summarize(load_evidence(db, student_id, point=point))["evidence_ids"]
                 )
         if not evidence_ids:
             return []
-        return (
-            db.query(AnswerRecord)
+        records = (
+            db.query(AnswerRecord, Exercise.knowledge_point_id)
             .join(Exercise, Exercise.id == AnswerRecord.exercise_id)
-            .filter(
-                AnswerRecord.id.in_(evidence_ids),
-                Exercise.knowledge_point_id.in_([p.id for p in points]),
-            )
+            .filter(AnswerRecord.id.in_(evidence_ids))
             .order_by(AnswerRecord.created_at.desc(), AnswerRecord.id.desc())
             .all()
         )
+        return [
+            answer for answer, primary_point_id in records
+            if primary_point_id in point_ids_by_student[answer.user_id]
+        ]
 
     def get_teaching_analytics(self, class_id: int) -> TeacherTeachingAnalytics:
         """Aggregate real mistakes and answer statistics for teacher decisions."""

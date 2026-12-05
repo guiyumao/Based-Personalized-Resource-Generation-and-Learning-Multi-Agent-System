@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Download, MagicStick, Upload } from '@element-plus/icons-vue'
-import { evaluationApi, type ApiEnvelope, type TranscriptAnalysis, type TranscriptParseResponse, type TranscriptRow } from '../api'
+import { evaluationApi, type ApiEnvelope, type TranscriptAnalysis, type TranscriptHistoryItem, type TranscriptParseResponse } from '../api'
 import { useAuthStore } from '../stores/auth'
 import LearningAtmosphere from '../components/LearningAtmosphere.vue'
 import LearningContent from '../components/LearningContent.vue'
@@ -21,6 +21,11 @@ const scope = ref<'student' | 'class'>(isTeacher.value ? 'class' : 'student')
 const selectedStudentKey = ref('')
 const chatQuestion = ref('')
 const chatAnswer = ref('')
+const history = ref<TranscriptHistoryItem[]>([])
+const historyLoading = ref(false)
+const historyError = ref('')
+const openingHistory = ref<number | null>(null)
+let historyRequest = 0
 
 const lowConfidenceColumns = computed(() => new Set((preview.value?.low_confidence_cells ?? []).map((cell) => `${cell.row}:${cell.column}`)))
 const studentOptions = computed(() => {
@@ -41,6 +46,40 @@ function chooseFile() {
   fileInput.value?.click()
 }
 
+async function loadHistory() {
+  const request = ++historyRequest
+  historyLoading.value = true
+  historyError.value = ''
+  try {
+    const { data } = await evaluationApi.get<ApiEnvelope<TranscriptHistoryItem[]>>('/evaluation/transcripts/history')
+    if (request === historyRequest) history.value = data.data
+  } catch {
+    if (request === historyRequest) historyError.value = '无法读取分析历史，请重试。'
+  } finally {
+    if (request === historyRequest) historyLoading.value = false
+  }
+}
+
+async function openHistory(id: number) {
+  if (loading.value || analyzing.value || openingHistory.value !== null) return
+  openingHistory.value = id
+  historyError.value = ''
+  try {
+    const { data } = await evaluationApi.get<ApiEnvelope<TranscriptAnalysis>>(`/evaluation/transcripts/analysis/${id}`)
+    preview.value = null
+    analysis.value = data.data
+    chatQuestion.value = ''
+    chatAnswer.value = ''
+    error.value = ''
+  } catch {
+    historyError.value = '无法打开这份报告，请重试。'
+  } finally {
+    openingHistory.value = null
+  }
+}
+
+onMounted(loadHistory)
+
 async function parseFile(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
@@ -48,6 +87,8 @@ async function parseFile(event: Event) {
   loading.value = true
   error.value = ''
   analysis.value = null
+  chatAnswer.value = ''
+  chatQuestion.value = ''
   selectedStudentKey.value = ''
   try {
     const form = new FormData()
@@ -87,6 +128,9 @@ async function analyze() {
       target_student_name: scope.value === 'student' && !selectedStudent?.no ? selectedStudent?.name || undefined : undefined,
     })
     analysis.value = response.data.data
+    chatQuestion.value = ''
+    chatAnswer.value = ''
+    void loadHistory()
     ElMessage.success(analysis.value.cache_hit ? '已返回本账号相同成绩单的缓存分析。' : scope.value === 'student' && !isTeacher.value ? '分析完成，画像已同步。' : '分析完成。')
   } catch (err: any) {
     error.value = err?.response?.data?.detail || '分析失败，请稍后重试。'
@@ -97,19 +141,38 @@ async function analyze() {
 }
 
 async function askReport() {
-  if (!analysis.value || !chatQuestion.value.trim()) return
+  const analysisId = analysis.value?.analysis_id
+  if (analysisId == null || !chatQuestion.value.trim()) return
   try {
-    const response = await evaluationApi.post<ApiEnvelope<{ answer: string }>>('/evaluation/transcripts/chat', { analysis_id: analysis.value.analysis_id, question: chatQuestion.value })
-    chatAnswer.value = response.data.data.answer
-    chatQuestion.value = ''
+    const response = await evaluationApi.post<ApiEnvelope<{ answer: string }>>('/evaluation/transcripts/chat', { analysis_id: analysisId, question: chatQuestion.value })
+    if (analysis.value?.analysis_id === analysisId) {
+      chatAnswer.value = response.data.data.answer
+      chatQuestion.value = ''
+    }
   } catch {
     ElMessage.error('报告追问失败。')
   }
 }
 
-function download(format: 'docx' | 'pdf') {
-  if (!analysis.value) return
-  window.open(`${evaluationApi.defaults.baseURL}/evaluation/transcripts/analysis/${analysis.value.analysis_id}/export?format=${format}`, '_blank')
+async function download(format: 'docx' | 'pdf') {
+  const analysisId = analysis.value?.analysis_id
+  if (analysisId == null) return
+  try {
+    const { data } = await evaluationApi.get<Blob>(`/evaluation/transcripts/analysis/${analysisId}/export`, {
+      params: { format },
+      responseType: 'blob',
+    })
+    const url = URL.createObjectURL(data)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `transcript-${analysisId}.${format}`
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  } catch {
+    ElMessage.error('报告导出失败，请稍后重试。')
+  }
 }
 
 function planFromTranscript() {
@@ -127,13 +190,34 @@ function planFromTranscript() {
         <p>支持表格、文档、PDF 与图片导入。先校正结构化数据，再由统计、画像、薄弱点、资源和习题智能体协同生成方案。</p>
       </div>
       <LearningAtmosphere variant="hero" />
-      <button class="primary-action" type="button" :disabled="loading" @click="chooseFile"><el-icon><Upload /></el-icon>{{ loading ? '正在解析…' : '上传成绩单' }}</button>
+      <button class="primary-action" type="button" :disabled="loading || analyzing || openingHistory !== null" @click="chooseFile"><el-icon><Upload /></el-icon>{{ loading ? '正在解析…' : '上传成绩单' }}</button>
       <input ref="fileInput" class="hidden-input" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf,.jpg,.jpeg,.png" @change="parseFile">
     </section>
 
-    <section v-if="!preview" class="empty-atmosphere panel">
+    <section v-if="!preview && !analysis && !historyLoading && !historyError && !history.length" class="empty-atmosphere panel">
       <LearningAtmosphere variant="empty" />
       <div><span class="section-kicker">Ready when you are</span><h2>还没有成绩单记录</h2><p>上传一次考试成绩，系统会把分数变化、薄弱科目和下一步学习任务串起来。</p></div>
+    </section>
+
+    <section class="panel transcript-history" aria-labelledby="transcript-history-title">
+      <header class="panel-header">
+        <h2 id="transcript-history-title">分析历史</h2>
+        <el-button v-if="historyError" :loading="historyLoading" @click="loadHistory">刷新历史</el-button>
+      </header>
+      <p v-if="historyError" role="alert">{{ historyError }}</p>
+      <p v-if="historyLoading" role="status">正在读取分析历史…</p>
+      <ul v-else-if="history.length" class="history-reports">
+        <li v-for="item in history" :key="item.id">
+          <el-button
+            link type="primary"
+            :loading="openingHistory === item.id"
+            :disabled="openingHistory !== null || loading || analyzing"
+            :aria-current="analysis?.analysis_id === item.id ? 'true' : undefined"
+            @click="openHistory(item.id)"
+          >{{ item.file_name || '成绩单' }} · {{ item.scope === 'class' ? '班级分析' : '个人分析' }}<template v-if="item.created_at"> · {{ item.created_at.slice(0, 10) }}</template></el-button>
+        </li>
+      </ul>
+      <p v-else-if="!historyError">暂无分析历史。</p>
     </section>
 
     <p v-if="error" class="error-banner">{{ error }}</p>
@@ -149,7 +233,7 @@ function planFromTranscript() {
           <el-select v-if="scope === 'student' && needsStudentSelection" v-model="selectedStudentKey" placeholder="选择个人分析对象" size="small" style="width: 210px">
             <el-option v-for="student in studentOptions" :key="student.key" :label="student.label" :value="student.key" />
           </el-select>
-          <button class="primary-action compact" type="button" :disabled="analyzing" @click="analyze"><el-icon><MagicStick /></el-icon>{{ analyzing ? '多智能体分析中…' : '生成分析方案' }}</button>
+          <button class="primary-action compact" type="button" :disabled="analyzing || openingHistory !== null" @click="analyze"><el-icon><MagicStick /></el-icon>{{ analyzing ? '多智能体分析中…' : '生成分析方案' }}</button>
         </div>
       </header>
       <div v-if="preview.warnings.length" class="warning-list"><span v-for="warning in preview.warnings" :key="warning">{{ warning }}</span></div>
@@ -176,6 +260,20 @@ function planFromTranscript() {
       <div class="analysis-main">
         <div class="panel report-summary"><span class="section-kicker">Step 02 / 主智能体汇总</span><h2>{{ analysis.report.title }}</h2><LearningContent class="report-summary-body" :content="analysis.report.summary" /><small>{{ analysis.report.quality_note }}</small></div>
         <div class="metric-grid"><article><strong>{{ analysis.score_statistics.overall_average }}</strong><span>整体均分</span></article><article><strong>{{ analysis.score_statistics.record_count }}</strong><span>有效记录</span></article><article><strong>{{ analysis.student_profile.learning_style }}</strong><span>学习风格</span></article><article><strong>{{ analysis.weakness_diagnosis.weak_points.length }}</strong><span>优先薄弱点</span></article></div>
+        <section v-if="analysis.scope === 'class'" class="panel">
+          <h2>班级成绩明细</h2>
+          <div class="table-scroll">
+            <table class="score-table class-score-table" aria-label="班级成绩明细">
+              <thead><tr><th scope="col">名次</th><th scope="col">学生</th><th scope="col">学号</th><th scope="col">均分</th><th scope="col">分段</th></tr></thead>
+              <tbody>
+                <tr v-for="student in analysis.score_statistics.students" :key="student.rank">
+                  <td>{{ student.rank }}</td><td>{{ student.student_name || '未填写' }}</td><td>{{ student.student_no || '未填写' }}</td>
+                  <td>{{ student.average_score }}</td><td>{{ student.rank_band }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
         <div class="panel"><header class="panel-header"><div><span class="section-kicker">Serial agents</span><h2>学情诊断</h2></div></header><div class="diagnosis-grid"><div><h3>优势学科</h3><p>{{ analysis.student_profile.strong_subjects.join('、') || '待积累数据' }}</p></div><div><h3>薄弱学科</h3><p class="weak-text">{{ analysis.student_profile.weak_subjects.join('、') || '暂无明确薄弱科目' }}</p></div><div><h3>失分原因分布</h3><p>{{ Object.entries(analysis.student_profile.loss_reason_distribution).map(([key, value]) => `${key} ${value}%`).join(' · ') }}</p></div></div></div>
         <div class="panel"><header class="panel-header"><div><span class="section-kicker">Weakness diagnosis agent</span><h2>薄弱知识点清单</h2></div></header><div class="weak-point-list"><article v-for="point in analysis.weakness_diagnosis.weak_points" :key="point.knowledge_point"><div><strong>{{ point.knowledge_point }}</strong><span>{{ point.chapter }} · {{ point.importance_tag }}</span></div><b>{{ point.mastery }}<small>掌握度</small></b></article></div></div>
       </div>
@@ -198,6 +296,10 @@ function planFromTranscript() {
 .table-scroll { margin-top:18px; overflow:auto; border:1px solid var(--line); border-radius:12px; }.score-table { width:100%; min-width:900px; border-collapse:collapse; font-size:12px; }.score-table th { padding:11px 10px; color:var(--muted); background:var(--surface-soft); text-align:left; font-size:11px; }.score-table td { padding:8px 10px; border-top:1px solid var(--line); }.score-table input { width:100%; min-width:76px; box-sizing:border-box; border:1px solid transparent; border-radius:7px; padding:7px; color:var(--text); background:transparent; outline:none; }.score-table input:focus { border-color:var(--accent); background:var(--panel-strong); }.score-table input.low-confidence { background:#fff0f0; border-color:#e99; }
 .analysis-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr); gap:20px; margin-top:20px; }.analysis-main,.analysis-side { display:grid; gap:20px; align-content:start; }.report-summary { background:linear-gradient(135deg,var(--accent-soft),var(--panel)); }.report-summary h2 { font-size:26px; }.report-summary p { margin:10px 0; line-height:1.8; }.report-summary .report-summary-body { margin:10px 0; line-height:1.8; }.metric-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }.metric-grid article { padding:18px; border:1px solid var(--line); border-radius:15px; background:var(--panel); }.metric-grid strong,.metric-grid span { display:block; }.metric-grid strong { font-size:23px; }.metric-grid span { margin-top:5px; color:var(--muted); font-size:12px; }.diagnosis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }.diagnosis-grid div { padding:14px; border-radius:12px; background:var(--surface-soft); }.diagnosis-grid h3 { margin:0 0 8px; font-size:12px; color:var(--muted); }.diagnosis-grid p { margin:0; line-height:1.7; }.weak-text { color:var(--red); }.weak-point-list { display:grid; gap:9px; }.weak-point-list article { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 15px; border:1px solid var(--line); border-radius:12px; }.weak-point-list strong,.weak-point-list span { display:block; }.weak-point-list span { margin-top:4px; color:var(--muted); font-size:11px; }.weak-point-list b { color:var(--accent); font-size:22px; text-align:right; }.weak-point-list b small { display:block; color:var(--muted); font-size:10px; font-weight:500; }.plan-list { display:grid; gap:12px; padding:0; margin:18px 0 0; list-style:none; }.plan-list li { display:grid; grid-template-columns:46px 1fr; gap:3px 10px; padding-bottom:12px; border-bottom:1px solid var(--line); }.plan-list b { grid-row:span 2; color:var(--accent); font-size:12px; }.plan-list span { font-size:13px; font-weight:700; }.plan-list small { color:var(--muted); font-size:11px; line-height:1.5; }.tier-row { display:flex; gap:5px; margin:16px 0 10px; }.tier-row span { padding:6px 8px; border-radius:7px; background:var(--accent-soft); color:var(--accent); font-size:11px; }.export-actions { display:flex; gap:8px; margin:14px 0; }.export-actions button,.chat-box button { border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--text); background:var(--surface-soft); cursor:pointer; }.chat-box { display:flex; flex-wrap:wrap; gap:7px; }.chat-box input { flex:1; min-width:150px; border:1px solid var(--line); border-radius:8px; padding:8px; color:var(--text); background:var(--panel-strong); outline:none; }.chat-box p { width:100%; margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.7; }.chat-box .chat-answer { width:100%; margin-top:8px; color:var(--muted); font-size:12px; line-height:1.7; }
 .plan-atmosphere { height:110px; margin:-4px 0 -2px; opacity:.9; }
+.transcript-history { margin-top:20px; }
+.history-reports { display:grid; gap:6px; padding:0; margin:10px 0 0; list-style:none; }
+.history-reports :deep(.el-button) { max-width:100%; height:auto; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.class-score-table { min-width:430px; }
 @media (max-width:1100px) { .transcript-hero { grid-template-columns:1fr minmax(280px,430px); }.transcript-hero .primary-action { grid-column:1 / -1; justify-self:start; } }
 @media (max-width:900px) { .transcript-page { padding:18px 16px 40px; }.transcript-hero,.panel-header { align-items:stretch; }.transcript-hero { display:flex; flex-direction:column; }.transcript-hero .learning-atmosphere { align-self:center; }.analysis-layout { grid-template-columns:1fr; }.metric-grid { grid-template-columns:repeat(2,1fr); }.diagnosis-grid { grid-template-columns:1fr; }.header-actions { justify-content:flex-start; }.empty-atmosphere { grid-template-columns:1fr; } }
 </style>

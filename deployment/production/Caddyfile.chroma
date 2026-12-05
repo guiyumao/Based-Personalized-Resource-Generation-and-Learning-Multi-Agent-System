@@ -1,0 +1,38 @@
+{
+	admin off
+	auto_https off
+}
+
+:8000 {
+	@metadata {
+		method GET
+		path /api/v2/heartbeat /api/v2/auth/identity /api/v2/pre-flight-checks /api/v2/tenants/default_tenant /api/v2/tenants/default_tenant/databases/default_database
+	}
+	@collection {
+		method GET
+		path_regexp collection ^/api/v2/tenants/default_tenant/databases/default_database/collections/[a-zA-Z0-9_.-]+$
+	}
+	@count {
+		method GET
+		path_regexp count ^/api/v2/tenants/default_tenant/databases/default_database/collections/[0-9a-f-]{36}/count$
+	}
+	@vectors {
+		method POST
+		path_regexp vectors ^/api/v2/tenants/default_tenant/databases/default_database/collections/[0-9a-f-]{36}/(get|query|upsert|delete)$
+	}
+	handle @metadata {
+		reverse_proxy chroma:8000
+	}
+	handle @collection {
+		reverse_proxy chroma:8000
+	}
+	handle @count {
+		reverse_proxy chroma:8000
+	}
+	handle @vectors {
+		reverse_proxy chroma:8000
+	}
+	handle {
+		respond 403
+	}
+}

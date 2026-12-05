@@ -1,0 +1,26 @@
+# syntax=docker/dockerfile:1
+FROM postgres:16.16-trixie@sha256:72d22ce26d04fe56a5384e9f6b026152d1cf05db602a7a3524a3ed337d5f5752
+
+# This package targets PostgreSQL 16 on Debian Trixie, linux/amd64.
+ADD --checksum=sha256:e3aa47f13cef0b59f036c9b9d97468a114c5f375fbcd53006b89798e48d01969 https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-16-pgvector_0.8.7-1.pgdg13%2B2_amd64.deb /tmp/pgvector.deb
+# Debian DSA-6613-1. Drop this layer once the pinned base carries the fix.
+ADD --checksum=sha256:8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb https://deb.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1_amd64.deb /tmp/zlib.deb
+RUN dpkg -i /tmp/pgvector.deb /tmp/zlib.deb && rm /tmp/pgvector.deb /tmp/zlib.deb
+
+# The pinned base carries deb13u4. Debian fixed CVE-2026-19499 and
+# CVE-2026-5435 in deb13u5.
+RUN --mount=type=tmpfs,target=/var/lib/apt/lists \
+    --mount=type=tmpfs,target=/var/cache/apt \
+    apt-get -o Acquire::Languages=none update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade --no-install-recommends libc6 libc-bin \
+    && for package in libc6 libc-bin; do \
+        dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge '2.41-12+deb13u5' || exit 1; \
+    done
+
+# Keep PostgreSQL's upstream entrypoint and use Debian's privilege-drop tool.
+# Fail the build if the pinned entrypoint no longer has the expected call.
+RUN entry=/usr/local/bin/docker-entrypoint.sh \
+    && test "$(grep -c 'exec gosu postgres "\$BASH_SOURCE" "\$@"' "$entry")" = 1 \
+    && sed -i 's|exec gosu postgres |exec setpriv --reuid=postgres --regid=postgres --init-groups --no-new-privs -- |' "$entry" \
+    && command -v setpriv \
+    && rm /usr/local/bin/gosu
